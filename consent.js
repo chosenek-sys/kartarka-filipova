@@ -106,6 +106,8 @@
   function loadTags() {
     if (loaded) return;
     loaded = true;
+    // Staging and any other non-production host never load measurement tags.
+    if (!window.AIZ_CONFIG || !window.AIZ_CONFIG.production) return;
 
     gtag('consent', 'update', {
       ad_storage: 'granted',

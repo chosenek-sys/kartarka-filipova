@@ -1,9 +1,10 @@
 'use strict';
 
 // ============ CONFIG ============
-const API_BASE = 'https://ai-api-amber.vercel.app';
-const SUPABASE_URL = 'https://dmtxfbzfbikynklkvjnw.supabase.co';
-const SUPABASE_ANON_KEY = 'sb_publishable_eOjnyehEY92gd_u6XhQZqA_7qJLWtT-';
+// Per host: production on aizdenka.com, staging elsewhere (config.js).
+const API_BASE = window.AIZ_CONFIG.apiBase;
+const SUPABASE_URL = window.AIZ_CONFIG.supabaseUrl;
+const SUPABASE_ANON_KEY = window.AIZ_CONFIG.supabaseAnonKey;
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
