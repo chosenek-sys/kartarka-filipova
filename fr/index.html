@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="fr" dir="ltr" data-lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Zdenka – Personal Guidance &amp; Support</title>
+<meta name="description" content="Consult the AI assistant inspired by Zdenka Filipová. Personal guidance, inspiration, and support for everyday life — by text or voice.">
+<link rel="canonical" href="https://aizdenka.com/fr/">
+<link rel="alternate" hreflang="cs" href="https://aizdenka.com/cs/">
+<link rel="alternate" hreflang="sk" href="https://aizdenka.com/sk/">
+<link rel="alternate" hreflang="en" href="https://aizdenka.com/en/">
+<link rel="alternate" hreflang="de" href="https://aizdenka.com/de/">
+<link rel="alternate" hreflang="es" href="https://aizdenka.com/es/">
+<link rel="alternate" hreflang="fr" href="https://aizdenka.com/fr/">
+<link rel="alternate" hreflang="it" href="https://aizdenka.com/it/">
+<link rel="alternate" hreflang="pl" href="https://aizdenka.com/pl/">
+<link rel="alternate" hreflang="pt" href="https://aizdenka.com/pt/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aizdenka.com/zh/">
+<link rel="alternate" hreflang="ar" href="https://aizdenka.com/ar/">
+<link rel="alternate" hreflang="ja" href="https://aizdenka.com/ja/">
+<link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/">
+<link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/">
+<link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Zdenka – Personal Guidance &amp; Support">
+<meta property="og:description" content="Consult the AI assistant inspired by Zdenka Filipová. Personal guidance, inspiration, and support for everyday life — by text or voice.">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:url" content="https://aizdenka.com/fr/">
+<meta property="og:image" content="https://aizdenka.com/images/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="/style.css?v=i18n1">
+<script id="i18n-meta" type="application/json">{"lang":"fr","languages":[{"code":"cs","nativeName":"Čeština","englishName":"Czech","dir":"ltr","htmlLang":"cs","intlLocale":"cs-CZ","ogLocale":"cs_CZ","fontFamily":null,"voiceEnabled":true,"aliases":["cs-CZ"]},{"code":"sk","nativeName":"Slovenčina","englishName":"Slovak","dir":"ltr","htmlLang":"sk","intlLocale":"sk-SK","ogLocale":"sk_SK","fontFamily":null,"voiceEnabled":true,"aliases":["sk-SK"]},{"code":"en","nativeName":"English","englishName":"English","dir":"ltr","htmlLang":"en","intlLocale":"en-US","ogLocale":"en_US","fontFamily":null,"voiceEnabled":true,"aliases":["en-US","en-GB","en-AU","en-CA","en-NZ","en-IE"]},{"code":"de","nativeName":"Deutsch","englishName":"German","dir":"ltr","htmlLang":"de","intlLocale":"de-DE","ogLocale":"de_DE","fontFamily":null,"voiceEnabled":true,"aliases":["de-DE","de-AT","de-CH"]},{"code":"es","nativeName":"Español","englishName":"Spanish","dir":"ltr","htmlLang":"es","intlLocale":"es-ES","ogLocale":"es_ES","fontFamily":null,"voiceEnabled":true,"aliases":["es-ES","es-MX","es-AR","es-CO","es-419"]},{"code":"fr","nativeName":"Français","englishName":"French","dir":"ltr","htmlLang":"fr","intlLocale":"fr-FR","ogLocale":"fr_FR","fontFamily":null,"voiceEnabled":true,"aliases":["fr-FR","fr-CA","fr-BE","fr-CH"]},{"code":"it","nativeName":"Italiano","englishName":"Italian","dir":"ltr","htmlLang":"it","intlLocale":"it-IT","ogLocale":"it_IT","fontFamily":null,"voiceEnabled":true,"aliases":["it-IT","it-CH"]},{"code":"pl","nativeName":"Polski","englishName":"Polish","dir":"ltr","htmlLang":"pl","intlLocale":"pl-PL","ogLocale":"pl_PL","fontFamily":null,"voiceEnabled":true,"aliases":["pl-PL"]},{"code":"pt","nativeName":"Português","englishName":"Portuguese","dir":"ltr","htmlLang":"pt","intlLocale":"pt-BR","ogLocale":"pt_BR","fontFamily":null,"voiceEnabled":true,"aliases":["pt-BR","pt-PT"]},{"code":"zh","nativeName":"简体中文","englishName":"Chinese (Simplified)","dir":"ltr","htmlLang":"zh-Hans","intlLocale":"zh-CN","ogLocale":"zh_CN","fontFamily":"Noto Sans SC","voiceEnabled":true,"aliases":["zh-CN","zh-SG","zh-Hans","zh-Hans-CN","zh-Hans-SG"]},{"code":"ar","nativeName":"العربية","englishName":"Arabic","dir":"rtl","htmlLang":"ar","intlLocale":"ar-EG","ogLocale":"ar_AR","fontFamily":"Noto Sans Arabic","voiceEnabled":true,"aliases":["ar-EG","ar-SA","ar-AE","ar-MA","ar-DZ","ar-IQ","ar-JO","ar-LB"]},{"code":"ja","nativeName":"日本語","englishName":"Japanese","dir":"ltr","htmlLang":"ja","intlLocale":"ja-JP","ogLocale":"ja_JP","fontFamily":"Noto Sans JP","voiceEnabled":true,"aliases":["ja-JP"]},{"code":"ru","nativeName":"Русский","englishName":"Russian","dir":"ltr","htmlLang":"ru","intlLocale":"ru-RU","ogLocale":"ru_RU","fontFamily":null,"voiceEnabled":true,"aliases":["ru-RU"]},{"code":"ko","nativeName":"한국어","englishName":"Korean","dir":"ltr","htmlLang":"ko","intlLocale":"ko-KR","ogLocale":"ko_KR","fontFamily":"Noto Sans KR","voiceEnabled":true,"aliases":["ko-KR"]},{"code":"tr","nativeName":"Türkçe","englishName":"Turkish","dir":"ltr","htmlLang":"tr","intlLocale":"tr-TR","ogLocale":"tr_TR","fontFamily":null,"voiceEnabled":true,"aliases":["tr-TR"]}]}</script>
+<script id="i18n-dict" type="application/json">{"meta.title":"AI Zdenka – Personal Guidance \u0026 Support","meta.description":"Consult the AI assistant inspired by Zdenka Filipová. Personal guidance, inspiration, and support for everyday life — by text or voice.","meta.og_title":"AI Zdenka – Personal Guidance \u0026 Support","meta.og_description":"Consult the AI assistant inspired by Zdenka Filipová. Personal guidance, inspiration, and support for everyday life — by text or voice.","label.brand":"AI Zdenka","label.zdenka_name":"Zdenka Filipová","label.assistant_role":"AI Assistant","label.logo_alt":"AI Zdenka","label.avatar_alt":"Zdenka","label.new_consultation":"New consultation","label.language_switcher":"Language","label.sidebar_toggle":"Conversation history","label.privacy_settings":"Privacy settings","label.close":"Close","label.click_here":"Click here","label.credits_fallback":"💎 Credits: —","label.mode_text_cost":"1 credit / message","label.mode_audio_cost":"5 credits / message","label.sub_popular":"Most popular","label.pkg_popular":"Popular","label.sub_current":"✓ Current","label.sub_active":"Active","label.sub_canceled":"Canceled","label.sub_past_due":"Payment overdue","label.sub_default":"⭐ Subscription","label.sub_tier_svetlo":"Light","label.sub_tier_cesta":"Path","label.sub_tier_zmena":"Change","label.sub_badge_svetlo":"⭐ Light","label.sub_badge_cesta":"⭐ Path","label.sub_badge_zmena":"👑 Change","label.sub_per_month":"CZK/month","label.deck_health":"Health Cards","label.deck_magic":"Magic Maps","label.deck_tarot":"Tarot","label.spread_health":"✦ Health Cards ✦","label.spread_magic":"✦ Magic Maps ✦","label.spread_tarot":"✦ Tarot ✦","label.pos_past":"Past","label.pos_present":"Present","label.pos_future":"Future","btn.login":"Sign in","btn.register":"Create account","btn.registered":"✓ Registered","btn.forgot_password":"Forgot your password?","btn.sending":"Sending...","btn.reset_password_submit":"Set new password","btn.new_consultation":"✦ New consultation","btn.logout":"Sign out","btn.buy_credits":"💎 Top up credits","btn.buy_credits_title":"Top up credits","btn.admin":"🛡️ Admin","btn.admin_title":"Admin Panel","btn.send":"Send","btn.mode_text":"Text","btn.mode_audio":"Voice","btn.tab_subscription":"⭐ Monthly subscription","btn.tab_onetime":"💎 One-time","btn.manage_subscription":"⚙️ Manage subscription","btn.replay_audio":"🔊 Listen by voice","btn.generating":"⏳ Generating...","btn.consent_accept":"Accept","btn.consent_reject":"Decline","btn.consent_on":"I agree","btn.consent_off":"No thanks","auth.subtitle":"An AI assistant inspired by Zdenka Filipová. Discover personal guidance, inspiration, and gentle support for everyday life.","auth.first_name_placeholder":"First name *","auth.last_name_placeholder":"Last name","auth.dob_placeholder":"Date of birth * DD/MM/YYYY","auth.dob_hint":"Format: DD/MM/YYYY or DD.MM.YYYY","auth.email_placeholder":"Email","auth.password_placeholder":"Password","auth.password_confirm_placeholder":"Confirm password","auth.gdpr_html":"I consent to the processing of my personal data under GDPR for the purpose of providing the guidance service. See details in the \u003ca href=\"/soukromi.html\" target=\"_blank\" rel=\"noopener\"\u003eprivacy policy\u003c/a\u003e.","auth.toggle_to_register":"Don't have an account? Create one","auth.toggle_to_login":"Already have an account? Sign in","auth.reset_modal_title":"🔑 Set a new password","auth.new_password_placeholder":"New password","auth.new_password_confirm_placeholder":"Confirm new password","auth.err_missing_credentials":"Please enter your email and password.","auth.err_invalid_credentials":"Invalid email or password.","auth.err_missing_first_name":"Please enter your first name.","auth.err_password_short":"Password must be at least 6 characters long.","auth.err_password_mismatch":"Passwords do not match.","auth.err_missing_dob":"Please enter your date of birth.","auth.err_dob_format":"Please enter your date of birth as DD/MM/YYYY.","auth.err_gdpr_required":"GDPR consent is required to process your date of birth.","auth.err_already_registered":"This email is already registered. Please try signing in.","auth.err_rate_limit":"Too many attempts. Please try again in a moment.","auth.err_email_not_authorized":"This email address cannot be used for registration.","auth.err_register_failed":"Registration failed: {reason}","auth.err_unknown":"Unknown error","auth.register_success":"Registration successful! Please check your email to confirm your account.","auth.err_forgot_no_email":"Please enter your email to reset your password.","auth.forgot_sent":"A password reset link has been sent to your email.","auth.err_forgot_failed":"Could not send the reset link.","auth.password_changed":"Your password has been updated!","auth.err_password_change_failed":"Could not update password: {reason}","auth.err_otp_expired":"Your password reset link has expired. Please request a new one.","auth.err_access_denied":"Access denied. The link is invalid or has already been used.","auth.err_otp_invalid":"This link is invalid. Please request a new one.","auth.err_link_invalid":"This link is invalid or has expired. Please try again.","chat.input_placeholder":"Write your question...","chat.disclaimer":"⚠️ This is an AI — responses are computer-generated. It does not replace medical or psychological care.","chat.welcome_title":"Welcome to AI Zdenka","chat.welcome_body":"I am an AI assistant inspired by Zdenka Filipová. I can offer you personal guidance, inspiration, and warm support for everyday life.","chat.welcome_section_ask":"🔮 Ask me anything","chat.welcome_section_cards":"🃏 Card readings","chat.suggestion_1":"How can I change my life?","chat.suggestion_2":"I need guidance about a relationship","chat.suggestion_3":"I am looking for direction on my path","chat.suggestion_4":"How can I find inner peace?","chat.suggestion_card_magic":"🗺️ Draw Magic Maps for me","chat.suggestion_card_tarot":"🔮 Draw Tarot cards for me","chat.suggestion_card_health":"💊 Draw Health Cards for me","chat.suggestion_card_any":"🃏 Draw cards for me","chat.privacy_aria_label":"Privacy and analytics settings — {email}","chat.mode_modal_title":"How would you like to receive replies?","chat.mode_modal_note":"This choice cannot be changed during the conversation.","chat.responding":"AI Zdenka is responding...","chat.loading_audio":"Loading audio...","chat.audio_unavailable":"🔊 Audio is no longer available","chat.audio_load_error":"🔊 Error loading audio","chat.audio_rate_limit":"⏳ Voice reply limit reached","chat.audio_insufficient_credits":"💎 Not enough credits for a voice reply (5 credits)","chat.audio_not_available":"❌ Voice reply is unavailable","chat.audio_gen_error":"❌ Error generating voice","chat.audio_voice_failed":"✨ The voice could not be summoned right now — your text reply is above. No voice credits were charged. 🙏","chat.connection_weak":"✨ The connection to Zdenka is faint right now — please try again in a moment. Nothing was charged. 🙏","chat.connection_interrupted":"✨ The connection to Zdenka was interrupted — please try again in a moment. Nothing was charged. 🙏","chat.session_expired_reload":"❌ Your session has expired. Please refresh the page.","chat.session_expired_relogin":"❌ Your session has expired. Please refresh the page and sign in again.","chat.out_of_credits":"✨ Dear soul, AI Zdenka would love to answer you, but your credits have just run out. Top them up and we can continue our shared journey. 💎","chat.rate_limit_messages":"⏳ You have reached the message limit. Please try again shortly.","chat.generic_error":"I'm sorry, something went wrong.","chat.admin_tokens_count":"🔤 {count} tokens","purchase.modal_title":"💎 Credits \u0026 Subscription","purchase.sub_subtitle_default":"Save on credits with a monthly subscription","purchase.sub_subtitle_canceled":"Your subscription was canceled. Choose a plan to renew.","purchase.sub_subtitle_change":"Select another plan to change your subscription.","purchase.sub_footer":"Credits are added every month · Unused credits do not roll over","purchase.sub_valid_until":"Active until {date}","purchase.sub_next_renewal":"Next renewal: {date}","purchase.sub_svetlo_credits":"50 credits","purchase.sub_svetlo_detail":"50 messages · 10 readings · 10 audio","purchase.sub_cesta_credits":"150 credits","purchase.sub_cesta_detail":"150 messages · 30 readings · 30 audio","purchase.sub_zmena_credits":"300 credits","purchase.sub_zmena_detail":"300 messages · 60 readings · 60 audio","purchase.sub_change_confirm":"Would you like to switch your subscription to the \"{tier}\" plan? The change takes effect immediately.","purchase.sub_changing":"⏳ Updating subscription...","purchase.sub_changed":"Subscription updated!","purchase.sub_change_failed":"Could not change subscription.","purchase.sub_portal_opening":"⏳ Opening subscription management...","purchase.sub_portal_failed":"Could not open subscription management.","purchase.onetime_subtitle":"Choose a credit pack","purchase.onetime_footer":"1 credit = text reply · 5 credits = card reading · 5 credits = voice reply","purchase.pkg_small_label":"credits — Mini","purchase.pkg_small_price":"390 CZK","purchase.pkg_small_detail":"25 messages · 5 readings · 5 audio","purchase.pkg_medium_label":"credits — Standard","purchase.pkg_medium_price":"890 CZK","purchase.pkg_medium_detail":"70 messages · 14 readings · 14 audio","purchase.pkg_large_label":"credits — Turbo","purchase.pkg_large_price":"1,990 CZK","purchase.pkg_large_detail":"180 messages · 36 readings · 36 audio","purchase.pkg_test_label":"credit — TEST","purchase.pkg_test_price":"20 CZK","purchase.pkg_test_detail":"Payment \u0026 tracking verification · Stripe min. is 15 CZK","purchase.redirecting":"⏳ Redirecting to checkout...","purchase.session_expired":"❌ Your session has expired.","purchase.failed":"Purchase failed.","purchase.missing_url":"❌ Error: missing checkout link.","purchase.connection_error":"❌ Connection error.","purchase.processing":"⏳ Processing payment...","purchase.added_credits":"✅ Added {added} credits! Thank you for your purchase.","purchase.payment_received":"✅ Payment received! Your credits will be added shortly.","purchase.payment_cancelled":"Payment was canceled.","purchase.sub_processing":"⏳ Processing subscription...","purchase.sub_activated_credits":"✅ Subscription activated! Added {added} credits.","purchase.sub_activated_pending":"✅ Subscription activated! Your credits will be added shortly.","purchase.sub_cancelled":"Subscription checkout was canceled.","consent.banner_aria_label":"Cookie consent","consent.banner_html":"We would like to measure visits and the effectiveness of our ads using Google Analytics and Meta Pixel. Nothing is sent without your consent. Learn more in our \u003ca href=\"/soukromi.html\"\u003eprivacy policy\u003c/a\u003e.","consent.settings_aria_label":"Privacy settings","consent.settings_title":"Your privacy","consent.settings_lead":"What you write to Zdenka stays between the two of you. We never send the content of your consultations anywhere.","consent.settings_question":"May we measure how many people visit and whether our ads are helpful? Current choice: {state}.","consent.state_yes":"yes","consent.state_no":"no","consent.state_undecided":"not decided yet","errors.FREE_CREDITS_GATE":"✨ Dear soul, AI Zdenka would love to answer you, but your credits have just run out. Top them up and we can continue our shared journey. 💎","errors.INSUFFICIENT_CREDITS":"✨ Dear soul, AI Zdenka would love to answer you, but your credits have just run out. Top them up and we can continue our shared journey. 💎","errors.RATE_LIMITED":"⏳ You have reached the message limit. Please try again shortly.","errors.UNAUTHORIZED":"❌ Your session has expired. Please refresh the page and sign in again.","errors.INVALID_PACKAGE":"Invalid credit package.","errors.INVALID_TIER":"Invalid subscription plan.","errors.NO_SUBSCRIPTION":"You do not have an active subscription.","errors.TTS_FAILED":"✨ The voice could not be summoned right now — your text reply is above. No voice credits were charged. 🙏","errors.SERVER_ERROR":"I'm sorry, something went wrong.","cards.image_coming_soon":"Artwork coming soon","cards.health.1":"Anorexia","cards.health.2":"Asthma \u0026 Breathing","cards.health.3":"Aches \u0026 Pain","cards.health.4":"Womb","cards.health.5":"Childhood Illnesses","cards.health.6":"Snoring","cards.health.7":"Anemia","cards.health.8":"Immune System","cards.health.9":"Heart Attack","cards.health.10":"Liver","cards.health.11":"Esophagus","cards.health.12":"Joints","cards.health.13":"Knees","cards.health.14":"Rectum","cards.health.15":"Blood","cards.health.16":"Cramps","cards.health.17":"Skin","cards.health.18":"Yeast \u0026 Candida","cards.health.19":"Kidneys","cards.health.20":"Elbows","cards.health.21":"Tonsils","cards.health.22":"Urinary Tract","cards.health.23":"Diabetes","cards.health.24":"Stroke","cards.health.25":"Overweight","cards.health.26":"Nails","cards.health.27":"Loss of Appetite","cards.health.28":"Legs \u0026 Feet","cards.health.29":"Eyes","cards.health.30":"Heartburn","cards.health.31":"Lungs","cards.health.32":"Spinal Discs","cards.health.33":"Reproductive Organs","cards.health.34":"Cracked Heels","cards.health.35":"Prostate","cards.health.36":"Cancer","cards.health.37":"Rheumatism","cards.health.38":"Hands \u0026 Arms","cards.health.39":"Appendix","cards.health.40":"Spleen","cards.health.41":"Pancreas","cards.health.42":"Heart","cards.health.43":"Intestines","cards.health.44":"Thyroid","cards.health.45":"Ears","cards.health.46":"Injury \u0026 Trauma","cards.health.47":"Ovaries","cards.health.48":"Hair \u0026 Hair Loss","cards.health.49":"Congenital Conditions","cards.health.50":"Back \u0026 Spine","cards.health.51":"Addiction","cards.health.52":"Teeth","cards.health.53":"Stomach","cards.health.54":"Veins \u0026 Circulation","cards.health.55":"Gallbladder","cards.health.56":"Glands","cards.health.57":"Gallbladder","cards.magic.1":"Bone Collector","cards.magic.2":"Gentle Gardener","cards.magic.3":"Wizard of Awareness","cards.magic.4":"Spirit of Place","cards.magic.5":"Goblins","cards.magic.6":"Mountain","cards.magic.7":"Into the Unknown","cards.magic.8":"Coming Together","cards.magic.9":"The Storm","cards.magic.10":"Rock Bottom","cards.magic.11":"Finding Balance","cards.magic.12":"Slow and Steady","cards.magic.13":"Solitude","cards.magic.14":"Ride the Wave","cards.magic.15":"One-Ring Circus","cards.magic.16":"Rescue","cards.magic.17":"Ghostlands","cards.magic.18":"Magic Stream","cards.magic.19":"Dragon's Lair","cards.magic.20":"Taking Flight","cards.magic.21":"Field of Dreams","cards.magic.22":"Intention","cards.magic.23":"Golden Palace","cards.magic.24":"Stuck in the Mud","cards.magic.25":"Transformation","cards.magic.26":"Deep Freeze","cards.magic.27":"Home","cards.magic.28":"Movement","cards.magic.29":"Coming to Life","cards.magic.30":"Making a Choice","cards.magic.31":"Dry Desert","cards.magic.32":"Miracle Prayer","cards.magic.33":"Peaks of Joy","cards.magic.34":"Spark","cards.magic.35":"Education","cards.magic.36":"Commitment","cards.magic.37":"Cleaning House","cards.magic.38":"Healing Wounds","cards.magic.39":"Protecting Treasure","cards.magic.40":"Follow the Leader","cards.magic.41":"Unexpected Visitors","cards.magic.42":"Wide Open","cards.magic.43":"Details, Details","cards.magic.44":"Strength","cards.magic.45":"Sad Embrace","cards.magic.46":"Parting Ways","cards.magic.47":"Sacred Pool","cards.magic.48":"Wishing Well","cards.magic.49":"Amulet","cards.magic.50":"Compass","cards.magic.51":"Moonlight","cards.magic.52":"Magical Momentum","cards.magic.53":"Listening","cards.magic.54":"Encouragement","cards.tarot.1":"The Fool","cards.tarot.2":"The Magician","cards.tarot.3":"The High Priestess","cards.tarot.4":"The Empress","cards.tarot.5":"The Emperor","cards.tarot.6":"The Hierophant","cards.tarot.7":"The Lovers","cards.tarot.8":"The Chariot","cards.tarot.9":"Strength","cards.tarot.10":"The Hermit","cards.tarot.11":"Wheel of Fortune","cards.tarot.12":"Justice","cards.tarot.13":"The Hanged Man","cards.tarot.14":"Death","cards.tarot.15":"Temperance","cards.tarot.16":"The Devil","cards.tarot.17":"The Tower","cards.tarot.18":"The Star","cards.tarot.19":"The Moon","cards.tarot.20":"The Sun","cards.tarot.21":"Judgement","cards.tarot.22":"The World","cards.tarot.23":"Ace of Cups","cards.tarot.24":"Two of Cups","cards.tarot.25":"Three of Cups","cards.tarot.26":"Four of Cups","cards.tarot.27":"Five of Cups","cards.tarot.28":"Six of Cups","cards.tarot.29":"Seven of Cups","cards.tarot.30":"Eight of Cups","cards.tarot.31":"Nine of Cups","cards.tarot.32":"Ten of Cups","cards.tarot.33":"Page of Cups","cards.tarot.34":"Knight of Cups","cards.tarot.35":"Queen of Cups","cards.tarot.36":"King of Cups","cards.tarot.37":"Ace of Wands","cards.tarot.38":"Two of Wands","cards.tarot.39":"Three of Wands","cards.tarot.40":"Four of Wands","cards.tarot.41":"Five of Wands","cards.tarot.42":"Six of Wands","cards.tarot.43":"Seven of Wands","cards.tarot.44":"Eight of Wands","cards.tarot.45":"Nine of Wands","cards.tarot.46":"Ten of Wands","cards.tarot.47":"Page of Wands","cards.tarot.48":"Knight of Wands","cards.tarot.49":"Queen of Wands","cards.tarot.50":"King of Wands","cards.tarot.51":"Ace of Swords","cards.tarot.52":"Two of Swords","cards.tarot.53":"Three of Swords","cards.tarot.54":"Four of Swords","cards.tarot.55":"Five of Swords","cards.tarot.56":"Six of Swords","cards.tarot.57":"Seven of Swords","cards.tarot.58":"Eight of Swords","cards.tarot.59":"Nine of Swords","cards.tarot.60":"Ten of Swords","cards.tarot.61":"Page of Swords","cards.tarot.62":"Knight of Swords","cards.tarot.63":"Queen of Swords","cards.tarot.64":"King of Swords","cards.tarot.65":"Ace of Pentacles","cards.tarot.66":"Two of Pentacles","cards.tarot.67":"Three of Pentacles","cards.tarot.68":"Four of Pentacles","cards.tarot.69":"Five of Pentacles","cards.tarot.70":"Six of Pentacles","cards.tarot.71":"Seven of Pentacles","cards.tarot.72":"Eight of Pentacles","cards.tarot.73":"Nine of Pentacles","cards.tarot.74":"Ten of Pentacles","cards.tarot.75":"Page of Pentacles","cards.tarot.76":"Knight of Pentacles","cards.tarot.77":"Queen of Pentacles","cards.tarot.78":"King of Pentacles"}</script>
+<script id="i18n-consent" type="application/json">{"bannerAriaLabel":"Cookie consent","bannerHtml":"We would like to measure visits and the effectiveness of our ads using Google Analytics and Meta Pixel. Nothing is sent without your consent. Learn more in our \u003ca href=\"/soukromi.html\"\u003eprivacy policy\u003c/a\u003e.","rejectBtn":"Decline","acceptBtn":"Accept","settingsAriaLabel":"Privacy settings","closeAriaLabel":"Close","settingsTitle":"Your privacy","settingsLead":"What you write to Zdenka stays between the two of you. We never send the content of your consultations anywhere.","settingsQuestion":"May we measure how many people visit and whether our ads are helpful? Current choice: {state}.","stateYes":"yes","stateNo":"no","stateUndecided":"not decided yet","offBtn":"No thanks","onBtn":"I agree"}</script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- AUTH SCREEN -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-lang-bar">
+    <label class="lang-switcher" data-i18n-title="label.language_switcher" title="Language">
+      <span class="lang-switcher-icon" aria-hidden="true">🌐</span>
+      <select class="lang-select" id="authLangSelect" data-lang-switcher data-i18n-aria-label="label.language_switcher" aria-label="Language"><option value="cs" lang="cs">Čeština</option><option value="sk" lang="sk">Slovenčina</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr" selected>✓ Français</option><option value="it" lang="it">Italiano</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="zh" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option><option value="ja" lang="ja">日本語</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option><option value="tr" lang="tr">Türkçe</option></select>
+    </label>
+  </div>
+  <img src="/images/logo.jpg" data-i18n-alt="label.logo_alt" alt="AI Zdenka" class="logo-icon">
+  <h1 data-i18n="label.brand">AI Zdenka</h1>
+  <p data-i18n="auth.subtitle">An AI assistant inspired by Zdenka Filipová. Discover personal guidance, inspiration, and gentle support for everyday life.</p>
+  <form class="auth-form" onsubmit="return false" autocomplete="on">
+    <div id="registerFields" class="hidden">
+      <div class="auth-name-row">
+        <input type="text" class="auth-input" id="authFirstName" data-i18n-placeholder="auth.first_name_placeholder" placeholder="First name *" autocomplete="given-name" required>
+        <input type="text" class="auth-input" id="authLastName" data-i18n-placeholder="auth.last_name_placeholder" placeholder="Last name" autocomplete="family-name">
+      </div>
+      <input type="text" class="auth-input" id="authDob" data-i18n-placeholder="auth.dob_placeholder" data-i18n-title="auth.dob_hint" placeholder="Date of birth * DD/MM/YYYY" title="Format: DD/MM/YYYY or DD.MM.YYYY" inputmode="numeric" maxlength="10">
+      <label class="auth-gdpr-label">
+        <input type="checkbox" id="authGdpr">
+        <span data-i18n-html="auth.gdpr_html">I consent to the processing of my personal data under GDPR for the purpose of providing the guidance service. See details in the <a href="/soukromi.html" target="_blank" rel="noopener">privacy policy</a>.</span>
+      </label>
+    </div>
+    <input type="email" class="auth-input" id="authEmail" data-i18n-placeholder="auth.email_placeholder" placeholder="Email" autocomplete="email">
+    <input type="password" class="auth-input" id="authPassword" data-i18n-placeholder="auth.password_placeholder" placeholder="Password" autocomplete="current-password">
+    <input type="password" class="auth-input hidden" id="authPasswordConfirm" data-i18n-placeholder="auth.password_confirm_placeholder" placeholder="Confirm password" autocomplete="new-password">
+    <button type="button" class="btn-enter" id="loginBtn" onclick="handleLogin()" data-i18n="btn.login">Sign in</button>
+    <button type="button" class="btn-enter hidden" id="registerBtn" onclick="handleRegister()" data-i18n="btn.register">Create account</button>
+    <div class="auth-error" id="authError"></div>
+    <button type="button" class="auth-link" id="authToggle" onclick="toggleAuthMode()" data-i18n="auth.toggle_to_register">Don't have an account? Create one</button>
+    <button type="button" class="auth-link" id="forgotPasswordBtn" onclick="handleForgotPassword()" data-i18n="btn.forgot_password">Forgot your password?</button>
+  </form>
+</div>
+
+<!-- CHAT APP -->
+<div class="chat-app hidden" id="chatApp">
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  <!-- Sidebar -->
+  <div class="chat-sidebar">
+    <div class="sidebar-header">
+      <button class="btn-new-conv" onclick="startNewConversation()" data-i18n="btn.new_consultation">✦ New consultation</button>
+    </div>
+    <div id="conversationList"></div>
+    <div class="sidebar-footer">
+      <!-- The address doubles as the way into privacy settings: withdrawing consent must
+           be as easy as giving it (GDPR Art. 7(3)), and the privacy page is linked only
+           from the registration form, which a signed-in visitor never sees again. -->
+      <button class="user-email" id="userName" onclick="openConsentSettings()" data-i18n-title="label.privacy_settings" title="Privacy settings"></button>
+      <button class="btn-logout" onclick="handleLogout()" data-i18n="btn.logout">Sign out</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="chat-main">
+    <div class="chat-header">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" data-i18n-title="label.sidebar_toggle" data-i18n-aria-label="label.sidebar_toggle" title="Conversation history" aria-label="Conversation history">☰</button>
+      <img src="/images/logo.jpg" data-i18n-alt="label.avatar_alt" alt="Zdenka" class="chat-avatar">
+      <div class="chat-header-info">
+        <h2 data-i18n="label.zdenka_name">Zdenka Filipová</h2>
+        <p><span class="online-dot"></span> <span data-i18n="label.assistant_role">AI Assistant</span></p>
+      </div>
+      <div class="credit-display" id="creditDisplay">
+        <span class="subscription-badge hidden" id="subscriptionBadge"></span>
+        <span class="credit-balance" id="userCredits">💎 —</span>
+        <button class="credit-buy-btn" id="creditBuyBtn" onclick="openPurchaseModal()" data-i18n="btn.buy_credits" data-i18n-title="btn.buy_credits_title" title="Top up credits">💎 Top up credits</button>
+      </div>
+      <label class="lang-switcher chat-lang-switcher" data-i18n-title="label.language_switcher" title="Language">
+        <span class="lang-switcher-icon" aria-hidden="true">🌐</span>
+        <select class="lang-select" id="chatLangSelect" data-lang-switcher data-i18n-aria-label="label.language_switcher" aria-label="Language"><option value="cs" lang="cs">Čeština</option><option value="sk" lang="sk">Slovenčina</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr" selected>✓ Français</option><option value="it" lang="it">Italiano</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="zh" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option><option value="ja" lang="ja">日本語</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option><option value="tr" lang="tr">Türkçe</option></select>
+      </label>
+      <a class="btn-admin hidden" id="adminLink" href="/admin.html" data-i18n="btn.admin" data-i18n-title="btn.admin_title" title="Admin Panel">🛡️ Admin</a>
+    </div>
+    <div class="conv-title-bar" id="convTitleBar">
+      <span class="conv-title-icon">💬</span>
+      <span class="conv-title-text" id="convTitleText" data-i18n="label.new_consultation">New consultation</span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-msg">
+        <div class="icon">✨</div>
+        <h3 data-i18n="chat.welcome_title">Welcome to AI Zdenka</h3>
+        <p data-i18n="chat.welcome_body">I am an AI assistant inspired by Zdenka Filipová. I can offer you personal guidance, inspiration, and warm support for everyday life.</p>
+        <div class="suggestions">
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_1">How can I change my life?</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_2">I need guidance about a relationship</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_3">I am looking for direction on my path</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_4">How can I find inner peace?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer" data-i18n="chat.disclaimer">⚠️ This is an AI — responses are computer-generated. It does not replace medical or psychological care.</div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea class="chat-input" id="chatInput" data-i18n-placeholder="chat.input_placeholder" placeholder="Write your question..." rows="1" onkeydown="handleKeyDown(event)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" data-i18n-title="btn.send" data-i18n-aria-label="btn.send" title="Send" aria-label="Send">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mode Choice Modal -->
+<div class="modal-overlay hidden" id="modeModal">
+  <div class="modal-card mode-modal">
+    <h3 data-i18n="chat.mode_modal_title">How would you like to receive replies?</h3>
+    <p class="mode-modal-note" data-i18n="chat.mode_modal_note">This choice cannot be changed during the conversation.</p>
+    <div class="mode-modal-buttons">
+      <button class="mode-choice-btn" onclick="confirmMode('text')">
+        <span class="mode-choice-icon">✉️</span>
+        <span class="mode-choice-label" data-i18n="btn.mode_text">Text</span>
+        <span class="mode-choice-cost" data-i18n="label.mode_text_cost">1 credit / message</span>
+      </button>
+      <button class="mode-choice-btn" onclick="confirmMode('audio')">
+        <span class="mode-choice-icon">🔊</span>
+        <span class="mode-choice-label" data-i18n="btn.mode_audio">Voice</span>
+        <span class="mode-choice-cost" data-i18n="label.mode_audio_cost">5 credits / message</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase / Subscription Modal -->
+<div class="modal-overlay hidden" id="purchaseModal">
+  <div class="modal-card modal-card-wide">
+    <div class="modal-header">
+      <h3 data-i18n="purchase.modal_title">💎 Credits &amp; Subscription</h3>
+      <button class="modal-close" onclick="closePurchaseModal()" data-i18n-aria-label="label.close" aria-label="Close">&times;</button>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabSubscription" onclick="switchPurchaseTab('subscription')" data-i18n="btn.tab_subscription">⭐ Monthly subscription</button>
+      <button class="modal-tab" id="tabOneTime" onclick="switchPurchaseTab('onetime')" data-i18n="btn.tab_onetime">💎 One-time</button>
+    </div>
+
+    <!-- Subscription Tab -->
+    <div class="tab-content" id="tabContentSubscription">
+      <!-- Active subscription info (shown dynamically) -->
+      <div class="active-sub-banner hidden" id="activeSubBanner">
+        <div class="active-sub-info">
+          <span class="active-sub-tier" id="activeSubTier"></span>
+          <span class="active-sub-status" id="activeSubStatus"></span>
+        </div>
+        <button class="btn-manage-sub" onclick="openBillingPortal()" data-i18n="btn.manage_subscription">⚙️ Manage subscription</button>
+      </div>
+
+      <p class="modal-subtitle" id="subSubtitle" data-i18n="purchase.sub_subtitle_default">Save on credits with a monthly subscription</p>
+      <div class="subscription-grid">
+        <div class="sub-card" id="subCardSvetlo" onclick="subscribeTier('svetlo')" data-i18n-current-label="label.sub_current" data-current-label="✓ Current">
+          <div class="sub-tier-name" data-i18n="label.sub_tier_svetlo">Light</div>
+          <div class="sub-price">550 <span data-i18n="label.sub_per_month">CZK/month</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_svetlo_credits">50 credits</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_svetlo_detail">50 messages · 10 readings · 10 audio</div>
+        </div>
+        <div class="sub-card popular" id="subCardCesta" onclick="subscribeTier('cesta')" data-i18n-current-label="label.sub_current" data-current-label="✓ Current">
+          <div class="sub-badge" data-i18n="label.sub_popular">Most popular</div>
+          <div class="sub-tier-name" data-i18n="label.sub_tier_cesta">Path</div>
+          <div class="sub-price">1 490 <span data-i18n="label.sub_per_month">CZK/month</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_cesta_credits">150 credits</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_cesta_detail">150 messages · 30 readings · 30 audio</div>
+        </div>
+        <div class="sub-card" id="subCardZmena" onclick="subscribeTier('zmena')" data-i18n-current-label="label.sub_current" data-current-label="✓ Current">
+          <div class="sub-tier-name" data-i18n="label.sub_tier_zmena">Change</div>
+          <div class="sub-price">2 800 <span data-i18n="label.sub_per_month">CZK/month</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_zmena_credits">300 credits</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_zmena_detail">300 messages · 60 readings · 60 audio</div>
+        </div>
+      </div>
+      <p class="modal-footer-text" data-i18n="purchase.sub_footer">Credits are added every month · Unused credits do not roll over</p>
+    </div>
+
+    <!-- One-Time Tab -->
+    <div class="tab-content hidden" id="tabContentOnetime">
+      <p class="modal-subtitle" data-i18n="purchase.onetime_subtitle">Choose a credit pack</p>
+      <div class="package-grid">
+        <div class="package-card" onclick="purchaseCredits('small')">
+          <div class="package-amount">25</div>
+          <div class="package-label" data-i18n="purchase.pkg_small_label">credits — Mini</div>
+          <div class="package-price" data-i18n="purchase.pkg_small_price">390 CZK</div>
+          <div class="package-detail" data-i18n="purchase.pkg_small_detail">25 messages · 5 readings · 5 audio</div>
+        </div>
+        <div class="package-card popular" onclick="purchaseCredits('medium')">
+          <div class="package-badge" data-i18n="label.pkg_popular">Popular</div>
+          <div class="package-amount">70</div>
+          <div class="package-label" data-i18n="purchase.pkg_medium_label">credits — Standard</div>
+          <div class="package-price" data-i18n="purchase.pkg_medium_price">890 CZK</div>
+          <div class="package-detail" data-i18n="purchase.pkg_medium_detail">70 messages · 14 readings · 14 audio</div>
+        </div>
+        <div class="package-card" onclick="purchaseCredits('large')">
+          <div class="package-amount">180</div>
+          <div class="package-label" data-i18n="purchase.pkg_large_label">credits — Turbo</div>
+          <div class="package-price" data-i18n="purchase.pkg_large_price">1,990 CZK</div>
+          <div class="package-detail" data-i18n="purchase.pkg_large_detail">180 messages · 36 readings · 36 audio</div>
+        </div>
+        <!-- Admin-only test purchase. Revealed by app.js when app_metadata.role is
+             'admin'; the backend enforces the same check, so hiding it here is
+             convenience, not security. -->
+        <div class="package-card hidden" id="testPackageCard" onclick="purchaseCredits('test')">
+          <div class="package-amount">1</div>
+          <div class="package-label" data-i18n="purchase.pkg_test_label">credit — TEST</div>
+          <div class="package-price" data-i18n="purchase.pkg_test_price">20 CZK</div>
+          <div class="package-detail" data-i18n="purchase.pkg_test_detail">Payment &amp; tracking verification · Stripe min. is 15 CZK</div>
+        </div>
+      </div>
+      <p class="modal-footer-text" data-i18n="purchase.onetime_footer">1 credit = text reply · 5 credits = card reading · 5 credits = voice reply</p>
+    </div>
+
+    <div class="purchase-status hidden" id="purchaseStatus"></div>
+  </div>
+</div>
+
+<!-- Load order: config.js -> i18n.js -> consent.js -> app.js -->
+<script src="/config.js?v=1"></script>
+<script src="/i18n.js?v=i18n1"></script>
+<script src="/consent.js?v=i18n1"></script>
+<script src="/app.js?v=i18n1"></script>
+</body>
+</html>

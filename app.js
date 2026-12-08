@@ -8,6 +8,24 @@ const SUPABASE_ANON_KEY = window.AIZ_CONFIG.supabaseAnonKey;
 
 const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
+// ============ I18N HELPERS ============
+const I18N = window.AIZ_I18N;
+function t(key, params) {
+  return I18N ? I18N.t(key, params) : key;
+}
+function currentLang() {
+  return I18N ? I18N.lang : 'cs';
+}
+function resolveServerError(body, fallbackKey) {
+  if (body && typeof body.code === 'string' && body.code) {
+    const codeKey = 'errors.' + body.code;
+    if (I18N && I18N.has(codeKey)) return t(codeKey);
+  }
+  if (body && typeof body.error === 'string' && body.error) return body.error;
+  if (body && typeof body.message === 'string' && body.message) return body.message;
+  return t(fallbackKey);
+}
+
 let responseMode = 'text';
 let modeLockedForConversation = false;
 let conversationHistory = [];
@@ -16,65 +34,66 @@ let currentConversationId = null;
 let isAdmin = false;
 
 // ============ HEALTH CARD DATA ============
-const CARD_IMAGE_BASE = 'images/karty_zdravi/';
+// Card names come from the i18n dictionary (cards.health.<id>); only images stay here.
+const CARD_IMAGE_BASE = '/images/karty_zdravi/';
 const CARD_DATA = {
-  1: { name: 'Anorexie', image: CARD_IMAGE_BASE + '0.webp' },
-  2: { name: 'Astma, dýchání', image: CARD_IMAGE_BASE + '1.webp' },
-  3: { name: 'Bolesti', image: CARD_IMAGE_BASE + '2.webp' },
-  4: { name: 'Děloha', image: CARD_IMAGE_BASE + '3.webp' },
-  5: { name: 'Dětské nemoci', image: CARD_IMAGE_BASE + '4.webp' },
-  6: { name: 'Chrápání', image: CARD_IMAGE_BASE + '5.webp' },
-  7: { name: 'Chudokrevnost', image: CARD_IMAGE_BASE + '6.webp' },
-  8: { name: 'Imunitní systém', image: CARD_IMAGE_BASE + '7.webp' },
-  9: { name: 'Infarkt', image: CARD_IMAGE_BASE + '8.webp' },
-  10: { name: 'Játra', image: CARD_IMAGE_BASE + '9.webp' },
-  11: { name: 'Jícen', image: CARD_IMAGE_BASE + '10.webp' },
-  12: { name: 'Klouby', image: CARD_IMAGE_BASE + '11.webp' },
-  13: { name: 'Kolena', image: CARD_IMAGE_BASE + '12.webp' },
-  14: { name: 'Konečník', image: CARD_IMAGE_BASE + '13.webp' },
-  15: { name: 'Krev', image: CARD_IMAGE_BASE + '14.webp' },
-  16: { name: 'Křeče', image: CARD_IMAGE_BASE + '15.webp' },
-  17: { name: 'Kůže', image: CARD_IMAGE_BASE + '16.webp' },
-  18: { name: 'Kvasinky', image: CARD_IMAGE_BASE + '17.webp' },
-  19: { name: 'Ledviny', image: CARD_IMAGE_BASE + '18.webp' },
-  20: { name: 'Lokty', image: CARD_IMAGE_BASE + '19.webp' },
-  21: { name: 'Mandle', image: CARD_IMAGE_BASE + '20.webp' },
-  22: { name: 'Močové cesty', image: CARD_IMAGE_BASE + '21.webp' },
-  23: { name: 'Cukrovka', image: CARD_IMAGE_BASE + '22.webp' },
-  24: { name: 'Mozková mrtvice', image: CARD_IMAGE_BASE + '23.webp' },
-  25: { name: 'Nadváha', image: CARD_IMAGE_BASE + '24.webp' },
-  26: { name: 'Nehty', image: CARD_IMAGE_BASE + '25.webp' },
-  27: { name: 'Nechuť k jídlu', image: CARD_IMAGE_BASE + '26.webp' },
-  28: { name: 'Nohy', image: CARD_IMAGE_BASE + '27.webp' },
-  29: { name: 'Oči', image: CARD_IMAGE_BASE + '28.webp' },
-  30: { name: 'Pálení žáhy', image: CARD_IMAGE_BASE + '29.webp' },
-  31: { name: 'Plíce', image: CARD_IMAGE_BASE + '30.webp' },
-  32: { name: 'Ploténky', image: CARD_IMAGE_BASE + '31.webp' },
-  33: { name: 'Pohlavní orgány', image: CARD_IMAGE_BASE + '32.webp' },
-  34: { name: 'Popraskané paty', image: CARD_IMAGE_BASE + '33.webp' },
-  35: { name: 'Prostata', image: CARD_IMAGE_BASE + '34.webp' },
-  36: { name: 'Rakovina', image: CARD_IMAGE_BASE + '35.webp' },
-  37: { name: 'Revma', image: CARD_IMAGE_BASE + '36.webp' },
-  38: { name: 'Ruce', image: CARD_IMAGE_BASE + '37.webp' },
-  39: { name: 'Slepé střevo', image: CARD_IMAGE_BASE + '38.webp' },
-  40: { name: 'Slezina', image: CARD_IMAGE_BASE + '39.webp' },
-  41: { name: 'Slinivka', image: CARD_IMAGE_BASE + '40.webp' },
-  42: { name: 'Srdce', image: CARD_IMAGE_BASE + '41.webp' },
-  43: { name: 'Střevo', image: CARD_IMAGE_BASE + '42.webp' },
-  44: { name: 'Štítná žláza', image: CARD_IMAGE_BASE + '43.webp' },
-  45: { name: 'Uši', image: CARD_IMAGE_BASE + '44.webp' },
-  46: { name: 'Úraz / Zranění', image: CARD_IMAGE_BASE + '45.webp' },
-  47: { name: 'Vajíčka', image: CARD_IMAGE_BASE + '46.webp' },
-  48: { name: 'Vlasy / Plešatost', image: CARD_IMAGE_BASE + '47.webp' },
-  49: { name: 'Vrozené vady', image: CARD_IMAGE_BASE + '48.webp' },
-  50: { name: 'Záda / Páteř', image: CARD_IMAGE_BASE + '49.webp' },
-  51: { name: 'Závislost', image: CARD_IMAGE_BASE + '52.webp' },
-  52: { name: 'Zuby', image: CARD_IMAGE_BASE + '53.webp' },
-  53: { name: 'Žaludek', image: CARD_IMAGE_BASE + '57.webp' },
-  54: { name: 'Žíly a žilní systém', image: CARD_IMAGE_BASE + '55.webp' },
-  55: { name: 'Žlučník', image: CARD_IMAGE_BASE + '56.webp' },
-  56: { name: 'Žlázy', image: CARD_IMAGE_BASE + 'zlazy.webp' },
-  57: { name: 'Žlučník', image: CARD_IMAGE_BASE + 'zlucnik.webp' },
+  1: { image: CARD_IMAGE_BASE + '0.webp' },
+  2: { image: CARD_IMAGE_BASE + '1.webp' },
+  3: { image: CARD_IMAGE_BASE + '2.webp' },
+  4: { image: CARD_IMAGE_BASE + '3.webp' },
+  5: { image: CARD_IMAGE_BASE + '4.webp' },
+  6: { image: CARD_IMAGE_BASE + '5.webp' },
+  7: { image: CARD_IMAGE_BASE + '6.webp' },
+  8: { image: CARD_IMAGE_BASE + '7.webp' },
+  9: { image: CARD_IMAGE_BASE + '8.webp' },
+  10: { image: CARD_IMAGE_BASE + '9.webp' },
+  11: { image: CARD_IMAGE_BASE + '10.webp' },
+  12: { image: CARD_IMAGE_BASE + '11.webp' },
+  13: { image: CARD_IMAGE_BASE + '12.webp' },
+  14: { image: CARD_IMAGE_BASE + '13.webp' },
+  15: { image: CARD_IMAGE_BASE + '14.webp' },
+  16: { image: CARD_IMAGE_BASE + '15.webp' },
+  17: { image: CARD_IMAGE_BASE + '16.webp' },
+  18: { image: CARD_IMAGE_BASE + '17.webp' },
+  19: { image: CARD_IMAGE_BASE + '18.webp' },
+  20: { image: CARD_IMAGE_BASE + '19.webp' },
+  21: { image: CARD_IMAGE_BASE + '20.webp' },
+  22: { image: CARD_IMAGE_BASE + '21.webp' },
+  23: { image: CARD_IMAGE_BASE + '22.webp' },
+  24: { image: CARD_IMAGE_BASE + '23.webp' },
+  25: { image: CARD_IMAGE_BASE + '24.webp' },
+  26: { image: CARD_IMAGE_BASE + '25.webp' },
+  27: { image: CARD_IMAGE_BASE + '26.webp' },
+  28: { image: CARD_IMAGE_BASE + '27.webp' },
+  29: { image: CARD_IMAGE_BASE + '28.webp' },
+  30: { image: CARD_IMAGE_BASE + '29.webp' },
+  31: { image: CARD_IMAGE_BASE + '30.webp' },
+  32: { image: CARD_IMAGE_BASE + '31.webp' },
+  33: { image: CARD_IMAGE_BASE + '32.webp' },
+  34: { image: CARD_IMAGE_BASE + '33.webp' },
+  35: { image: CARD_IMAGE_BASE + '34.webp' },
+  36: { image: CARD_IMAGE_BASE + '35.webp' },
+  37: { image: CARD_IMAGE_BASE + '36.webp' },
+  38: { image: CARD_IMAGE_BASE + '37.webp' },
+  39: { image: CARD_IMAGE_BASE + '38.webp' },
+  40: { image: CARD_IMAGE_BASE + '39.webp' },
+  41: { image: CARD_IMAGE_BASE + '40.webp' },
+  42: { image: CARD_IMAGE_BASE + '41.webp' },
+  43: { image: CARD_IMAGE_BASE + '42.webp' },
+  44: { image: CARD_IMAGE_BASE + '43.webp' },
+  45: { image: CARD_IMAGE_BASE + '44.webp' },
+  46: { image: CARD_IMAGE_BASE + '45.webp' },
+  47: { image: CARD_IMAGE_BASE + '46.webp' },
+  48: { image: CARD_IMAGE_BASE + '47.webp' },
+  49: { image: CARD_IMAGE_BASE + '48.webp' },
+  50: { image: CARD_IMAGE_BASE + '49.webp' },
+  51: { image: CARD_IMAGE_BASE + '52.webp' },
+  52: { image: CARD_IMAGE_BASE + '53.webp' },
+  53: { image: CARD_IMAGE_BASE + '57.webp' },
+  54: { image: CARD_IMAGE_BASE + '55.webp' },
+  55: { image: CARD_IMAGE_BASE + '56.webp' },
+  56: { image: CARD_IMAGE_BASE + 'zlazy.webp' },
+  57: { image: CARD_IMAGE_BASE + 'zlucnik.webp' },
 };
 
 // ============ SIMPLE MARKDOWN RENDERER ============
@@ -94,165 +113,172 @@ function renderSimpleMarkdown(text) {
   return html;
 }
 
-const CARD_POSITIONS = ['Minulost', 'Přítomnost', 'Budoucnost'];
+const CARD_POSITION_KEYS = ['label.pos_past', 'label.pos_present', 'label.pos_future'];
 // Supports both old format [CARD:N:name] and new [CARD:deck:N:name] (exactly 3 capture groups)
 const CARD_MARKER_REGEX = /\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]/g;
 // Deck offer written by the assistant: [DECK_OFFER:magic,tarot] or [DECK_OFFER:magic,tarot,health]
 const DECK_OFFER_REGEX = /\[DECK_OFFER:([a-z,\s]+)\]\n?/g;
 
 // Magic map card images — hosted on GitHub Pages alongside health cards
-const MAGIC_MAP_IMAGE_BASE = 'images/karty_mapy/';
+const MAGIC_MAP_IMAGE_BASE = '/images/karty_mapy/';
 const MAGIC_MAP_DATA = {
-  1: { name: 'Sběratelka kostí', image: MAGIC_MAP_IMAGE_BASE + '1.jpg' },
-  2: { name: 'Vlídná zahradnice', image: MAGIC_MAP_IMAGE_BASE + '2.jpg' },
-  3: { name: 'Čaroděj vnímavosti', image: MAGIC_MAP_IMAGE_BASE + '3.jpg' },
-  4: { name: 'Duch místa', image: MAGIC_MAP_IMAGE_BASE + '4.jpg' },
-  5: { name: 'Skřítci', image: MAGIC_MAP_IMAGE_BASE + '5.jpg' },
-  6: { name: 'Hora', image: MAGIC_MAP_IMAGE_BASE + '6.jpg' },
-  7: { name: 'Do neznáma', image: MAGIC_MAP_IMAGE_BASE + '7.jpg' },
-  8: { name: 'Setkání', image: MAGIC_MAP_IMAGE_BASE + '8.jpg' },
-  9: { name: 'Bouře', image: MAGIC_MAP_IMAGE_BASE + '9.jpg' },
-  10: { name: 'Kamenité dno', image: MAGIC_MAP_IMAGE_BASE + '10.jpg' },
-  11: { name: 'Získání rovnováhy', image: MAGIC_MAP_IMAGE_BASE + '11.jpg' },
-  12: { name: 'Pomalu, ale jistě', image: MAGIC_MAP_IMAGE_BASE + '12.jpg' },
-  13: { name: 'Samota', image: MAGIC_MAP_IMAGE_BASE + '13.jpg' },
-  14: { name: 'Svézt se na vlně', image: MAGIC_MAP_IMAGE_BASE + '14.jpg' },
-  15: { name: 'Cirkus jedné manéže', image: MAGIC_MAP_IMAGE_BASE + '15.jpg' },
-  16: { name: 'Záchrana', image: MAGIC_MAP_IMAGE_BASE + '16.jpg' },
-  17: { name: 'Země duchů', image: MAGIC_MAP_IMAGE_BASE + '17.jpg' },
-  18: { name: 'Zázračný pramen', image: MAGIC_MAP_IMAGE_BASE + '18.jpg' },
-  19: { name: 'Dračí doupě', image: MAGIC_MAP_IMAGE_BASE + '19.jpg' },
-  20: { name: 'Let', image: MAGIC_MAP_IMAGE_BASE + '20.jpg' },
-  21: { name: 'Pole snů', image: MAGIC_MAP_IMAGE_BASE + '21.jpg' },
-  22: { name: 'Úmysl', image: MAGIC_MAP_IMAGE_BASE + '22.jpg' },
-  23: { name: 'Palác ze zlata', image: MAGIC_MAP_IMAGE_BASE + '23.jpg' },
-  24: { name: 'Uvízlý v blátě', image: MAGIC_MAP_IMAGE_BASE + '24.jpg' },
-  25: { name: 'Proměna', image: MAGIC_MAP_IMAGE_BASE + '25.jpg' },
-  26: { name: 'Krutý mráz', image: MAGIC_MAP_IMAGE_BASE + '26.jpg' },
-  27: { name: 'Domov', image: MAGIC_MAP_IMAGE_BASE + '27.jpg' },
-  28: { name: 'Pohyb', image: MAGIC_MAP_IMAGE_BASE + '28.jpg' },
-  29: { name: 'Vstup do života', image: MAGIC_MAP_IMAGE_BASE + '29.jpg' },
-  30: { name: 'Volba', image: MAGIC_MAP_IMAGE_BASE + '30.jpg' },
-  31: { name: 'Vypráhlá poušť', image: MAGIC_MAP_IMAGE_BASE + '31.jpg' },
-  32: { name: 'Zázračná modlitba', image: MAGIC_MAP_IMAGE_BASE + '32.jpg' },
-  33: { name: 'Vrcholky štěstí', image: MAGIC_MAP_IMAGE_BASE + '33.jpg' },
-  34: { name: 'Jiskra', image: MAGIC_MAP_IMAGE_BASE + '34.jpg' },
-  35: { name: 'Vzdělání', image: MAGIC_MAP_IMAGE_BASE + '35.jpg' },
-  36: { name: 'Závazek', image: MAGIC_MAP_IMAGE_BASE + '36.jpg' },
-  37: { name: 'Úklid domu', image: MAGIC_MAP_IMAGE_BASE + '37.jpg' },
-  38: { name: 'Vyléčit zranění', image: MAGIC_MAP_IMAGE_BASE + '38.jpg' },
-  39: { name: 'Chránit poklad', image: MAGIC_MAP_IMAGE_BASE + '39.jpg' },
-  40: { name: 'Následuj vůdce', image: MAGIC_MAP_IMAGE_BASE + '40.jpg' },
-  41: { name: 'Nečekaní hosté', image: MAGIC_MAP_IMAGE_BASE + '41.jpg' },
-  42: { name: 'Otevřeno dokořán', image: MAGIC_MAP_IMAGE_BASE + '42.jpg' },
-  43: { name: 'Detaily, detaily', image: MAGIC_MAP_IMAGE_BASE + '43.jpg' },
-  44: { name: 'Síla', image: MAGIC_MAP_IMAGE_BASE + '44.jpg' },
-  45: { name: 'Smutné objetí', image: MAGIC_MAP_IMAGE_BASE + '45.jpg' },
-  46: { name: 'Rozchod', image: MAGIC_MAP_IMAGE_BASE + '46.jpg' },
-  47: { name: 'Posvátné jezírko', image: MAGIC_MAP_IMAGE_BASE + '47.jpg' },
-  48: { name: 'Studna přání', image: MAGIC_MAP_IMAGE_BASE + '48.jpg' },
-  49: { name: 'Amulet', image: MAGIC_MAP_IMAGE_BASE + '49.jpg' },
-  50: { name: 'Kompas', image: MAGIC_MAP_IMAGE_BASE + '50.jpg' },
-  51: { name: 'Měsíční svit', image: MAGIC_MAP_IMAGE_BASE + '51.jpg' },
-  52: { name: 'Magická hybná síla', image: MAGIC_MAP_IMAGE_BASE + '52.jpg' },
-  53: { name: 'Naslouchání', image: MAGIC_MAP_IMAGE_BASE + '53.jpg' },
-  54: { name: 'Povzbuzení', image: MAGIC_MAP_IMAGE_BASE + '54.jpg' },
+  1: { image: MAGIC_MAP_IMAGE_BASE + '1.jpg' },
+  2: { image: MAGIC_MAP_IMAGE_BASE + '2.jpg' },
+  3: { image: MAGIC_MAP_IMAGE_BASE + '3.jpg' },
+  4: { image: MAGIC_MAP_IMAGE_BASE + '4.jpg' },
+  5: { image: MAGIC_MAP_IMAGE_BASE + '5.jpg' },
+  6: { image: MAGIC_MAP_IMAGE_BASE + '6.jpg' },
+  7: { image: MAGIC_MAP_IMAGE_BASE + '7.jpg' },
+  8: { image: MAGIC_MAP_IMAGE_BASE + '8.jpg' },
+  9: { image: MAGIC_MAP_IMAGE_BASE + '9.jpg' },
+  10: { image: MAGIC_MAP_IMAGE_BASE + '10.jpg' },
+  11: { image: MAGIC_MAP_IMAGE_BASE + '11.jpg' },
+  12: { image: MAGIC_MAP_IMAGE_BASE + '12.jpg' },
+  13: { image: MAGIC_MAP_IMAGE_BASE + '13.jpg' },
+  14: { image: MAGIC_MAP_IMAGE_BASE + '14.jpg' },
+  15: { image: MAGIC_MAP_IMAGE_BASE + '15.jpg' },
+  16: { image: MAGIC_MAP_IMAGE_BASE + '16.jpg' },
+  17: { image: MAGIC_MAP_IMAGE_BASE + '17.jpg' },
+  18: { image: MAGIC_MAP_IMAGE_BASE + '18.jpg' },
+  19: { image: MAGIC_MAP_IMAGE_BASE + '19.jpg' },
+  20: { image: MAGIC_MAP_IMAGE_BASE + '20.jpg' },
+  21: { image: MAGIC_MAP_IMAGE_BASE + '21.jpg' },
+  22: { image: MAGIC_MAP_IMAGE_BASE + '22.jpg' },
+  23: { image: MAGIC_MAP_IMAGE_BASE + '23.jpg' },
+  24: { image: MAGIC_MAP_IMAGE_BASE + '24.jpg' },
+  25: { image: MAGIC_MAP_IMAGE_BASE + '25.jpg' },
+  26: { image: MAGIC_MAP_IMAGE_BASE + '26.jpg' },
+  27: { image: MAGIC_MAP_IMAGE_BASE + '27.jpg' },
+  28: { image: MAGIC_MAP_IMAGE_BASE + '28.jpg' },
+  29: { image: MAGIC_MAP_IMAGE_BASE + '29.jpg' },
+  30: { image: MAGIC_MAP_IMAGE_BASE + '30.jpg' },
+  31: { image: MAGIC_MAP_IMAGE_BASE + '31.jpg' },
+  32: { image: MAGIC_MAP_IMAGE_BASE + '32.jpg' },
+  33: { image: MAGIC_MAP_IMAGE_BASE + '33.jpg' },
+  34: { image: MAGIC_MAP_IMAGE_BASE + '34.jpg' },
+  35: { image: MAGIC_MAP_IMAGE_BASE + '35.jpg' },
+  36: { image: MAGIC_MAP_IMAGE_BASE + '36.jpg' },
+  37: { image: MAGIC_MAP_IMAGE_BASE + '37.jpg' },
+  38: { image: MAGIC_MAP_IMAGE_BASE + '38.jpg' },
+  39: { image: MAGIC_MAP_IMAGE_BASE + '39.jpg' },
+  40: { image: MAGIC_MAP_IMAGE_BASE + '40.jpg' },
+  41: { image: MAGIC_MAP_IMAGE_BASE + '41.jpg' },
+  42: { image: MAGIC_MAP_IMAGE_BASE + '42.jpg' },
+  43: { image: MAGIC_MAP_IMAGE_BASE + '43.jpg' },
+  44: { image: MAGIC_MAP_IMAGE_BASE + '44.jpg' },
+  45: { image: MAGIC_MAP_IMAGE_BASE + '45.jpg' },
+  46: { image: MAGIC_MAP_IMAGE_BASE + '46.jpg' },
+  47: { image: MAGIC_MAP_IMAGE_BASE + '47.jpg' },
+  48: { image: MAGIC_MAP_IMAGE_BASE + '48.jpg' },
+  49: { image: MAGIC_MAP_IMAGE_BASE + '49.jpg' },
+  50: { image: MAGIC_MAP_IMAGE_BASE + '50.jpg' },
+  51: { image: MAGIC_MAP_IMAGE_BASE + '51.jpg' },
+  52: { image: MAGIC_MAP_IMAGE_BASE + '52.jpg' },
+  53: { image: MAGIC_MAP_IMAGE_BASE + '53.jpg' },
+  54: { image: MAGIC_MAP_IMAGE_BASE + '54.jpg' },
 };
 
-// Tarot (third deck). Card names only: the images are licensed separately and are deployed to
+// Tarot (third deck). Card names come from i18n (cards.tarot.<id>); images are deployed to
 // staging only, so on any host without them the named fallback face is shown instead.
-const TAROT_IMAGE_BASE = 'images/karty_tarot/';
+const TAROT_IMAGE_BASE = '/images/karty_tarot/';
 const TAROT_DATA = {
-  1: { name: 'Blázen', image: TAROT_IMAGE_BASE + '1.webp' },
-  2: { name: 'Mág', image: TAROT_IMAGE_BASE + '2.webp' },
-  3: { name: 'Velekněžka', image: TAROT_IMAGE_BASE + '3.webp' },
-  4: { name: 'Císařovna', image: TAROT_IMAGE_BASE + '4.webp' },
-  5: { name: 'Císař', image: TAROT_IMAGE_BASE + '5.webp' },
-  6: { name: 'Velekněz', image: TAROT_IMAGE_BASE + '6.webp' },
-  7: { name: 'Milenci', image: TAROT_IMAGE_BASE + '7.webp' },
-  8: { name: 'Vůz', image: TAROT_IMAGE_BASE + '8.webp' },
-  9: { name: 'Síla', image: TAROT_IMAGE_BASE + '9.webp' },
-  10: { name: 'Poustevník', image: TAROT_IMAGE_BASE + '10.webp' },
-  11: { name: 'Kolo štěstí', image: TAROT_IMAGE_BASE + '11.webp' },
-  12: { name: 'Spravedlnost', image: TAROT_IMAGE_BASE + '12.webp' },
-  13: { name: 'Viselec', image: TAROT_IMAGE_BASE + '13.webp' },
-  14: { name: 'Smrt', image: TAROT_IMAGE_BASE + '14.webp' },
-  15: { name: 'Umírněnost', image: TAROT_IMAGE_BASE + '15.webp' },
-  16: { name: 'Ďábel', image: TAROT_IMAGE_BASE + '16.webp' },
-  17: { name: 'Věž', image: TAROT_IMAGE_BASE + '17.webp' },
-  18: { name: 'Hvězda', image: TAROT_IMAGE_BASE + '18.webp' },
-  19: { name: 'Měsíc', image: TAROT_IMAGE_BASE + '19.webp' },
-  20: { name: 'Slunce', image: TAROT_IMAGE_BASE + '20.webp' },
-  21: { name: 'Soud', image: TAROT_IMAGE_BASE + '21.webp' },
-  22: { name: 'Svět', image: TAROT_IMAGE_BASE + '22.webp' },
-  23: { name: 'Eso pohárů', image: TAROT_IMAGE_BASE + '23.webp' },
-  24: { name: 'Dvojka pohárů', image: TAROT_IMAGE_BASE + '24.webp' },
-  25: { name: 'Trojka pohárů', image: TAROT_IMAGE_BASE + '25.webp' },
-  26: { name: 'Čtyřka pohárů', image: TAROT_IMAGE_BASE + '26.webp' },
-  27: { name: 'Pětka pohárů', image: TAROT_IMAGE_BASE + '27.webp' },
-  28: { name: 'Šestka pohárů', image: TAROT_IMAGE_BASE + '28.webp' },
-  29: { name: 'Sedmička pohárů', image: TAROT_IMAGE_BASE + '29.webp' },
-  30: { name: 'Osmička pohárů', image: TAROT_IMAGE_BASE + '30.webp' },
-  31: { name: 'Devítka pohárů', image: null, placeholder: 'Obrázek připravujeme' },
-  32: { name: 'Desítka pohárů', image: TAROT_IMAGE_BASE + '32.webp' },
-  33: { name: 'Páže pohárů', image: TAROT_IMAGE_BASE + '33.webp' },
-  34: { name: 'Rytíř pohárů', image: TAROT_IMAGE_BASE + '34.webp' },
-  35: { name: 'Královna pohárů', image: TAROT_IMAGE_BASE + '35.webp' },
-  36: { name: 'Král pohárů', image: TAROT_IMAGE_BASE + '36.webp' },
-  37: { name: 'Eso holí', image: TAROT_IMAGE_BASE + '37.webp' },
-  38: { name: 'Dvojka holí', image: TAROT_IMAGE_BASE + '38.webp' },
-  39: { name: 'Trojka holí', image: TAROT_IMAGE_BASE + '39.webp' },
-  40: { name: 'Čtyřka holí', image: TAROT_IMAGE_BASE + '40.webp' },
-  41: { name: 'Pětka holí', image: TAROT_IMAGE_BASE + '41.webp' },
-  42: { name: 'Šestka holí', image: TAROT_IMAGE_BASE + '42.webp' },
-  43: { name: 'Sedmička holí', image: TAROT_IMAGE_BASE + '43.webp' },
-  44: { name: 'Osmička holí', image: TAROT_IMAGE_BASE + '44.webp' },
-  45: { name: 'Devítka holí', image: TAROT_IMAGE_BASE + '45.webp' },
-  46: { name: 'Desítka holí', image: TAROT_IMAGE_BASE + '46.webp' },
-  47: { name: 'Páže holí', image: TAROT_IMAGE_BASE + '47.webp' },
-  48: { name: 'Rytíř holí', image: TAROT_IMAGE_BASE + '48.webp' },
-  49: { name: 'Královna holí', image: TAROT_IMAGE_BASE + '49.webp' },
-  50: { name: 'Král holí', image: TAROT_IMAGE_BASE + '50.webp' },
-  51: { name: 'Eso mečů', image: TAROT_IMAGE_BASE + '51.webp' },
-  52: { name: 'Dvojka mečů', image: TAROT_IMAGE_BASE + '52.webp' },
-  53: { name: 'Trojka mečů', image: TAROT_IMAGE_BASE + '53.webp' },
-  54: { name: 'Čtyřka mečů', image: TAROT_IMAGE_BASE + '54.webp' },
-  55: { name: 'Pětka mečů', image: TAROT_IMAGE_BASE + '55.webp' },
-  56: { name: 'Šestka mečů', image: TAROT_IMAGE_BASE + '56.webp' },
-  57: { name: 'Sedmička mečů', image: TAROT_IMAGE_BASE + '57.webp' },
-  58: { name: 'Osmička mečů', image: TAROT_IMAGE_BASE + '58.webp' },
-  59: { name: 'Devítka mečů', image: TAROT_IMAGE_BASE + '59.webp' },
-  60: { name: 'Desítka mečů', image: TAROT_IMAGE_BASE + '60.webp' },
-  61: { name: 'Páže mečů', image: TAROT_IMAGE_BASE + '61.webp' },
-  62: { name: 'Rytíř mečů', image: TAROT_IMAGE_BASE + '62.webp' },
-  63: { name: 'Královna mečů', image: TAROT_IMAGE_BASE + '63.webp' },
-  64: { name: 'Král mečů', image: TAROT_IMAGE_BASE + '64.webp' },
-  65: { name: 'Eso pentaklů', image: TAROT_IMAGE_BASE + '65.webp' },
-  66: { name: 'Dvojka pentaklů', image: TAROT_IMAGE_BASE + '66.webp' },
-  67: { name: 'Trojka pentaklů', image: TAROT_IMAGE_BASE + '67.webp' },
-  68: { name: 'Čtyřka pentaklů', image: TAROT_IMAGE_BASE + '68.webp' },
-  69: { name: 'Pětka pentaklů', image: TAROT_IMAGE_BASE + '69.webp' },
-  70: { name: 'Šestka pentaklů', image: TAROT_IMAGE_BASE + '70.webp' },
-  71: { name: 'Sedmička pentaklů', image: TAROT_IMAGE_BASE + '71.webp' },
-  72: { name: 'Osmička pentaklů', image: TAROT_IMAGE_BASE + '72.webp' },
-  73: { name: 'Devítka pentaklů', image: TAROT_IMAGE_BASE + '73.webp' },
-  74: { name: 'Desítka pentaklů', image: TAROT_IMAGE_BASE + '74.webp' },
-  75: { name: 'Páže pentaklů', image: TAROT_IMAGE_BASE + '75.webp' },
-  76: { name: 'Rytíř pentaklů', image: TAROT_IMAGE_BASE + '76.webp' },
-  77: { name: 'Královna pentaklů', image: TAROT_IMAGE_BASE + '77.webp' },
-  78: { name: 'Král pentaklů', image: TAROT_IMAGE_BASE + '78.webp' },
+  1: { image: TAROT_IMAGE_BASE + '1.webp' },
+  2: { image: TAROT_IMAGE_BASE + '2.webp' },
+  3: { image: TAROT_IMAGE_BASE + '3.webp' },
+  4: { image: TAROT_IMAGE_BASE + '4.webp' },
+  5: { image: TAROT_IMAGE_BASE + '5.webp' },
+  6: { image: TAROT_IMAGE_BASE + '6.webp' },
+  7: { image: TAROT_IMAGE_BASE + '7.webp' },
+  8: { image: TAROT_IMAGE_BASE + '8.webp' },
+  9: { image: TAROT_IMAGE_BASE + '9.webp' },
+  10: { image: TAROT_IMAGE_BASE + '10.webp' },
+  11: { image: TAROT_IMAGE_BASE + '11.webp' },
+  12: { image: TAROT_IMAGE_BASE + '12.webp' },
+  13: { image: TAROT_IMAGE_BASE + '13.webp' },
+  14: { image: TAROT_IMAGE_BASE + '14.webp' },
+  15: { image: TAROT_IMAGE_BASE + '15.webp' },
+  16: { image: TAROT_IMAGE_BASE + '16.webp' },
+  17: { image: TAROT_IMAGE_BASE + '17.webp' },
+  18: { image: TAROT_IMAGE_BASE + '18.webp' },
+  19: { image: TAROT_IMAGE_BASE + '19.webp' },
+  20: { image: TAROT_IMAGE_BASE + '20.webp' },
+  21: { image: TAROT_IMAGE_BASE + '21.webp' },
+  22: { image: TAROT_IMAGE_BASE + '22.webp' },
+  23: { image: TAROT_IMAGE_BASE + '23.webp' },
+  24: { image: TAROT_IMAGE_BASE + '24.webp' },
+  25: { image: TAROT_IMAGE_BASE + '25.webp' },
+  26: { image: TAROT_IMAGE_BASE + '26.webp' },
+  27: { image: TAROT_IMAGE_BASE + '27.webp' },
+  28: { image: TAROT_IMAGE_BASE + '28.webp' },
+  29: { image: TAROT_IMAGE_BASE + '29.webp' },
+  30: { image: TAROT_IMAGE_BASE + '30.webp' },
+  31: { image: null, placeholderKey: 'cards.image_coming_soon' },
+  32: { image: TAROT_IMAGE_BASE + '32.webp' },
+  33: { image: TAROT_IMAGE_BASE + '33.webp' },
+  34: { image: TAROT_IMAGE_BASE + '34.webp' },
+  35: { image: TAROT_IMAGE_BASE + '35.webp' },
+  36: { image: TAROT_IMAGE_BASE + '36.webp' },
+  37: { image: TAROT_IMAGE_BASE + '37.webp' },
+  38: { image: TAROT_IMAGE_BASE + '38.webp' },
+  39: { image: TAROT_IMAGE_BASE + '39.webp' },
+  40: { image: TAROT_IMAGE_BASE + '40.webp' },
+  41: { image: TAROT_IMAGE_BASE + '41.webp' },
+  42: { image: TAROT_IMAGE_BASE + '42.webp' },
+  43: { image: TAROT_IMAGE_BASE + '43.webp' },
+  44: { image: TAROT_IMAGE_BASE + '44.webp' },
+  45: { image: TAROT_IMAGE_BASE + '45.webp' },
+  46: { image: TAROT_IMAGE_BASE + '46.webp' },
+  47: { image: TAROT_IMAGE_BASE + '47.webp' },
+  48: { image: TAROT_IMAGE_BASE + '48.webp' },
+  49: { image: TAROT_IMAGE_BASE + '49.webp' },
+  50: { image: TAROT_IMAGE_BASE + '50.webp' },
+  51: { image: TAROT_IMAGE_BASE + '51.webp' },
+  52: { image: TAROT_IMAGE_BASE + '52.webp' },
+  53: { image: TAROT_IMAGE_BASE + '53.webp' },
+  54: { image: TAROT_IMAGE_BASE + '54.webp' },
+  55: { image: TAROT_IMAGE_BASE + '55.webp' },
+  56: { image: TAROT_IMAGE_BASE + '56.webp' },
+  57: { image: TAROT_IMAGE_BASE + '57.webp' },
+  58: { image: TAROT_IMAGE_BASE + '58.webp' },
+  59: { image: TAROT_IMAGE_BASE + '59.webp' },
+  60: { image: TAROT_IMAGE_BASE + '60.webp' },
+  61: { image: TAROT_IMAGE_BASE + '61.webp' },
+  62: { image: TAROT_IMAGE_BASE + '62.webp' },
+  63: { image: TAROT_IMAGE_BASE + '63.webp' },
+  64: { image: TAROT_IMAGE_BASE + '64.webp' },
+  65: { image: TAROT_IMAGE_BASE + '65.webp' },
+  66: { image: TAROT_IMAGE_BASE + '66.webp' },
+  67: { image: TAROT_IMAGE_BASE + '67.webp' },
+  68: { image: TAROT_IMAGE_BASE + '68.webp' },
+  69: { image: TAROT_IMAGE_BASE + '69.webp' },
+  70: { image: TAROT_IMAGE_BASE + '70.webp' },
+  71: { image: TAROT_IMAGE_BASE + '71.webp' },
+  72: { image: TAROT_IMAGE_BASE + '72.webp' },
+  73: { image: TAROT_IMAGE_BASE + '73.webp' },
+  74: { image: TAROT_IMAGE_BASE + '74.webp' },
+  75: { image: TAROT_IMAGE_BASE + '75.webp' },
+  76: { image: TAROT_IMAGE_BASE + '76.webp' },
+  77: { image: TAROT_IMAGE_BASE + '77.webp' },
+  78: { image: TAROT_IMAGE_BASE + '78.webp' },
 };
 
 // One registry for everything that differs per deck.
 const DECKS = {
-  health: { name: 'Karty zdraví', spreadLabel: '✦ Karty zdraví ✦', chipIcon: '💊', fallbackIcon: '🃏', cardClass: null, backClass: null, data: CARD_DATA },
-  magic: { name: 'Kouzelné mapy', spreadLabel: '✦ Kouzelné mapy ✦', chipIcon: '🗺️', fallbackIcon: '🗺️', cardClass: 'magic-card', backClass: 'magic-back', data: MAGIC_MAP_DATA },
-  tarot: { name: 'Tarot', spreadLabel: '✦ Tarot ✦', chipIcon: '🔮', fallbackIcon: '🔮', cardClass: 'tarot-card', backClass: 'tarot-back', data: TAROT_DATA },
+  health: { nameKey: 'label.deck_health', spreadLabelKey: 'label.spread_health', chipIcon: '💊', fallbackIcon: '🃏', cardClass: null, backClass: null, data: CARD_DATA },
+  magic: { nameKey: 'label.deck_magic', spreadLabelKey: 'label.spread_magic', chipIcon: '🗺️', fallbackIcon: '🗺️', cardClass: 'magic-card', backClass: 'magic-back', data: MAGIC_MAP_DATA },
+  tarot: { nameKey: 'label.deck_tarot', spreadLabelKey: 'label.spread_tarot', chipIcon: '🔮', fallbackIcon: '🔮', cardClass: 'tarot-card', backClass: 'tarot-back', data: TAROT_DATA },
 };
 
 /** Deck settings for a marker's deck; old markers without a deck are health cards. */
 function deckOf(deckType) {
   return DECKS[deckType] || DECKS.health;
+}
+
+function getCardName(deckType, cardId, fallbackName) {
+  const normalizedDeck = DECKS[deckType] ? deckType : 'health';
+  const key = `cards.${normalizedDeck}.${cardId}`;
+  if (I18N && I18N.has(key)) return t(key);
+  return fallbackName || '';
 }
 
 /** Decks offered by a [DECK_OFFER:...] marker in an assistant message, or null. */
@@ -273,7 +299,7 @@ function buildDeckChips(decks) {
     const chip = document.createElement('div');
     chip.className = 'suggestion suggestion-card deck-chip';
     chip.dataset.deck = key;
-    chip.textContent = `${DECKS[key].chipIcon} ${DECKS[key].name}`;
+    chip.textContent = `${DECKS[key].chipIcon} ${t(DECKS[key].nameKey)}`;
     chip.addEventListener('click', () => sendSuggestion(chip));
     wrap.appendChild(chip);
   }
@@ -294,37 +320,59 @@ async function getAccessToken() {
 }
 
 let chatInitialized = false;
+let isPasswordRecovery = window.location.hash.includes('type=recovery');
+
+function maybeRedirectToAccountLanguage(user) {
+  if (isPasswordRecovery || document.getElementById('passwordResetModal')) return false;
+  if (!I18N || I18N.getStoredLanguage()) return false;
+  const accountLang = I18N.resolveLanguage(user?.user_metadata?.language);
+  if (accountLang && accountLang !== I18N.lang) {
+    window.location.replace('/' + accountLang + '/' + window.location.search + window.location.hash);
+    return true;
+  }
+  return false;
+}
 
 async function initAuth() {
   // Check URL hash for Supabase auth errors (expired links, invalid OTP, etc.)
   checkUrlHashErrors();
 
-  const { data: { session } } = await supabaseClient.auth.getSession();
-  if (session && !chatInitialized) {
-    showChat(session.user);
-    chatInitialized = true;
-  } else {
-    showAuthScreen();
-  }
-
+  // Register listener before getSession() so PASSWORD_RECOVERY / SIGNED_IN events
+  // emitted during Supabase's initial URL-token exchange are never missed.
   supabaseClient.auth.onAuthStateChange((event, session) => {
     if (event === 'PASSWORD_RECOVERY' && session) {
+      isPasswordRecovery = true;
       // User clicked the password reset link in their email
       showPasswordResetModal();
       return;
     }
-    if (event === 'SIGNED_IN' && session && !chatInitialized) {
-      showChat(session.user);
-      chatInitialized = true;
+    if (event === 'SIGNED_IN' && session) {
+      if (maybeRedirectToAccountLanguage(session.user)) return;
+      if (!chatInitialized) {
+        showChat(session.user);
+        chatInitialized = true;
+      }
     } else if (event === 'SIGNED_OUT') {
       chatInitialized = false;
+      isPasswordRecovery = false;
       showAuthScreen();
     }
     // TOKEN_REFRESHED and repeat SIGNED_IN events are ignored
   });
+
+  const { data: { session } } = await supabaseClient.auth.getSession();
+  if (session && !chatInitialized) {
+    if (maybeRedirectToAccountLanguage(session.user)) return;
+    if (!isPasswordRecovery) {
+      showChat(session.user);
+      chatInitialized = true;
+    }
+  } else if (!session) {
+    showAuthScreen();
+  }
 }
 /**
- * Parse Supabase error params from URL hash and display a user-friendly Czech message.
+ * Parse Supabase error params from URL hash and display a localized message.
  * Supabase redirects with hash fragments like:
  *   #error=access_denied&error_code=otp_expired&error_description=Email+link+is+invalid+or+has+expired
  */
@@ -335,14 +383,14 @@ function checkUrlHashErrors() {
   const params = new URLSearchParams(hash.substring(1));
   const errorCode = params.get('error_code') || params.get('error') || '';
 
-  const ERROR_MESSAGES = {
-    'otp_expired': 'Odkaz pro obnovení hesla vypršel. Požádejte prosím o nový.',
-    'access_denied': 'Přístup zamítnut. Odkaz je neplatný nebo již byl použit.',
-    'otp_disabled': 'Odkaz je neplatný. Požádejte prosím o nový.',
-    'validation_failed': 'Odkaz je neplatný. Požádejte prosím o nový.',
+  const ERROR_KEYS = {
+    'otp_expired': 'auth.err_otp_expired',
+    'access_denied': 'auth.err_access_denied',
+    'otp_disabled': 'auth.err_otp_invalid',
+    'validation_failed': 'auth.err_otp_invalid',
   };
 
-  const message = ERROR_MESSAGES[errorCode] || 'Odkaz je neplatný nebo vypršel. Zkuste to prosím znovu.';
+  const message = t(ERROR_KEYS[errorCode] || 'auth.err_link_invalid');
 
   // Show error on auth screen after a brief delay (DOM may not be ready yet)
   setTimeout(() => {
@@ -357,6 +405,18 @@ function checkUrlHashErrors() {
   history.replaceState(null, '', window.location.pathname + window.location.search);
 }
 
+function parseDob(raw) {
+  const m = raw.match(/^(\d{1,2})[./](\d{1,2})[./](\d{4})$/);
+  if (!m) return null;
+  const day = parseInt(m[1], 10);
+  const month = parseInt(m[2], 10);
+  const year = parseInt(m[3], 10);
+  if (month < 1 || month > 12 || day < 1 || day > 31 || year < 1900 || year > 2100) return null;
+  const d = new Date(Date.UTC(year, month - 1, day));
+  if (d.getUTCFullYear() !== year || d.getUTCMonth() !== month - 1 || d.getUTCDate() !== day) return null;
+  return `${year}-${String(month).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
+}
+
 async function handleLogin() {
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
@@ -364,7 +424,7 @@ async function handleLogin() {
   errorEl.textContent = '';
 
   if (!email || !password) {
-    errorEl.textContent = 'Vyplňte email a heslo.';
+    errorEl.textContent = t('auth.err_missing_credentials');
     return;
   }
 
@@ -373,7 +433,7 @@ async function handleLogin() {
   setAuthLoading(false);
 
   if (error) {
-    errorEl.textContent = 'Neplatné přihlašovací údaje.';
+    errorEl.textContent = t('auth.err_invalid_credentials');
   }
 }
 
@@ -390,49 +450,49 @@ async function handleRegister() {
   errorEl.style.color = '';
 
   if (!firstName) {
-    errorEl.textContent = 'Vyplňte prosím své křestní jméno.';
+    errorEl.textContent = t('auth.err_missing_first_name');
     return;
   }
   if (!email || !password) {
-    errorEl.textContent = 'Vyplňte email a heslo.';
+    errorEl.textContent = t('auth.err_missing_credentials');
     return;
   }
   if (password.length < 6) {
-    errorEl.textContent = 'Heslo musí mít alespoň 6 znaků.';
+    errorEl.textContent = t('auth.err_password_short');
     return;
   }
   if (password !== passwordConfirm) {
-    errorEl.textContent = 'Hesla se neshodují.';
+    errorEl.textContent = t('auth.err_password_mismatch');
     return;
   }
-  let dob = '';
   if (!dobRaw) {
-    errorEl.textContent = 'Vyplňte prosím datum narození.';
+    errorEl.textContent = t('auth.err_missing_dob');
     return;
   }
-  const m = dobRaw.match(/^(\d{2})\/(\d{2})\/(\d{4})$/);
-  if (!m) {
-    errorEl.textContent = 'Datum narození musí být ve formátu dd/mm/yyyy.';
+  const dob = parseDob(dobRaw);
+  if (!dob) {
+    errorEl.textContent = t('auth.err_dob_format');
     return;
   }
-  dob = `${m[3]}-${m[2]}-${m[1]}`;
   if (!gdprConsent) {
-    errorEl.textContent = 'Pro zpracování data narození je nutný souhlas s GDPR.';
+    errorEl.textContent = t('auth.err_gdpr_required');
     return;
   }
 
   setAuthLoading(true);
+  const lang = currentLang();
   const displayName = lastName ? `${firstName} ${lastName}` : firstName;
   const { data, error } = await supabaseClient.auth.signUp({
     email,
     password,
     options: {
-      emailRedirectTo: window.location.origin + window.location.pathname,
+      emailRedirectTo: window.location.origin + '/' + lang + '/',
       data: {
         display_name: displayName,
         first_name: firstName,
         last_name: lastName || null,
         date_of_birth: dob || null,
+        language: lang,
       },
     },
   });
@@ -443,19 +503,19 @@ async function handleRegister() {
   if (error) {
     console.error('Registration error:', error.message, error.status, error);
     if (error.message?.includes('already registered') || error.message?.includes('already been registered')) {
-      errorEl.textContent = 'Tento email je již zaregistrován. Zkuste se přihlásit.';
+      errorEl.textContent = t('auth.err_already_registered');
     } else if (error.message?.includes('rate limit') || error.status === 429) {
-      errorEl.textContent = 'Příliš mnoho pokusů. Zkuste to za chvíli.';
+      errorEl.textContent = t('auth.err_rate_limit');
     } else if (error.message?.includes('email') && error.message?.includes('not authorized')) {
-      errorEl.textContent = 'Tento email nelze použít pro registraci.';
+      errorEl.textContent = t('auth.err_email_not_authorized');
     } else {
-      errorEl.textContent = `Registrace selhala: ${error.message || 'Neznámá chyba'}`;
+      errorEl.textContent = t('auth.err_register_failed', { reason: error.message || t('auth.err_unknown') });
     }
   } else if (data?.user?.identities?.length === 0) {
-    errorEl.textContent = 'Tento email je již zaregistrován. Zkuste se přihlásit.';
+    errorEl.textContent = t('auth.err_already_registered');
   } else {
     errorEl.style.color = '#22c55e';
-    errorEl.textContent = 'Registrace úspěšná! Zkontrolujte email pro potvrzení.';
+    errorEl.textContent = t('auth.register_success');
 
     // Micro-conversion — shows where people drop out between landing and first purchase.
     if (window.aizTrack) {
@@ -473,7 +533,7 @@ async function handleRegister() {
     document.getElementById('authPassword').disabled = true;
     document.getElementById('authPasswordConfirm').disabled = true;
     document.getElementById('registerBtn').disabled = true;
-    document.getElementById('registerBtn').textContent = '✓ Registrováno';
+    document.getElementById('registerBtn').textContent = t('btn.registered');
   }
 }
 
@@ -484,36 +544,36 @@ async function handleLogout() {
 async function handleForgotPassword() {
   const email = document.getElementById('authEmail').value.trim();
   const errorEl = document.getElementById('authError');
-  const forgotBtn = document.querySelector('[onclick="handleForgotPassword()"]');
+  const forgotBtn = document.getElementById('forgotPasswordBtn') || document.querySelector('[onclick="handleForgotPassword()"]');
   if (!email) {
-    errorEl.textContent = 'Zadejte email pro obnovení hesla.';
+    errorEl.textContent = t('auth.err_forgot_no_email');
     return;
   }
   // Disable button immediately to prevent multiple clicks
   if (forgotBtn) {
     forgotBtn.disabled = true;
-    forgotBtn.textContent = 'Odesílám...';
+    forgotBtn.textContent = t('btn.sending');
   }
   errorEl.textContent = '';
   errorEl.style.color = '';
   const { error } = await supabaseClient.auth.resetPasswordForEmail(email, {
-    redirectTo: window.location.origin + window.location.pathname,
+    redirectTo: window.location.origin + '/' + currentLang() + '/',
   });
   if (!error) {
     errorEl.style.color = '#22c55e';
-    errorEl.textContent = 'Odkaz pro obnovení hesla byl odeslán na váš email.';
+    errorEl.textContent = t('auth.forgot_sent');
     // Keep button disabled for 30s to prevent spam
     setTimeout(() => {
       if (forgotBtn) {
         forgotBtn.disabled = false;
-        forgotBtn.textContent = 'Zapomněli jste heslo?';
+        forgotBtn.textContent = t('btn.forgot_password');
       }
     }, 30000);
   } else {
-    errorEl.textContent = 'Nepodařilo se odeslat odkaz.';
+    errorEl.textContent = t('auth.err_forgot_failed');
     if (forgotBtn) {
       forgotBtn.disabled = false;
-      forgotBtn.textContent = 'Zapomněli jste heslo?';
+      forgotBtn.textContent = t('btn.forgot_password');
     }
   }
 }
@@ -527,10 +587,10 @@ function showPasswordResetModal() {
   modal.className = 'modal-overlay';
   modal.innerHTML = `
     <div class="modal-card" style="max-width:420px">
-      <h3 style="margin-bottom:1rem;text-align:center">&#128273; Nastavte si nov&eacute; heslo</h3>
-      <input type="password" class="auth-input" id="newPassword" placeholder="Nov&eacute; heslo" autocomplete="new-password" style="margin-bottom:.6rem">
-      <input type="password" class="auth-input" id="newPasswordConfirm" placeholder="Zopakujte nov&eacute; heslo" autocomplete="new-password" style="margin-bottom:.8rem">
-      <button type="button" class="btn-enter" onclick="submitNewPassword()" id="resetSubmitBtn">Nastavit nov&eacute; heslo</button>
+      <h3 style="margin-bottom:1rem;text-align:center">${escapeHtml(t('auth.reset_modal_title'))}</h3>
+      <input type="password" class="auth-input" id="newPassword" placeholder="${escapeHtml(t('auth.new_password_placeholder'))}" autocomplete="new-password" style="margin-bottom:.6rem">
+      <input type="password" class="auth-input" id="newPasswordConfirm" placeholder="${escapeHtml(t('auth.new_password_confirm_placeholder'))}" autocomplete="new-password" style="margin-bottom:.8rem">
+      <button type="button" class="btn-enter" onclick="submitNewPassword()" id="resetSubmitBtn">${escapeHtml(t('btn.reset_password_submit'))}</button>
       <div class="auth-error" id="resetError" style="margin-top:.5rem"></div>
     </div>
   `;
@@ -546,11 +606,11 @@ async function submitNewPassword() {
   errorEl.style.color = '';
 
   if (!password || password.length < 6) {
-    errorEl.textContent = 'Heslo mus\u00ed m\u00edt alespo\u0148 6 znak\u016f.';
+    errorEl.textContent = t('auth.err_password_short');
     return;
   }
   if (password !== confirm) {
-    errorEl.textContent = 'Hesla se neshoduj\u00ed.';
+    errorEl.textContent = t('auth.err_password_mismatch');
     return;
   }
 
@@ -560,16 +620,17 @@ async function submitNewPassword() {
 
   if (!error) {
     errorEl.style.color = '#22c55e';
-    errorEl.textContent = 'Heslo bylo \u00fasp\u011b\u0161n\u011b zm\u011bn\u011bno!';
+    errorEl.textContent = t('auth.password_changed');
+    isPasswordRecovery = false;
     setTimeout(() => {
       const modal = document.getElementById('passwordResetModal');
       if (modal) modal.remove();
       if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname);
+        history.replaceState(null, '', window.location.pathname + window.location.search);
       }
     }, 1500);
   } else {
-    errorEl.textContent = 'Nepoda\u0159ilo se zm\u011bnit heslo: ' + (error.message || 'Nezn\u00e1m\u00e1 chyba');
+    errorEl.textContent = t('auth.err_password_change_failed', { reason: error.message || t('auth.err_unknown') });
   }
 }
 
@@ -596,7 +657,7 @@ function toggleAuthMode() {
   document.getElementById('authPassword').disabled = false;
   confirmField.disabled = false;
   registerBtn.disabled = false;
-  registerBtn.textContent = 'Registrovat se';
+  registerBtn.textContent = t('btn.register');
   errorEl.textContent = '';
   errorEl.style.color = '';
 
@@ -606,13 +667,13 @@ function toggleAuthMode() {
     loginBtn.classList.add('hidden');
     registerBtn.classList.remove('hidden');
     confirmField.classList.remove('hidden');
-    toggleLink.textContent = 'Již máte účet? Přihlásit se';
+    toggleLink.textContent = t('auth.toggle_to_login');
   } else {
     loginBtn.classList.remove('hidden');
     registerBtn.classList.add('hidden');
     confirmField.classList.add('hidden');
     confirmField.value = '';
-    toggleLink.textContent = 'Nemáte účet? Registrovat se';
+    toggleLink.textContent = t('auth.toggle_to_register');
   }
 }
 
@@ -676,7 +737,7 @@ function showChat(user) {
     // The visible text is the address, so on its own a screen reader announces only
     // "user@example.com, button" with no hint that it opens privacy settings. title is
     // not a dependable label, so name the control explicitly.
-    userNameEl.setAttribute('aria-label', `Nastavení soukromí a měření — ${user.email}`);
+    userNameEl.setAttribute('aria-label', t('chat.privacy_aria_label', { email: user.email }));
   }
 
   // Admin detection
@@ -745,7 +806,7 @@ function renderConversationList(conversations) {
 
     const titleSpan = document.createElement('span');
     titleSpan.className = 'conv-title';
-    titleSpan.textContent = conv.title || 'Nová konzultace';
+    titleSpan.textContent = conv.title || t('label.new_consultation');
 
     const deleteBtn = document.createElement('button');
     deleteBtn.className = 'conv-delete';
@@ -775,7 +836,7 @@ async function loadConversation(conversationId) {
     conversationHistory = (data.messages || []).map(m => ({ role: m.role, content: m.content }));
 
     // Update title bar
-    updateTitleBar(data.conversation?.title || 'Nová konzultace');
+    updateTitleBar(data.conversation?.title || t('label.new_consultation'));
 
     // Re-render messages
     const container = document.getElementById('chatMessages');
@@ -845,7 +906,7 @@ function startNewConversation() {
   const container = document.getElementById('chatMessages');
   container.innerHTML = '';
   showWelcome();
-  updateTitleBar('Nová konzultace');
+  updateTitleBar(t('label.new_consultation'));
   document.querySelectorAll('.conv-item').forEach(el => el.classList.remove('active'));
 }
 
@@ -858,10 +919,10 @@ function addReplayButton(messageDiv, text) {
   const cleanText = stripCardMarkers(text);
   const btn = document.createElement('button');
   btn.className = 'btn-replay';
-  btn.innerHTML = '🔊 Přehrát hlasem';
+  btn.textContent = t('btn.replay_audio');
   btn.onclick = async () => {
     btn.disabled = true;
-    btn.textContent = '⏳ Generuji...';
+    btn.textContent = t('btn.generating');
     const audioContainer = document.createElement('div');
     audioContainer.id = 'audioContainer-' + Date.now();
     messageDiv.insertBefore(audioContainer, messageDiv.querySelector('.msg-time'));
@@ -902,26 +963,26 @@ function showWelcome() {
   container.innerHTML = `
     <div class="welcome-msg">
       <div class="icon">✨</div>
-      <h3>Vítejte u AI Zdenky</h3>
-      <p>Jsem AI asistentka inspirovaná Zdenkou Filipovou. Mohu vám nabídnout osobní vedení, inspiraci a podporu pro každodenní život.</p>
+      <h3>${escapeHtml(t('chat.welcome_title'))}</h3>
+      <p>${escapeHtml(t('chat.welcome_body'))}</p>
 
       <div class="welcome-section">
-        <div class="welcome-section-title">🔮 Zeptejte se na cokoliv</div>
+        <div class="welcome-section-title">${escapeHtml(t('chat.welcome_section_ask'))}</div>
         <div class="suggestions">
-          <div class="suggestion" onclick="sendSuggestion(this)">Jak mohu změnit svůj život?</div>
-          <div class="suggestion" onclick="sendSuggestion(this)">Potřebuji radu ohledně vztahu</div>
-          <div class="suggestion" onclick="sendSuggestion(this)">Hledám směr, kudy dál</div>
-          <div class="suggestion" onclick="sendSuggestion(this)">Jak najít vnitřní klid?</div>
+          <div class="suggestion" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_1'))}</div>
+          <div class="suggestion" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_2'))}</div>
+          <div class="suggestion" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_3'))}</div>
+          <div class="suggestion" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_4'))}</div>
         </div>
       </div>
 
       <div class="welcome-section">
-        <div class="welcome-section-title">🃏 Kartové výklady</div>
+        <div class="welcome-section-title">${escapeHtml(t('chat.welcome_section_cards'))}</div>
         <div class="suggestions card-suggestions">
-          <div class="suggestion suggestion-card" data-deck="magic" onclick="sendSuggestion(this)">🗺️ Vylož mi kouzelné mapy</div>
-          <div class="suggestion suggestion-card" data-deck="tarot" onclick="sendSuggestion(this)">🔮 Vylož mi tarot</div>
-          <div class="suggestion suggestion-card" data-deck="health" onclick="sendSuggestion(this)">💊 Vylož mi karty zdraví</div>
-          <div class="suggestion suggestion-card" onclick="sendSuggestion(this)">🃏 Vylož mi karty</div>
+          <div class="suggestion suggestion-card" data-deck="magic" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_card_magic'))}</div>
+          <div class="suggestion suggestion-card" data-deck="tarot" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_card_tarot'))}</div>
+          <div class="suggestion suggestion-card" data-deck="health" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_card_health'))}</div>
+          <div class="suggestion suggestion-card" data-intent="reading" onclick="sendSuggestion(this)">${escapeHtml(t('chat.suggestion_card_any'))}</div>
         </div>
       </div>
     </div>`;
@@ -1010,7 +1071,7 @@ async function fetchCredits() {
     } else {
       // Fallback for old backend that doesn't return userCredits yet
       const el = document.getElementById('userCredits');
-      if (el) el.textContent = '💎 Kredity: —';
+      if (el) el.textContent = t('label.credits_fallback');
     }
   } catch (err) {
     console.error('Credits fetch error:', err);
@@ -1032,7 +1093,7 @@ function showCreditArrowHint() {
   // Create the arrow element
   const arrow = document.createElement('div');
   arrow.className = 'credit-arrow-hint';
-  arrow.innerHTML = '<div class="arrow-icon">☝️</div><div class="arrow-label">Klikn\u011bte sem</div>';
+  arrow.innerHTML = `<div class="arrow-icon">☝️</div><div class="arrow-label">${escapeHtml(t('label.click_here'))}</div>`;
   btn.appendChild(arrow);
 
   // Auto-remove after 6 seconds
@@ -1068,7 +1129,7 @@ function openConsentSettings() {
   if (window.aizConsent && window.aizConsent.openSettings) {
     window.aizConsent.openSettings();
   } else {
-    window.open('soukromi.html', '_blank');
+    window.open('/soukromi.html', '_blank');
   }
 }
 
@@ -1179,13 +1240,13 @@ async function purchaseCredits(packageId) {
   cards.forEach(card => card.style.pointerEvents = 'none');
   if (status) {
     status.classList.remove('hidden');
-    status.textContent = '⏳ Přesměrování na platbu...';
+    status.textContent = t('purchase.redirecting');
     status.className = 'purchase-status';
   }
 
   const token = await getAccessToken();
   if (!token) {
-    if (status) { status.textContent = '❌ Přihlášení vypršelo.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.session_expired'); status.classList.add('error'); }
     cards.forEach(card => card.style.pointerEvents = '');
     return;
   }
@@ -1199,13 +1260,13 @@ async function purchaseCredits(packageId) {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({ packageId, tracking: checkoutTracking() }),
+      body: JSON.stringify({ packageId, tracking: checkoutTracking(), language: currentLang() }),
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      if (status) { status.textContent = `❌ ${data.error || 'Nákup se nezdařil.'}`; status.classList.add('error'); }
+      if (status) { status.textContent = `❌ ${resolveServerError(data, 'purchase.failed')}`; status.classList.add('error'); }
       cards.forEach(card => card.style.pointerEvents = '');
       return;
     }
@@ -1215,13 +1276,13 @@ async function purchaseCredits(packageId) {
       sessionStorage.setItem('prePurchaseBalance', String(sessionStats.creditBalance));
       window.location.href = data.checkoutUrl;
     } else {
-      if (status) { status.textContent = '❌ Chyba: chybí odkaz na platbu.'; status.classList.add('error'); }
+      if (status) { status.textContent = t('purchase.missing_url'); status.classList.add('error'); }
       cards.forEach(card => card.style.pointerEvents = '');
     }
 
   } catch (error) {
     console.error('Purchase error:', error);
-    if (status) { status.textContent = '❌ Chyba připojení.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.connection_error'); status.classList.add('error'); }
     cards.forEach(card => card.style.pointerEvents = '');
   }
 }
@@ -1237,7 +1298,7 @@ function handlePurchaseReturn() {
   window.history.replaceState({}, '', cleanUrl);
 
   if (purchaseResult === 'success') {
-    showPurchaseToast('⏳ Zpracovávám platbu...', 'processing');
+    showPurchaseToast(t('purchase.processing'), 'processing');
     // Read balance saved before Stripe redirect
     const previousBalance = parseInt(sessionStorage.getItem('prePurchaseBalance') || '0', 10);
     sessionStorage.removeItem('prePurchaseBalance');
@@ -1250,14 +1311,14 @@ function handlePurchaseReturn() {
         clearInterval(pollInterval);
         if (sessionStats.creditBalance > previousBalance) {
           const added = sessionStats.creditBalance - previousBalance;
-          showPurchaseToast(`✅ Přidáno ${added} kreditů! Děkujeme za nákup.`, 'success');
+          showPurchaseToast(t('purchase.added_credits', { added }), 'success');
         } else {
-          showPurchaseToast('✅ Platba přijata! Kredity budou přidány za okamžik.', 'success');
+          showPurchaseToast(t('purchase.payment_received'), 'success');
         }
       }
     }, 2000);
   } else if (purchaseResult === 'cancelled') {
-    showPurchaseToast('Platba byla zrušena.', 'cancelled');
+    showPurchaseToast(t('purchase.payment_cancelled'), 'cancelled');
   }
 }
 
@@ -1272,7 +1333,7 @@ function handleSubscriptionReturn() {
   window.history.replaceState({}, '', cleanUrl);
 
   if (subResult === 'success') {
-    showPurchaseToast('⏳ Zpracovávám předplatné...', 'processing');
+    showPurchaseToast(t('purchase.sub_processing'), 'processing');
     const previousBalance = parseInt(sessionStorage.getItem('prePurchaseBalance') || '0', 10);
     sessionStorage.removeItem('prePurchaseBalance');
     let attempts = 0;
@@ -1285,14 +1346,14 @@ function handleSubscriptionReturn() {
         clearInterval(pollInterval);
         if (sessionStats.creditBalance > previousBalance) {
           const added = sessionStats.creditBalance - previousBalance;
-          showPurchaseToast(`✅ Předplatné aktivováno! Přidáno ${added} kreditů.`, 'success');
+          showPurchaseToast(t('purchase.sub_activated_credits', { added }), 'success');
         } else {
-          showPurchaseToast('✅ Předplatné aktivováno! Kredity budou přidány za okamžik.', 'success');
+          showPurchaseToast(t('purchase.sub_activated_pending'), 'success');
         }
       }
     }, 2500);
   } else if (subResult === 'cancelled') {
-    showPurchaseToast('Objednávka předplatného byla zrušena.', 'cancelled');
+    showPurchaseToast(t('purchase.sub_cancelled'), 'cancelled');
   }
 }
 
@@ -1323,11 +1384,25 @@ document.addEventListener('click', (event) => {
 // ============ SUBSCRIPTIONS ============
 let cachedSubscription = null;
 
-const TIER_LABELS = {
-  svetlo: '⭐ Světlo',
-  cesta: '⭐ Cesta',
-  zmena: '👑 Změna',
+const TIER_BADGE_KEYS = {
+  svetlo: 'label.sub_badge_svetlo',
+  cesta: 'label.sub_badge_cesta',
+  zmena: 'label.sub_badge_zmena',
 };
+
+const TIER_NAME_KEYS = {
+  svetlo: 'label.sub_tier_svetlo',
+  cesta: 'label.sub_tier_cesta',
+  zmena: 'label.sub_tier_zmena',
+};
+
+function getTierBadgeLabel(tier) {
+  return TIER_BADGE_KEYS[tier] ? t(TIER_BADGE_KEYS[tier]) : null;
+}
+
+function getTierNameLabel(tier) {
+  return TIER_NAME_KEYS[tier] ? t(TIER_NAME_KEYS[tier]) : tier;
+}
 
 async function loadSubscription() {
   const token = await getAccessToken();
@@ -1352,7 +1427,7 @@ function updateSubscriptionBadge() {
   if (!badge) return;
 
   if (cachedSubscription && cachedSubscription.status === 'active') {
-    badge.textContent = TIER_LABELS[cachedSubscription.tier] || '⭐ Předplatné';
+    badge.textContent = getTierBadgeLabel(cachedSubscription.tier) || t('label.sub_default');
     badge.classList.remove('hidden');
   } else {
     badge.classList.add('hidden');
@@ -1371,16 +1446,16 @@ function updateSubscriptionUI() {
 
   if (cachedSubscription && (cachedSubscription.status === 'active' || cachedSubscription.status === 'past_due')) {
     banner.classList.remove('hidden');
-    if (tierEl) tierEl.textContent = TIER_LABELS[cachedSubscription.tier] || cachedSubscription.tier;
+    if (tierEl) tierEl.textContent = getTierBadgeLabel(cachedSubscription.tier) || cachedSubscription.tier;
 
     // Build status + renewal info
     if (statusEl) {
       const periodEnd = cachedSubscription.current_period_end
-        ? new Date(cachedSubscription.current_period_end).toLocaleDateString('cs-CZ')
+        ? (I18N ? I18N.formatDate(cachedSubscription.current_period_end) : new Date(cachedSubscription.current_period_end).toLocaleDateString())
         : '';
 
       if (cachedSubscription.cancel_at_period_end) {
-        statusEl.textContent = `Zrušeno`;
+        statusEl.textContent = t('label.sub_canceled');
         statusEl.className = 'active-sub-status canceling';
         // Add detail about when it expires
         let detailEl = document.getElementById('activeSubDetail');
@@ -1390,13 +1465,13 @@ function updateSubscriptionUI() {
           detailEl.className = 'active-sub-detail';
           statusEl.parentElement.appendChild(detailEl);
         }
-        detailEl.textContent = periodEnd ? `Platné do ${periodEnd}` : '';
+        detailEl.textContent = periodEnd ? t('purchase.sub_valid_until', { date: periodEnd }) : '';
       } else if (cachedSubscription.status === 'past_due') {
-        statusEl.textContent = 'Platba po splatnosti';
+        statusEl.textContent = t('label.sub_past_due');
         statusEl.className = 'active-sub-status past-due';
         removeSubDetail();
       } else {
-        statusEl.textContent = 'Aktivní';
+        statusEl.textContent = t('label.sub_active');
         statusEl.className = 'active-sub-status active';
         // Show next renewal date
         let detailEl = document.getElementById('activeSubDetail');
@@ -1406,16 +1481,15 @@ function updateSubscriptionUI() {
           detailEl.className = 'active-sub-detail';
           statusEl.parentElement.appendChild(detailEl);
         }
-        detailEl.textContent = periodEnd ? `Další obnova: ${periodEnd}` : '';
+        detailEl.textContent = periodEnd ? t('purchase.sub_next_renewal', { date: periodEnd }) : '';
       }
     }
 
-
     if (subtitle) {
       if (cachedSubscription.cancel_at_period_end) {
-        subtitle.textContent = 'P\u0159edplatn\u00e9 bylo zru\u0161eno. Klikn\u011bte na \u00farove\u0148 pro obnoven\u00ed.';
+        subtitle.textContent = t('purchase.sub_subtitle_canceled');
       } else {
-        subtitle.textContent = 'Klikn\u011bte na jinou \u00farove\u0148 pro zm\u011bnu p\u0159edplatn\u00e9ho.';
+        subtitle.textContent = t('purchase.sub_subtitle_change');
       }
     }
 
@@ -1427,13 +1501,14 @@ function updateSubscriptionUI() {
     });
     const currentCard = document.getElementById(`subCard${capitalize(cachedSubscription.tier)}`);
     if (currentCard) {
+      currentCard.setAttribute('data-current-label', t('label.sub_current'));
       currentCard.classList.add('current-tier');
       currentCard.style.pointerEvents = 'none';
     }
   } else {
     banner.classList.add('hidden');
     removeSubDetail();
-    if (subtitle) subtitle.textContent = 'Získejte kredity levněji s měsíčním předplatným';
+    if (subtitle) subtitle.textContent = t('purchase.sub_subtitle_default');
     cards.forEach(card => {
       card.classList.remove('current-tier');
       card.style.pointerEvents = '';
@@ -1461,13 +1536,13 @@ async function subscribeTier(tier) {
   const status = document.getElementById('purchaseStatus');
   if (status) {
     status.classList.remove('hidden');
-    status.textContent = '⏳ Přesměrování na platbu...';
+    status.textContent = t('purchase.redirecting');
     status.className = 'purchase-status';
   }
 
   const token = await getAccessToken();
   if (!token) {
-    if (status) { status.textContent = '❌ Přihlášení vypršelo.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.session_expired'); status.classList.add('error'); }
     return;
   }
 
@@ -1480,13 +1555,13 @@ async function subscribeTier(tier) {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({ action: 'subscribe', tier, tracking: checkoutTracking() }),
+      body: JSON.stringify({ action: 'subscribe', tier, tracking: checkoutTracking(), language: currentLang() }),
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      if (status) { status.textContent = `❌ ${data.error || 'Nákup se nezdařil.'}`; status.classList.add('error'); }
+      if (status) { status.textContent = `❌ ${resolveServerError(data, 'purchase.failed')}`; status.classList.add('error'); }
       return;
     }
 
@@ -1494,32 +1569,31 @@ async function subscribeTier(tier) {
       sessionStorage.setItem('prePurchaseBalance', String(sessionStats.creditBalance));
       window.location.href = data.checkoutUrl;
     } else {
-      if (status) { status.textContent = '❌ Chyba: chybí odkaz na platbu.'; status.classList.add('error'); }
+      if (status) { status.textContent = t('purchase.missing_url'); status.classList.add('error'); }
     }
   } catch (error) {
     console.error('Subscribe error:', error);
-    if (status) { status.textContent = '❌ Chyba připojení.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.connection_error'); status.classList.add('error'); }
   }
 }
 
 async function changeTier(newTier) {
-  const tierLabels = { basic: 'Z\u00e1kladn\u00ed', guide: 'Pr\u016fvodce', master: 'Mistr' };
-  const tierLabel = tierLabels[newTier] || newTier;
+  const tierLabel = getTierNameLabel(newTier);
 
-  if (!confirm(`Chcete zm\u011bnit p\u0159edplatn\u00e9 na \u00farove\u0148 \u201e${tierLabel}\u201c? Zm\u011bna se projev\u00ed okam\u017eit\u011b.`)) {
+  if (!confirm(t('purchase.sub_change_confirm', { tier: tierLabel }))) {
     return;
   }
 
   const status = document.getElementById('purchaseStatus');
   if (status) {
     status.classList.remove('hidden');
-    status.textContent = '\u23f3 M\u011bn\u00edm p\u0159edplatn\u00e9...';
+    status.textContent = t('purchase.sub_changing');
     status.className = 'purchase-status';
   }
 
   const token = await getAccessToken();
   if (!token) {
-    if (status) { status.textContent = '\u274c P\u0159ihl\u00e1\u0161en\u00ed vypr\u0161elo.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.session_expired'); status.classList.add('error'); }
     return;
   }
 
@@ -1530,24 +1604,24 @@ async function changeTier(newTier) {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({ action: 'change_tier', tier: newTier }),
+      body: JSON.stringify({ action: 'change_tier', tier: newTier, language: currentLang() }),
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      if (status) { status.textContent = `\u274c ${data.error || 'Zm\u011bna se nezda\u0159ila.'}`; status.classList.add('error'); }
+      if (status) { status.textContent = `❌ ${resolveServerError(data, 'purchase.sub_change_failed')}`; status.classList.add('error'); }
       return;
     }
 
-    // Success - refresh subscription data and show toast
+    // Success - refresh subscription data and show localized toast
     if (status) { status.classList.add('hidden'); }
-    showPurchaseToast(`\u2705 ${data.message || 'P\u0159edplatn\u00e9 zm\u011bn\u011bno!'}`, 'success');
+    showPurchaseToast(`✅ ${t('purchase.sub_changed')}`, 'success');
     await loadSubscription();
     closePurchaseModal();
   } catch (error) {
     console.error('Change tier error:', error);
-    if (status) { status.textContent = '\u274c Chyba p\u0159ipojen\u00ed.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.connection_error'); status.classList.add('error'); }
   }
 }
 
@@ -1555,13 +1629,13 @@ async function openBillingPortal() {
   const status = document.getElementById('purchaseStatus');
   if (status) {
     status.classList.remove('hidden');
-    status.textContent = '⏳ Otevírám správu předplatného...';
+    status.textContent = t('purchase.sub_portal_opening');
     status.className = 'purchase-status';
   }
 
   const token = await getAccessToken();
   if (!token) {
-    if (status) { status.textContent = '❌ Přihlášení vypršelo.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.session_expired'); status.classList.add('error'); }
     return;
   }
 
@@ -1572,13 +1646,13 @@ async function openBillingPortal() {
         'Content-Type': 'application/json',
         'Authorization': `Bearer ${token}`,
       },
-      body: JSON.stringify({ action: 'portal' }),
+      body: JSON.stringify({ action: 'portal', language: currentLang() }),
     });
 
     const data = await response.json();
 
     if (!response.ok) {
-      if (status) { status.textContent = `❌ ${data.error || 'Nepodařilo se otevřít správu.'}`; status.classList.add('error'); }
+      if (status) { status.textContent = `❌ ${resolveServerError(data, 'purchase.sub_portal_failed')}`; status.classList.add('error'); }
       return;
     }
 
@@ -1587,7 +1661,7 @@ async function openBillingPortal() {
     }
   } catch (error) {
     console.error('Portal error:', error);
-    if (status) { status.textContent = '❌ Chyba připojení.'; status.classList.add('error'); }
+    if (status) { status.textContent = t('purchase.connection_error'); status.classList.add('error'); }
   }
 }
 
@@ -1618,15 +1692,18 @@ function confirmMode(mode) {
 }
 
 // ============ CHAT ============
-// A deck button or chip sends its text plus a structured deck. The deck applies only while the
-// input still holds exactly that text (it survives the first-message mode dialog).
+// A deck button or chip sends its text plus a structured deck; the generic reading button sends
+// intent 'reading' (the backend then offers decks in any language). The structured field applies
+// only while the input still holds exactly that text (it survives the first-message mode dialog).
 let pendingSuggestionDeck = null;
 let lastRequestDeck = null;
 
 function sendSuggestion(element) {
   document.getElementById('chatInput').value = element.textContent;
-  const deck = element.dataset ? element.dataset.deck : null;
-  pendingSuggestionDeck = deck && DECKS[deck] ? { deck, text: element.textContent.trim() } : null;
+  const data = element.dataset || {};
+  const deck = data.deck && DECKS[data.deck] ? data.deck : null;
+  const intent = data.intent === 'reading' ? 'reading' : null;
+  pendingSuggestionDeck = deck || intent ? { deck, intent, text: element.textContent.trim() } : null;
   sendMessage();
 }
 
@@ -1644,6 +1721,10 @@ function autoResize(textarea) {
 
 function formatTime() {
   const now = new Date();
+  if (I18N) {
+    const formatted = I18N.formatDate(now, { hour: '2-digit', minute: '2-digit' });
+    if (formatted) return formatted;
+  }
   return now.getHours().toString().padStart(2, '0') + ':' + now.getMinutes().toString().padStart(2, '0');
 }
 
@@ -1685,7 +1766,7 @@ function addMessage(role, content, withAudio = false) {
       cardContainer.className = 'card-reading-container';
       const spreadLabel = document.createElement('div');
       spreadLabel.className = 'card-spread-label';
-      spreadLabel.textContent = deckOf(deckType).spreadLabel;
+      spreadLabel.textContent = t(deckOf(deckType).spreadLabelKey);
       cardContainer.appendChild(spreadLabel);
 
       markers.forEach((match, index) => {
@@ -1770,7 +1851,7 @@ function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType 
 
   const posLabel = document.createElement('div');
   posLabel.className = 'card-position';
-  posLabel.textContent = CARD_POSITIONS[positionIndex] || '';
+  posLabel.textContent = CARD_POSITION_KEYS[positionIndex] ? t(CARD_POSITION_KEYS[positionIndex]) : '';
   card.appendChild(posLabel);
 
   const inner = document.createElement('div');
@@ -1782,11 +1863,12 @@ function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType 
 
   // Pick correct data source based on deck type
   const cardData = deck.data[cardId] || null;
+  const displayName = getCardName(deckType, cardId, cardName);
 
   if (cardData && cardData.image) {
     const img = document.createElement('img');
     img.src = cardData.image;
-    img.alt = cardName;
+    img.alt = displayName;
     img.loading = 'lazy';
     img.onerror = function() {
       this.style.display = 'none';
@@ -1804,14 +1886,14 @@ function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType 
   fallbackIcon.textContent = deck.fallbackIcon;
   const fallbackName = document.createElement('div');
   fallbackName.className = 'card-fallback-name';
-  fallbackName.textContent = cardName;
+  fallbackName.textContent = displayName;
   fallback.appendChild(fallbackIcon);
   fallback.appendChild(fallbackName);
-  if (cardData && cardData.placeholder) {
+  if (cardData && cardData.placeholderKey) {
     // A card whose picture has not been delivered yet: say so instead of showing a bare back.
     const note = document.createElement('div');
     note.className = 'card-fallback-note';
-    note.textContent = cardData.placeholder;
+    note.textContent = t(cardData.placeholderKey);
     fallback.appendChild(note);
   }
   front.appendChild(fallback);
@@ -1842,7 +1924,7 @@ function showTyping() {
   typingDiv.className = 'message assistant';
   typingDiv.id = 'typingIndicator';
   if (responseMode === 'audio') {
-    typingDiv.innerHTML = '<div class="audio-loading"><div class="spinner"></div> AI Zdenka odpovídá...</div>';
+    typingDiv.innerHTML = `<div class="audio-loading"><div class="spinner"></div> ${escapeHtml(t('chat.responding'))}</div>`;
   } else {
     typingDiv.innerHTML = '<div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div>';
   }
@@ -1871,12 +1953,14 @@ async function sendMessage(retryCount = 0) {
   isGenerating = true;
   document.getElementById('sendBtn').disabled = true;
 
-  const requestDeck = retryCount > 0
+  const requestSuggestion = retryCount > 0
     ? lastRequestDeck
-    : (pendingSuggestionDeck && pendingSuggestionDeck.text === userText ? pendingSuggestionDeck.deck : null);
+    : (pendingSuggestionDeck && pendingSuggestionDeck.text === userText ? pendingSuggestionDeck : null);
   pendingSuggestionDeck = null;
-  lastRequestDeck = requestDeck;
-  const deckField = requestDeck ? { deck: requestDeck } : {};
+  lastRequestDeck = requestSuggestion;
+  const deckField = requestSuggestion && requestSuggestion.deck
+    ? { deck: requestSuggestion.deck }
+    : (requestSuggestion && requestSuggestion.intent ? { intent: requestSuggestion.intent } : {});
 
   // Ensure we have a conversation ID
   if (!currentConversationId) {
@@ -1895,7 +1979,7 @@ async function sendMessage(retryCount = 0) {
   const token = await getAccessToken();
   if (!token) {
     hideTyping();
-    addMessage('assistant', '❌ Přihlášení vypršelo. Obnovte stránku.');
+    addMessage('assistant', t('chat.session_expired_reload'));
     isGenerating = false;
     document.getElementById('sendBtn').disabled = false;
     return;
@@ -1905,7 +1989,7 @@ async function sendMessage(retryCount = 0) {
     const requiredCredits = responseMode === 'audio' ? 5 : 1;
     if (sessionStats.creditBalance < requiredCredits) {
       hideTyping();
-      addMessage('assistant', '✨ Milá duše, AI Zdenka by vám ráda odpověděla, ale vaše kredity právě došly. Doplňte si je a můžeme pokračovat v naší společné cestě. 💎');
+      addMessage('assistant', t('chat.out_of_credits'));
       isGenerating = false;
       document.getElementById('sendBtn').disabled = false;
       setTimeout(() => showCreditArrowHint(), 800);
@@ -1935,6 +2019,7 @@ async function sendMessage(retryCount = 0) {
         messages: conversationHistory,
         conversation_id: currentConversationId,
         responseMode: responseMode,
+        language: currentLang(),
         ...deckField,
       }),
     });
@@ -1948,18 +2033,18 @@ async function sendMessage(retryCount = 0) {
           method: 'POST',
           signal: chatAbort.signal,
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${retryToken}` },
-          body: JSON.stringify({ messages: conversationHistory, conversation_id: currentConversationId, responseMode, ...deckField }),
+          body: JSON.stringify({ messages: conversationHistory, conversation_id: currentConversationId, responseMode, language: currentLang(), ...deckField }),
         });
         if (retryResponse.ok) {
           response = retryResponse;
         } else {
-          addMessage('assistant', '❌ Přihlášení vypršelo. Obnovte stránku a přihlaste se znovu.');
+          addMessage('assistant', t('chat.session_expired_relogin'));
           isGenerating = false;
           document.getElementById('sendBtn').disabled = false;
           return;
         }
       } else {
-        addMessage('assistant', '❌ Přihlášení vypršelo. Obnovte stránku a přihlaste se znovu.');
+        addMessage('assistant', t('chat.session_expired_relogin'));
         isGenerating = false;
         document.getElementById('sendBtn').disabled = false;
         return;
@@ -1968,15 +2053,15 @@ async function sendMessage(retryCount = 0) {
 
     if (response.status === 429) {
       const errData = await response.json().catch(() => ({}));
-      addMessage('assistant', errData.error || '⏳ Překročili jste limit zpráv. Zkuste to za chvíli.');
+      addMessage('assistant', resolveServerError(errData, 'chat.rate_limit_messages'));
       isGenerating = false;
       document.getElementById('sendBtn').disabled = false;
       return;
     }
 
     if (response.status === 402) {
-      await response.json().catch(() => ({}));
-      addMessage('assistant', '✨ Milá duše, AI Zdenka by vám ráda odpověděla, ale vaše kredity právě došly. Doplňte si je a můžeme pokračovat v naší společné cestě. 💎');
+      const errData = await response.json().catch(() => ({}));
+      addMessage('assistant', resolveServerError(errData, 'chat.out_of_credits'));
       sessionStats.creditBalance = 0;
       updateCreditDisplay();
       isGenerating = false;
@@ -1988,13 +2073,13 @@ async function sendMessage(retryCount = 0) {
     if (response.status === 403) {
       const errData = await response.json().catch(() => ({}));
       if (errData.code === 'FREE_CREDITS_GATE') {
-        addMessage('assistant', '\u2728 Mil\u00e1 du\u0161e, AI Zdenka by v\u00e1m r\u00e1da odpov\u011bd\u011bla, ale va\u0161e kredity pr\u00e1v\u011b do\u0161ly. Dopl\u0148te si je a m\u016f\u017eeme pokra\u010dovat v na\u0161\u00ed spole\u010dn\u00e9 cest\u011b. \ud83d\udc8e');
+        addMessage('assistant', resolveServerError(errData, 'chat.out_of_credits'));
         isGenerating = false;
         document.getElementById('sendBtn').disabled = false;
         setTimeout(() => showCreditArrowHint(), 800);
         return;
       }
-      addMessage('assistant', errData.error || 'Omlouv\u00e1m se, n\u011bco se pokazilo.');
+      addMessage('assistant', resolveServerError(errData, 'chat.generic_error'));
       isGenerating = false;
       document.getElementById('sendBtn').disabled = false;
       return;
@@ -2002,7 +2087,7 @@ async function sendMessage(retryCount = 0) {
 
     if (!response.ok) {
       const errData = await response.json().catch(() => ({}));
-      addMessage('assistant', errData.error || 'Omlouvám se, něco se pokazilo.');
+      addMessage('assistant', resolveServerError(errData, 'chat.generic_error'));
       isGenerating = false;
       document.getElementById('sendBtn').disabled = false;
       return;
@@ -2149,14 +2234,14 @@ async function sendMessage(retryCount = 0) {
             msgOutputTokens = parsed.usage.output_tokens || 0;
           }
           // Structured backend error (timeout, Claude/ElevenLabs outage, empty completion).
-          // Stop spinning, show the warm Czech message, keep any partial text, and resync the
+          // Stop spinning, show the warm localized message, keep any partial text, and resync the
           // (server-refunded) credit balance.
           if (parsed.type === 'error') {
             serverError = true;
-            const m = parsed.message || '✨ Spojení se Zdenkou je teď slabší — zkuste to prosím za okamžik. Nic vám nebylo strženo. 🙏';
+            const m = resolveServerError(parsed, 'chat.connection_weak');
             if (responseMode === 'audio' && messageDiv) {
               const ac = messageDiv.querySelector('[id^="audioContainer"]');
-              if (ac) ac.innerHTML = `<div class="audio-loading" style="color:#b4884d">${m}</div>`;
+              if (ac) ac.innerHTML = `<div class="audio-loading" style="color:#b4884d">${escapeHtml(m)}</div>`;
               messageDiv.classList.add('audio-ready');
             } else if (!messageDiv) {
               messageDiv = addMessage('assistant', m);
@@ -2173,7 +2258,7 @@ async function sendMessage(retryCount = 0) {
             ttsAttempted = true;
             if (messageDiv) {
               const ac = messageDiv.querySelector('[id^="audioContainer"]');
-              if (ac) ac.innerHTML = '<div class="audio-loading"><div class="spinner"></div> AI Zdenka odpovídá...</div>';
+              if (ac) ac.innerHTML = `<div class="audio-loading"><div class="spinner"></div> ${escapeHtml(t('chat.responding'))}</div>`;
             }
             continue;
           }
@@ -2224,7 +2309,7 @@ async function sendMessage(retryCount = 0) {
             if (messageDiv) {
               const ac = messageDiv.querySelector('[id^="audioContainer"]');
               // Voice failed but the text answer is shown above. Backend refunds the voice credit.
-              if (ac) ac.innerHTML = '<div class="audio-loading" style="color:#b4884d">✨ Hlas se teď nepodařilo přivolat — text najdete výše. Za hlas vám nic nebylo strženo. 🙏</div>';
+              if (ac) ac.innerHTML = `<div class="audio-loading" style="color:#b4884d">${escapeHtml(t('chat.audio_voice_failed'))}</div>`;
               messageDiv.classList.add('audio-ready');
             }
             fetchCredits();
@@ -2242,7 +2327,7 @@ async function sendMessage(retryCount = 0) {
               if (responseMode === 'audio') {
                 messageDiv.classList.add('voice-only');
                 const ac = messageDiv.querySelector('[id^="audioContainer"]');
-                if (ac) ac.innerHTML = '<div class="audio-loading"><div class="spinner"></div> AI Zdenka odpovídá...</div>';
+                if (ac) ac.innerHTML = `<div class="audio-loading"><div class="spinner"></div> ${escapeHtml(t('chat.responding'))}</div>`;
               }
             }
             // Filter out internal context before processing card markers
@@ -2302,7 +2387,7 @@ async function sendMessage(retryCount = 0) {
                     cardContainer.id = 'cardSpread-' + Date.now();
                     const spreadLabel = document.createElement('div');
                     spreadLabel.className = 'card-spread-label';
-                    spreadLabel.textContent = deckOf(matchDeck).spreadLabel;
+                    spreadLabel.textContent = t(deckOf(matchDeck).spreadLabelKey);
                     cardContainer.appendChild(spreadLabel);
                     const timeEl = messageDiv.querySelector('.msg-time');
                     messageDiv.insertBefore(cardContainer, timeEl);
@@ -2361,11 +2446,11 @@ async function sendMessage(retryCount = 0) {
 
     // Silent-drop guard: the stream ended (done) while we were mid-TTS without ever receiving a
     // terminal tts_done/tts_error/error event (backend died / Vercel SIGKILL / abrupt disconnect).
-    // Without this the "AI Zdenka odpovídá..." spinner would rotate forever.
+    // Without this the responding spinner would rotate forever.
     if (responseMode === 'audio' && messageDiv && ttsStreaming && !serverError
         && allAudioChunks.length === 0 && segmentBlobs.length === 0) {
       const ac = messageDiv.querySelector('[id^="audioContainer"]');
-      if (ac) ac.innerHTML = '<div class="audio-loading" style="color:#b4884d">✨ Spojení se Zdenkou se přerušilo — zkuste to prosím za okamžik. Nic vám nebylo strženo. 🙏</div>';
+      if (ac) ac.innerHTML = `<div class="audio-loading" style="color:#b4884d">${escapeHtml(t('chat.connection_interrupted'))}</div>`;
       messageDiv.classList.add('audio-ready');
       ttsStreaming = false;
       fetchCredits();
@@ -2387,7 +2472,8 @@ async function sendMessage(retryCount = 0) {
         const costDiv = document.createElement('div');
         costDiv.className = 'msg-cost';
         const totalTokens = msgInputTokens + msgOutputTokens;
-        costDiv.innerHTML = `<span>🔤 ${totalTokens.toLocaleString('cs-CZ')} tokenů</span>`;
+        const formattedTokens = I18N ? I18N.formatNumber(totalTokens) : String(totalTokens);
+        costDiv.innerHTML = `<span>${escapeHtml(t('chat.admin_tokens_count', { count: formattedTokens }))}</span>`;
         const timeEl = messageDiv.querySelector('.msg-time');
         messageDiv.insertBefore(costDiv, timeEl);
         requestAnimationFrame(() => costDiv.classList.add('visible'));
@@ -2434,11 +2520,11 @@ async function sendMessage(retryCount = 0) {
       await new Promise(r => setTimeout(r, 1500 + retryCount * 1500));
       return sendMessage(retryCount + 1);
     }
-    const friendly = '✨ Spojení se Zdenkou je teď slabší — zkuste to prosím za okamžik. Nic vám nebylo strženo. 🙏';
+    const friendly = t('chat.connection_weak');
     if (responseMode === 'audio' && messageDiv) {
       // Keep any partial text; just replace the spinner in the audio container.
       const ac = messageDiv.querySelector('[id^="audioContainer"]');
-      if (ac) ac.innerHTML = `<div class="audio-loading" style="color:#b4884d">${friendly}</div>`;
+      if (ac) ac.innerHTML = `<div class="audio-loading" style="color:#b4884d">${escapeHtml(friendly)}</div>`;
       messageDiv.classList.add('audio-ready');
     } else {
       addMessage('assistant', friendly);
@@ -2454,7 +2540,7 @@ async function sendMessage(retryCount = 0) {
 
 // ============ AUDIO ============
 async function generateAudio(text, container, retryCount = 0) {
-  container.innerHTML = '<div class="audio-loading"><div class="spinner"></div> AI Zdenka odpovídá...</div>';
+  container.innerHTML = `<div class="audio-loading"><div class="spinner"></div> ${escapeHtml(t('chat.responding'))}</div>`;
   const token = await getAccessToken();
 
   try {
@@ -2468,12 +2554,12 @@ async function generateAudio(text, container, retryCount = 0) {
     });
 
     if (response.status === 429) {
-      container.innerHTML = '<div class="audio-loading" style="color:#f59e0b">⏳ Limit hlasových odpovědí překročen</div>';
+      container.innerHTML = `<div class="audio-loading" style="color:#f59e0b">${escapeHtml(t('chat.audio_rate_limit'))}</div>`;
       return;
     }
 
     if (response.status === 402) {
-      container.innerHTML = '<div class="audio-loading" style="color:#f59e0b">💎 Nedostatek kreditů pro hlasovou odpověď (5 kreditů)</div>';
+      container.innerHTML = `<div class="audio-loading" style="color:#f59e0b">${escapeHtml(t('chat.audio_insufficient_credits'))}</div>`;
       sessionStats.creditBalance = Math.max(0, (sessionStats.creditBalance || 0));
       updateCreditDisplay();
       fetchCredits();
@@ -2485,7 +2571,7 @@ async function generateAudio(text, container, retryCount = 0) {
         console.warn('TTS response not ok, retrying...', response.status);
         return generateAudio(text, container, retryCount + 1);
       }
-      container.innerHTML = '<div class="audio-loading" style="color:#ef4444">❌ Hlasová odpověď není dostupná</div>';
+      container.innerHTML = `<div class="audio-loading" style="color:#ef4444">${escapeHtml(t('chat.audio_not_available'))}</div>`;
       return;
     }
 
@@ -2516,19 +2602,19 @@ async function generateAudio(text, container, retryCount = 0) {
       console.warn('TTS fetch failed, retrying...', retryCount + 1);
       return generateAudio(text, container, retryCount + 1);
     }
-    container.innerHTML = '<div class="audio-loading" style="color:#ef4444">❌ Chyba při generování hlasu</div>';
+    container.innerHTML = `<div class="audio-loading" style="color:#ef4444">${escapeHtml(t('chat.audio_gen_error'))}</div>`;
   }
 }
 
 async function loadStoredAudio(container, audioPath) {
-  container.innerHTML = '<div class="audio-loading"><div class="spinner"></div> Načítám audio...</div>';
+  container.innerHTML = `<div class="audio-loading"><div class="spinner"></div> ${escapeHtml(t('chat.loading_audio'))}</div>`;
   const token = await getAccessToken();
   try {
     const res = await fetch(`${API_BASE}/api/tts-url?path=${encodeURIComponent(audioPath)}`, {
       headers: { 'Authorization': `Bearer ${token}` },
     });
     if (!res.ok) {
-      container.innerHTML = '<div class="audio-loading" style="color:#999">🔊 Audio již není dostupné</div>';
+      container.innerHTML = `<div class="audio-loading" style="color:#999">${escapeHtml(t('chat.audio_unavailable'))}</div>`;
       return;
     }
     const { url } = await res.json();
@@ -2538,7 +2624,7 @@ async function loadStoredAudio(container, audioPath) {
     if (messageDiv) messageDiv.classList.add('audio-ready');
   } catch (err) {
     console.error('Stored audio load error:', err);
-    container.innerHTML = '<div class="audio-loading" style="color:#999">🔊 Chyba při načítání audia</div>';
+    container.innerHTML = `<div class="audio-loading" style="color:#999">${escapeHtml(t('chat.audio_load_error'))}</div>`;
   }
 }
 
@@ -2579,6 +2665,40 @@ function toggleAudioPlay(btn) {
   }
 }
 
+// ============ LANGUAGE SWITCHER ============
+async function handleLanguageSwitch(newLang) {
+  if (!I18N) return;
+  const code = I18N.resolveLanguage(newLang);
+  if (!code || code === I18N.lang) return;
+  I18N.setStoredLanguage(code);
+  try {
+    await Promise.race([
+      (async () => {
+        const { data: { session } } = await supabaseClient.auth.getSession();
+        if (session) {
+          await supabaseClient.auth.updateUser({ data: { language: code } });
+        }
+      })(),
+      new Promise((resolve) => setTimeout(resolve, 1200)),
+    ]);
+  } catch (e) {
+    // Navigation must not depend on updateUser succeeding
+  }
+  window.location.assign('/' + code + '/' + window.location.search + window.location.hash);
+}
+
+function initLanguageSwitchers() {
+  const selects = document.querySelectorAll('[data-lang-switcher]');
+  selects.forEach((select) => {
+    if (I18N && select.value !== I18N.lang) {
+      select.value = I18N.lang;
+    }
+    select.addEventListener('change', (e) => {
+      handleLanguageSwitch(e.target.value);
+    });
+  });
+}
+
 // ============ INIT ============
 document.getElementById('chatInput').addEventListener('input', function() { autoResize(this); });
 document.getElementById('authEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') document.getElementById('authPassword').focus(); });
@@ -2604,12 +2724,20 @@ window.switchPurchaseTab = switchPurchaseTab;
 window.subscribeTier = subscribeTier;
 window.openBillingPortal = openBillingPortal;
 window.submitNewPassword = submitNewPassword;
+window.handleLanguageSwitch = handleLanguageSwitch;
 
+initLanguageSwitchers();
 initAuth();
 
 document.getElementById('authDob')?.addEventListener('input', function(e) {
-  let v = this.value.replace(/\D/g, '');
-  if (v.length > 8) v = v.slice(0, 8);
+  const cleaned = this.value.replace(/[^\d./]/g, '').slice(0, 10);
+  // If the user is deleting or typing manual '.' / '/' separators (e.g. 15.04.1990 or 1.5.1990),
+  // preserve their separators instead of rewriting them.
+  if (cleaned.includes('.') || (e && typeof e.inputType === 'string' && e.inputType.startsWith('delete'))) {
+    this.value = cleaned;
+    return;
+  }
+  let v = cleaned.replace(/\D/g, '').slice(0, 8);
   if (v.length >= 5) v = v.slice(0, 2) + '/' + v.slice(2, 4) + '/' + v.slice(4);
   else if (v.length >= 3) v = v.slice(0, 2) + '/' + v.slice(2);
   this.value = v;

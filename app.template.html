@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="{{HTML_LANG}}" dir="{{DIR}}" data-lang="{{LANG_CODE}}">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>{{META_TITLE}}</title>
+<meta name="description" content="{{META_DESCRIPTION}}">
+{{HEAD_I18N_TAGS}}
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+{{LOCALE_FONT_LINK}}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="/style.css?v=i18n1">
+{{INLINE_I18N_SCRIPTS}}
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- AUTH SCREEN -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-lang-bar">
+    <label class="lang-switcher" data-i18n-title="label.language_switcher" title="Jazyk">
+      <span class="lang-switcher-icon" aria-hidden="true">🌐</span>
+      <select class="lang-select" id="authLangSelect" data-lang-switcher data-i18n-aria-label="label.language_switcher" aria-label="Jazyk">{{LANG_OPTIONS}}</select>
+    </label>
+  </div>
+  <img src="/images/logo.jpg" data-i18n-alt="label.logo_alt" alt="AI Zdenka" class="logo-icon">
+  <h1 data-i18n="label.brand">AI Zdenka</h1>
+  <p data-i18n="auth.subtitle">AI asistentka inspirovaná Zdenkou Filipovou. Objevte osobní vedení, inspiraci a podporu pro každodenní život.</p>
+  <form class="auth-form" onsubmit="return false" autocomplete="on">
+    <div id="registerFields" class="hidden">
+      <div class="auth-name-row">
+        <input type="text" class="auth-input" id="authFirstName" data-i18n-placeholder="auth.first_name_placeholder" placeholder="Křestní jméno *" autocomplete="given-name" required>
+        <input type="text" class="auth-input" id="authLastName" data-i18n-placeholder="auth.last_name_placeholder" placeholder="Příjmení" autocomplete="family-name">
+      </div>
+      <input type="text" class="auth-input" id="authDob" data-i18n-placeholder="auth.dob_placeholder" data-i18n-title="auth.dob_hint" placeholder="Datum narození * dd/mm/yyyy" title="Formát: dd/mm/yyyy nebo dd.mm.yyyy" inputmode="numeric" maxlength="10">
+      <label class="auth-gdpr-label">
+        <input type="checkbox" id="authGdpr">
+        <span data-i18n-html="auth.gdpr_html">Souhlasím se zpracováním osobních údajů dle GDPR pro účely poskytování poradenské služby. Podrobnosti v <a href="/soukromi.html" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.</span>
+      </label>
+    </div>
+    <input type="email" class="auth-input" id="authEmail" data-i18n-placeholder="auth.email_placeholder" placeholder="Email" autocomplete="email">
+    <input type="password" class="auth-input" id="authPassword" data-i18n-placeholder="auth.password_placeholder" placeholder="Heslo" autocomplete="current-password">
+    <input type="password" class="auth-input hidden" id="authPasswordConfirm" data-i18n-placeholder="auth.password_confirm_placeholder" placeholder="Zopakujte heslo" autocomplete="new-password">
+    <button type="button" class="btn-enter" id="loginBtn" onclick="handleLogin()" data-i18n="btn.login">Přihlásit se</button>
+    <button type="button" class="btn-enter hidden" id="registerBtn" onclick="handleRegister()" data-i18n="btn.register">Registrovat se</button>
+    <div class="auth-error" id="authError"></div>
+    <button type="button" class="auth-link" id="authToggle" onclick="toggleAuthMode()" data-i18n="auth.toggle_to_register">Nemáte účet? Registrovat se</button>
+    <button type="button" class="auth-link" id="forgotPasswordBtn" onclick="handleForgotPassword()" data-i18n="btn.forgot_password">Zapomněli jste heslo?</button>
+  </form>
+</div>
+
+<!-- CHAT APP -->
+<div class="chat-app hidden" id="chatApp">
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  <!-- Sidebar -->
+  <div class="chat-sidebar">
+    <div class="sidebar-header">
+      <button class="btn-new-conv" onclick="startNewConversation()" data-i18n="btn.new_consultation">✦ Nová konzultace</button>
+    </div>
+    <div id="conversationList"></div>
+    <div class="sidebar-footer">
+      <!-- The address doubles as the way into privacy settings: withdrawing consent must
+           be as easy as giving it (GDPR Art. 7(3)), and the privacy page is linked only
+           from the registration form, which a signed-in visitor never sees again. -->
+      <button class="user-email" id="userName" onclick="openConsentSettings()" data-i18n-title="label.privacy_settings" title="Nastavení soukromí"></button>
+      <button class="btn-logout" onclick="handleLogout()" data-i18n="btn.logout">Odhlásit</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="chat-main">
+    <div class="chat-header">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" data-i18n-title="label.sidebar_toggle" data-i18n-aria-label="label.sidebar_toggle" title="Historie konverzací" aria-label="Historie konverzací">☰</button>
+      <img src="/images/logo.jpg" data-i18n-alt="label.avatar_alt" alt="Zdenka" class="chat-avatar">
+      <div class="chat-header-info">
+        <h2 data-i18n="label.zdenka_name">Zdenka Filipová</h2>
+        <p><span class="online-dot"></span> <span data-i18n="label.assistant_role">AI asistentka</span></p>
+      </div>
+      <div class="credit-display" id="creditDisplay">
+        <span class="subscription-badge hidden" id="subscriptionBadge"></span>
+        <span class="credit-balance" id="userCredits">💎 —</span>
+        <button class="credit-buy-btn" id="creditBuyBtn" onclick="openPurchaseModal()" data-i18n="btn.buy_credits" data-i18n-title="btn.buy_credits_title" title="Doplnit kredity">💎 Doplnit kredity</button>
+      </div>
+      <label class="lang-switcher chat-lang-switcher" data-i18n-title="label.language_switcher" title="Jazyk">
+        <span class="lang-switcher-icon" aria-hidden="true">🌐</span>
+        <select class="lang-select" id="chatLangSelect" data-lang-switcher data-i18n-aria-label="label.language_switcher" aria-label="Jazyk">{{LANG_OPTIONS}}</select>
+      </label>
+      <a class="btn-admin hidden" id="adminLink" href="/admin.html" data-i18n="btn.admin" data-i18n-title="btn.admin_title" title="Admin Panel">🛡️ Admin</a>
+    </div>
+    <div class="conv-title-bar" id="convTitleBar">
+      <span class="conv-title-icon">💬</span>
+      <span class="conv-title-text" id="convTitleText" data-i18n="label.new_consultation">Nová konzultace</span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-msg">
+        <div class="icon">✨</div>
+        <h3 data-i18n="chat.welcome_title">Vítejte u AI Zdenky</h3>
+        <p data-i18n="chat.welcome_body">Jsem AI asistentka inspirovaná Zdenkou Filipovou. Mohu vám nabídnout osobní vedení, inspiraci a podporu pro každodenní život.</p>
+        <div class="suggestions">
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_1">Jak mohu změnit svůj život?</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_2">Potřebuji radu ohledně vztahu</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_3">Hledám směr, kudy dál</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_4">Jak najít vnitřní klid?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer" data-i18n="chat.disclaimer">
+      ⚠️ Toto je AI — odpovědi jsou generovány počítačem. Nenahrazuje lékařskou ani psychologickou péči.
+    </div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea class="chat-input" id="chatInput" data-i18n-placeholder="chat.input_placeholder" placeholder="Napište svou otázku..." rows="1" onkeydown="handleKeyDown(event)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" data-i18n-title="btn.send" data-i18n-aria-label="btn.send" title="Odeslat" aria-label="Odeslat">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mode Choice Modal -->
+<div class="modal-overlay hidden" id="modeModal">
+  <div class="modal-card mode-modal">
+    <h3 data-i18n="chat.mode_modal_title">Jak chcete přijímat odpovědi?</h3>
+    <p class="mode-modal-note" data-i18n="chat.mode_modal_note">Volbu nelze v průběhu konverzace změnit.</p>
+    <div class="mode-modal-buttons">
+      <button class="mode-choice-btn" onclick="confirmMode('text')">
+        <span class="mode-choice-icon">✉️</span>
+        <span class="mode-choice-label" data-i18n="btn.mode_text">Text</span>
+        <span class="mode-choice-cost" data-i18n="label.mode_text_cost">1 kredit / zpráva</span>
+      </button>
+      <button class="mode-choice-btn" onclick="confirmMode('audio')">
+        <span class="mode-choice-icon">🔊</span>
+        <span class="mode-choice-label" data-i18n="btn.mode_audio">Hlas</span>
+        <span class="mode-choice-cost" data-i18n="label.mode_audio_cost">5 kreditů / zpráva</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase / Subscription Modal -->
+<div class="modal-overlay hidden" id="purchaseModal">
+  <div class="modal-card modal-card-wide">
+    <div class="modal-header">
+      <h3 data-i18n="purchase.modal_title">💎 Kredity a předplatné</h3>
+      <button class="modal-close" onclick="closePurchaseModal()" data-i18n-aria-label="label.close" aria-label="Zavřít">&times;</button>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabSubscription" onclick="switchPurchaseTab('subscription')" data-i18n="btn.tab_subscription">⭐ Měsíční předplatné</button>
+      <button class="modal-tab" id="tabOneTime" onclick="switchPurchaseTab('onetime')" data-i18n="btn.tab_onetime">💎 Jednorázové</button>
+    </div>
+
+    <!-- Subscription Tab -->
+    <div class="tab-content" id="tabContentSubscription">
+      <!-- Active subscription info (shown dynamically) -->
+      <div class="active-sub-banner hidden" id="activeSubBanner">
+        <div class="active-sub-info">
+          <span class="active-sub-tier" id="activeSubTier"></span>
+          <span class="active-sub-status" id="activeSubStatus"></span>
+        </div>
+        <button class="btn-manage-sub" onclick="openBillingPortal()" data-i18n="btn.manage_subscription">⚙️ Spravovat předplatné</button>
+      </div>
+
+      <p class="modal-subtitle" id="subSubtitle" data-i18n="purchase.sub_subtitle_default">Získejte kredity levněji s měsíčním předplatným</p>
+      <div class="subscription-grid">
+        <div class="sub-card" id="subCardSvetlo" onclick="subscribeTier('svetlo')" data-i18n-current-label="label.sub_current" data-current-label="✓ Aktuální">
+          <div class="sub-tier-name" data-i18n="label.sub_tier_svetlo">Světlo</div>
+          <div class="sub-price">550 <span data-i18n="label.sub_per_month">Kč/měsíc</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_svetlo_credits">50 kreditů</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_svetlo_detail">50 zpráv · 10 výkladů · 10 audio</div>
+        </div>
+        <div class="sub-card popular" id="subCardCesta" onclick="subscribeTier('cesta')" data-i18n-current-label="label.sub_current" data-current-label="✓ Aktuální">
+          <div class="sub-badge" data-i18n="label.sub_popular">Nejoblíbenější</div>
+          <div class="sub-tier-name" data-i18n="label.sub_tier_cesta">Cesta</div>
+          <div class="sub-price">1 490 <span data-i18n="label.sub_per_month">Kč/měsíc</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_cesta_credits">150 kreditů</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_cesta_detail">150 zpráv · 30 výkladů · 30 audio</div>
+        </div>
+        <div class="sub-card" id="subCardZmena" onclick="subscribeTier('zmena')" data-i18n-current-label="label.sub_current" data-current-label="✓ Aktuální">
+          <div class="sub-tier-name" data-i18n="label.sub_tier_zmena">Změna</div>
+          <div class="sub-price">2 800 <span data-i18n="label.sub_per_month">Kč/měsíc</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_zmena_credits">300 kreditů</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_zmena_detail">300 zpráv · 60 výkladů · 60 audio</div>
+        </div>
+      </div>
+      <p class="modal-footer-text" data-i18n="purchase.sub_footer">Kredity se přičtou každý měsíc · Nevyužité kredity se nepřenášejí</p>
+    </div>
+
+    <!-- One-Time Tab -->
+    <div class="tab-content hidden" id="tabContentOnetime">
+      <p class="modal-subtitle" data-i18n="purchase.onetime_subtitle">Vyberte balíček kreditů</p>
+      <div class="package-grid">
+        <div class="package-card" onclick="purchaseCredits('small')">
+          <div class="package-amount">25</div>
+          <div class="package-label" data-i18n="purchase.pkg_small_label">kreditů — Mini</div>
+          <div class="package-price" data-i18n="purchase.pkg_small_price">390 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_small_detail">25 zpráv · 5 výkladů · 5 audio</div>
+        </div>
+        <div class="package-card popular" onclick="purchaseCredits('medium')">
+          <div class="package-badge" data-i18n="label.pkg_popular">Oblíbené</div>
+          <div class="package-amount">70</div>
+          <div class="package-label" data-i18n="purchase.pkg_medium_label">kreditů — Standard</div>
+          <div class="package-price" data-i18n="purchase.pkg_medium_price">890 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_medium_detail">70 zpráv · 14 výkladů · 14 audio</div>
+        </div>
+        <div class="package-card" onclick="purchaseCredits('large')">
+          <div class="package-amount">180</div>
+          <div class="package-label" data-i18n="purchase.pkg_large_label">kreditů — Turbo</div>
+          <div class="package-price" data-i18n="purchase.pkg_large_price">1 990 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_large_detail">180 zpráv · 36 výkladů · 36 audio</div>
+        </div>
+        <!-- Admin-only test purchase. Revealed by app.js when app_metadata.role is
+             'admin'; the backend enforces the same check, so hiding it here is
+             convenience, not security. -->
+        <div class="package-card hidden" id="testPackageCard" onclick="purchaseCredits('test')">
+          <div class="package-amount">1</div>
+          <div class="package-label" data-i18n="purchase.pkg_test_label">kredit — TEST</div>
+          <div class="package-price" data-i18n="purchase.pkg_test_price">20 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_test_detail">Ověření platby a měření · min. Stripe je 15 Kč</div>
+        </div>
+      </div>
+      <p class="modal-footer-text" data-i18n="purchase.onetime_footer">1 kredit = textová odpověď · 5 kreditů = kartový výklad · 5 kreditů = hlasová odpověď</p>
+    </div>
+
+    <div class="purchase-status hidden" id="purchaseStatus"></div>
+  </div>
+</div>
+
+<!-- Load order: config.js -> i18n.js -> consent.js -> app.js -->
+<script src="/config.js?v=1"></script>
+<script src="/i18n.js?v=i18n1"></script>
+<script src="/consent.js?v=i18n1"></script>
+<script src="/app.js?v=i18n1"></script>
+</body>
+</html>

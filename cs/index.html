@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="cs" dir="ltr" data-lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Zdenka – osobní vedení a podpora</title>
+<meta name="description" content="Poraďte se s AI asistentkou Zdenky Filipové. Osobní vedení, inspirace a podpora pro každodenní život — textově i hlasově.">
+<link rel="canonical" href="https://aizdenka.com/cs/">
+<link rel="alternate" hreflang="cs" href="https://aizdenka.com/cs/">
+<link rel="alternate" hreflang="sk" href="https://aizdenka.com/sk/">
+<link rel="alternate" hreflang="en" href="https://aizdenka.com/en/">
+<link rel="alternate" hreflang="de" href="https://aizdenka.com/de/">
+<link rel="alternate" hreflang="es" href="https://aizdenka.com/es/">
+<link rel="alternate" hreflang="fr" href="https://aizdenka.com/fr/">
+<link rel="alternate" hreflang="it" href="https://aizdenka.com/it/">
+<link rel="alternate" hreflang="pl" href="https://aizdenka.com/pl/">
+<link rel="alternate" hreflang="pt" href="https://aizdenka.com/pt/">
+<link rel="alternate" hreflang="zh-Hans" href="https://aizdenka.com/zh/">
+<link rel="alternate" hreflang="ar" href="https://aizdenka.com/ar/">
+<link rel="alternate" hreflang="ja" href="https://aizdenka.com/ja/">
+<link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/">
+<link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/">
+<link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/">
+<link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="AI Zdenka – osobní vedení a podpora">
+<meta property="og:description" content="Poraďte se s AI asistentkou Zdenky Filipové. Osobní vedení, inspirace a podpora pro každodenní život — textově i hlasově.">
+<meta property="og:locale" content="cs_CZ">
+<meta property="og:url" content="https://aizdenka.com/cs/">
+<meta property="og:image" content="https://aizdenka.com/images/logo.jpg">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="/style.css?v=i18n1">
+<script id="i18n-meta" type="application/json">{"lang":"cs","languages":[{"code":"cs","nativeName":"Čeština","englishName":"Czech","dir":"ltr","htmlLang":"cs","intlLocale":"cs-CZ","ogLocale":"cs_CZ","fontFamily":null,"voiceEnabled":true,"aliases":["cs-CZ"]},{"code":"sk","nativeName":"Slovenčina","englishName":"Slovak","dir":"ltr","htmlLang":"sk","intlLocale":"sk-SK","ogLocale":"sk_SK","fontFamily":null,"voiceEnabled":true,"aliases":["sk-SK"]},{"code":"en","nativeName":"English","englishName":"English","dir":"ltr","htmlLang":"en","intlLocale":"en-US","ogLocale":"en_US","fontFamily":null,"voiceEnabled":true,"aliases":["en-US","en-GB","en-AU","en-CA","en-NZ","en-IE"]},{"code":"de","nativeName":"Deutsch","englishName":"German","dir":"ltr","htmlLang":"de","intlLocale":"de-DE","ogLocale":"de_DE","fontFamily":null,"voiceEnabled":true,"aliases":["de-DE","de-AT","de-CH"]},{"code":"es","nativeName":"Español","englishName":"Spanish","dir":"ltr","htmlLang":"es","intlLocale":"es-ES","ogLocale":"es_ES","fontFamily":null,"voiceEnabled":true,"aliases":["es-ES","es-MX","es-AR","es-CO","es-419"]},{"code":"fr","nativeName":"Français","englishName":"French","dir":"ltr","htmlLang":"fr","intlLocale":"fr-FR","ogLocale":"fr_FR","fontFamily":null,"voiceEnabled":true,"aliases":["fr-FR","fr-CA","fr-BE","fr-CH"]},{"code":"it","nativeName":"Italiano","englishName":"Italian","dir":"ltr","htmlLang":"it","intlLocale":"it-IT","ogLocale":"it_IT","fontFamily":null,"voiceEnabled":true,"aliases":["it-IT","it-CH"]},{"code":"pl","nativeName":"Polski","englishName":"Polish","dir":"ltr","htmlLang":"pl","intlLocale":"pl-PL","ogLocale":"pl_PL","fontFamily":null,"voiceEnabled":true,"aliases":["pl-PL"]},{"code":"pt","nativeName":"Português","englishName":"Portuguese","dir":"ltr","htmlLang":"pt","intlLocale":"pt-BR","ogLocale":"pt_BR","fontFamily":null,"voiceEnabled":true,"aliases":["pt-BR","pt-PT"]},{"code":"zh","nativeName":"简体中文","englishName":"Chinese (Simplified)","dir":"ltr","htmlLang":"zh-Hans","intlLocale":"zh-CN","ogLocale":"zh_CN","fontFamily":"Noto Sans SC","voiceEnabled":true,"aliases":["zh-CN","zh-SG","zh-Hans","zh-Hans-CN","zh-Hans-SG"]},{"code":"ar","nativeName":"العربية","englishName":"Arabic","dir":"rtl","htmlLang":"ar","intlLocale":"ar-EG","ogLocale":"ar_AR","fontFamily":"Noto Sans Arabic","voiceEnabled":true,"aliases":["ar-EG","ar-SA","ar-AE","ar-MA","ar-DZ","ar-IQ","ar-JO","ar-LB"]},{"code":"ja","nativeName":"日本語","englishName":"Japanese","dir":"ltr","htmlLang":"ja","intlLocale":"ja-JP","ogLocale":"ja_JP","fontFamily":"Noto Sans JP","voiceEnabled":true,"aliases":["ja-JP"]},{"code":"ru","nativeName":"Русский","englishName":"Russian","dir":"ltr","htmlLang":"ru","intlLocale":"ru-RU","ogLocale":"ru_RU","fontFamily":null,"voiceEnabled":true,"aliases":["ru-RU"]},{"code":"ko","nativeName":"한국어","englishName":"Korean","dir":"ltr","htmlLang":"ko","intlLocale":"ko-KR","ogLocale":"ko_KR","fontFamily":"Noto Sans KR","voiceEnabled":true,"aliases":["ko-KR"]},{"code":"tr","nativeName":"Türkçe","englishName":"Turkish","dir":"ltr","htmlLang":"tr","intlLocale":"tr-TR","ogLocale":"tr_TR","fontFamily":null,"voiceEnabled":true,"aliases":["tr-TR"]}]}</script>
+<script id="i18n-dict" type="application/json">{"meta.title":"AI Zdenka – osobní vedení a podpora","meta.description":"Poraďte se s AI asistentkou Zdenky Filipové. Osobní vedení, inspirace a podpora pro každodenní život — textově i hlasově.","meta.og_title":"AI Zdenka – osobní vedení a podpora","meta.og_description":"Poraďte se s AI asistentkou Zdenky Filipové. Osobní vedení, inspirace a podpora pro každodenní život — textově i hlasově.","label.brand":"AI Zdenka","label.zdenka_name":"Zdenka Filipová","label.assistant_role":"AI asistentka","label.logo_alt":"AI Zdenka","label.avatar_alt":"Zdenka","label.new_consultation":"Nová konzultace","label.language_switcher":"Jazyk","label.sidebar_toggle":"Historie konverzací","label.privacy_settings":"Nastavení soukromí","label.close":"Zavřít","label.click_here":"Klikněte sem","label.credits_fallback":"💎 Kredity: —","label.mode_text_cost":"1 kredit / zpráva","label.mode_audio_cost":"5 kreditů / zpráva","label.sub_popular":"Nejoblíbenější","label.pkg_popular":"Oblíbené","label.sub_current":"✓ Aktuální","label.sub_active":"Aktivní","label.sub_canceled":"Zrušeno","label.sub_past_due":"Platba po splatnosti","label.sub_default":"⭐ Předplatné","label.sub_tier_svetlo":"Světlo","label.sub_tier_cesta":"Cesta","label.sub_tier_zmena":"Změna","label.sub_badge_svetlo":"⭐ Světlo","label.sub_badge_cesta":"⭐ Cesta","label.sub_badge_zmena":"👑 Změna","label.sub_per_month":"Kč/měsíc","label.deck_health":"Karty zdraví","label.deck_magic":"Kouzelné mapy","label.deck_tarot":"Tarot","label.spread_health":"✦ Karty zdraví ✦","label.spread_magic":"✦ Kouzelné mapy ✦","label.spread_tarot":"✦ Tarot ✦","label.pos_past":"Minulost","label.pos_present":"Přítomnost","label.pos_future":"Budoucnost","btn.login":"Přihlásit se","btn.register":"Registrovat se","btn.registered":"✓ Registrováno","btn.forgot_password":"Zapomněli jste heslo?","btn.sending":"Odesílám...","btn.reset_password_submit":"Nastavit nové heslo","btn.new_consultation":"✦ Nová konzultace","btn.logout":"Odhlásit","btn.buy_credits":"💎 Doplnit kredity","btn.buy_credits_title":"Doplnit kredity","btn.admin":"🛡️ Admin","btn.admin_title":"Admin Panel","btn.send":"Odeslat","btn.mode_text":"Text","btn.mode_audio":"Hlas","btn.tab_subscription":"⭐ Měsíční předplatné","btn.tab_onetime":"💎 Jednorázové","btn.manage_subscription":"⚙️ Spravovat předplatné","btn.replay_audio":"🔊 Přehrát hlasem","btn.generating":"⏳ Generuji...","btn.consent_accept":"Přijmout","btn.consent_reject":"Odmítnout","btn.consent_on":"Souhlasím","btn.consent_off":"Raději ne","auth.subtitle":"AI asistentka inspirovaná Zdenkou Filipovou. Objevte osobní vedení, inspiraci a podporu pro každodenní život.","auth.first_name_placeholder":"Křestní jméno *","auth.last_name_placeholder":"Příjmení","auth.dob_placeholder":"Datum narození * dd/mm/yyyy","auth.dob_hint":"Formát: dd/mm/yyyy nebo dd.mm.yyyy","auth.email_placeholder":"Email","auth.password_placeholder":"Heslo","auth.password_confirm_placeholder":"Zopakujte heslo","auth.gdpr_html":"Souhlasím se zpracováním osobních údajů dle GDPR pro účely poskytování poradenské služby. Podrobnosti v \u003ca href=\"/soukromi.html\" target=\"_blank\" rel=\"noopener\"\u003ezásadách ochrany osobních údajů\u003c/a\u003e.","auth.toggle_to_register":"Nemáte účet? Registrovat se","auth.toggle_to_login":"Již máte účet? Přihlásit se","auth.reset_modal_title":"🔑 Nastavte si nové heslo","auth.new_password_placeholder":"Nové heslo","auth.new_password_confirm_placeholder":"Zopakujte nové heslo","auth.err_missing_credentials":"Vyplňte email a heslo.","auth.err_invalid_credentials":"Neplatné přihlašovací údaje.","auth.err_missing_first_name":"Vyplňte prosím své křestní jméno.","auth.err_password_short":"Heslo musí mít alespoň 6 znaků.","auth.err_password_mismatch":"Hesla se neshodují.","auth.err_missing_dob":"Vyplňte prosím datum narození.","auth.err_dob_format":"Datum narození musí být ve formátu dd/mm/yyyy nebo dd.mm.yyyy.","auth.err_gdpr_required":"Pro zpracování data narození je nutný souhlas s GDPR.","auth.err_already_registered":"Tento email je již zaregistrován. Zkuste se přihlásit.","auth.err_rate_limit":"Příliš mnoho pokusů. Zkuste to za chvíli.","auth.err_email_not_authorized":"Tento email nelze použít pro registraci.","auth.err_register_failed":"Registrace selhala: {reason}","auth.err_unknown":"Neznámá chyba","auth.register_success":"Registrace úspěšná! Zkontrolujte email pro potvrzení.","auth.err_forgot_no_email":"Zadejte email pro obnovení hesla.","auth.forgot_sent":"Odkaz pro obnovení hesla byl odeslán na váš email.","auth.err_forgot_failed":"Nepodařilo se odeslat odkaz.","auth.password_changed":"Heslo bylo úspěšně změněno!","auth.err_password_change_failed":"Nepodařilo se změnit heslo: {reason}","auth.err_otp_expired":"Odkaz pro obnovení hesla vypršel. Požádejte prosím o nový.","auth.err_access_denied":"Přístup zamítnut. Odkaz je neplatný nebo již byl použit.","auth.err_otp_invalid":"Odkaz je neplatný. Požádejte prosím o nový.","auth.err_link_invalid":"Odkaz je neplatný nebo vypršel. Zkuste to prosím znovu.","chat.input_placeholder":"Napište svou otázku...","chat.disclaimer":"⚠️ Toto je AI — odpovědi jsou generovány počítačem. Nenahrazuje lékařskou ani psychologickou péči.","chat.welcome_title":"Vítejte u AI Zdenky","chat.welcome_body":"Jsem AI asistentka inspirovaná Zdenkou Filipovou. Mohu vám nabídnout osobní vedení, inspiraci a podporu pro každodenní život.","chat.welcome_section_ask":"🔮 Zeptejte se na cokoliv","chat.welcome_section_cards":"🃏 Kartové výklady","chat.suggestion_1":"Jak mohu změnit svůj život?","chat.suggestion_2":"Potřebuji radu ohledně vztahu","chat.suggestion_3":"Hledám směr, kudy dál","chat.suggestion_4":"Jak najít vnitřní klid?","chat.suggestion_card_magic":"🗺️ Vylož mi kouzelné mapy","chat.suggestion_card_tarot":"🔮 Vylož mi tarot","chat.suggestion_card_health":"💊 Vylož mi karty zdraví","chat.suggestion_card_any":"🃏 Vylož mi karty","chat.privacy_aria_label":"Nastavení soukromí a měření — {email}","chat.mode_modal_title":"Jak chcete přijímat odpovědi?","chat.mode_modal_note":"Volbu nelze v průběhu konverzace změnit.","chat.responding":"AI Zdenka odpovídá...","chat.loading_audio":"Načítám audio...","chat.audio_unavailable":"🔊 Audio již není dostupné","chat.audio_load_error":"🔊 Chyba při načítání audia","chat.audio_rate_limit":"⏳ Limit hlasových odpovědí překročen","chat.audio_insufficient_credits":"💎 Nedostatek kreditů pro hlasovou odpověď (5 kreditů)","chat.audio_not_available":"❌ Hlasová odpověď není dostupná","chat.audio_gen_error":"❌ Chyba při generování hlasu","chat.audio_voice_failed":"✨ Hlas se teď nepodařilo přivolat — text najdete výše. Za hlas vám nic nebylo strženo. 🙏","chat.connection_weak":"✨ Spojení se Zdenkou je teď slabší — zkuste to prosím za okamžik. Nic vám nebylo strženo. 🙏","chat.connection_interrupted":"✨ Spojení se Zdenkou se přerušilo — zkuste to prosím za okamžik. Nic vám nebylo strženo. 🙏","chat.session_expired_reload":"❌ Přihlášení vypršelo. Obnovte stránku.","chat.session_expired_relogin":"❌ Přihlášení vypršelo. Obnovte stránku a přihlaste se znovu.","chat.out_of_credits":"✨ Milá duše, AI Zdenka by vám ráda odpověděla, ale vaše kredity právě došly. Doplňte si je a můžeme pokračovat v naší společné cestě. 💎","chat.rate_limit_messages":"⏳ Překročili jste limit zpráv. Zkuste to za chvíli.","chat.generic_error":"Omlouvám se, něco se pokazilo.","chat.admin_tokens_count":"🔤 {count} tokenů","purchase.modal_title":"💎 Kredity a předplatné","purchase.sub_subtitle_default":"Získejte kredity levněji s měsíčním předplatným","purchase.sub_subtitle_canceled":"Předplatné bylo zrušeno. Klikněte na úroveň pro obnovení.","purchase.sub_subtitle_change":"Klikněte na jinou úroveň pro změnu předplatného.","purchase.sub_footer":"Kredity se přičtou každý měsíc · Nevyužité kredity se nepřenášejí","purchase.sub_valid_until":"Platné do {date}","purchase.sub_next_renewal":"Další obnova: {date}","purchase.sub_svetlo_credits":"50 kreditů","purchase.sub_svetlo_detail":"50 zpráv · 10 výkladů · 10 audio","purchase.sub_cesta_credits":"150 kreditů","purchase.sub_cesta_detail":"150 zpráv · 30 výkladů · 30 audio","purchase.sub_zmena_credits":"300 kreditů","purchase.sub_zmena_detail":"300 zpráv · 60 výkladů · 60 audio","purchase.sub_change_confirm":"Chcete změnit předplatné na úroveň „{tier}“? Změna se projeví okamžitě.","purchase.sub_changing":"⏳ Měním předplatné...","purchase.sub_changed":"Předplatné změněno!","purchase.sub_change_failed":"Změna se nezdařila.","purchase.sub_portal_opening":"⏳ Otevírám správu předplatného...","purchase.sub_portal_failed":"Nepodařilo se otevřít správu.","purchase.onetime_subtitle":"Vyberte balíček kreditů","purchase.onetime_footer":"1 kredit = textová odpověď · 5 kreditů = kartový výklad · 5 kreditů = hlasová odpověď","purchase.pkg_small_label":"kreditů — Mini","purchase.pkg_small_price":"390 Kč","purchase.pkg_small_detail":"25 zpráv · 5 výkladů · 5 audio","purchase.pkg_medium_label":"kreditů — Standard","purchase.pkg_medium_price":"890 Kč","purchase.pkg_medium_detail":"70 zpráv · 14 výkladů · 14 audio","purchase.pkg_large_label":"kreditů — Turbo","purchase.pkg_large_price":"1 990 Kč","purchase.pkg_large_detail":"180 zpráv · 36 výkladů · 36 audio","purchase.pkg_test_label":"kredit — TEST","purchase.pkg_test_price":"20 Kč","purchase.pkg_test_detail":"Ověření platby a měření · min. Stripe je 15 Kč","purchase.redirecting":"⏳ Přesměrování na platbu...","purchase.session_expired":"❌ Přihlášení vypršelo.","purchase.failed":"Nákup se nezdařil.","purchase.missing_url":"❌ Chyba: chybí odkaz na platbu.","purchase.connection_error":"❌ Chyba připojení.","purchase.processing":"⏳ Zpracovávám platbu...","purchase.added_credits":"✅ Přidáno {added} kreditů! Děkujeme za nákup.","purchase.payment_received":"✅ Platba přijata! Kredity budou přidány za okamžik.","purchase.payment_cancelled":"Platba byla zrušena.","purchase.sub_processing":"⏳ Zpracovávám předplatné...","purchase.sub_activated_credits":"✅ Předplatné aktivováno! Přidáno {added} kreditů.","purchase.sub_activated_pending":"✅ Předplatné aktivováno! Kredity budou přidány za okamžik.","purchase.sub_cancelled":"Objednávka předplatného byla zrušena.","consent.banner_aria_label":"Souhlas s cookies","consent.banner_html":"Rádi bychom měřili návštěvnost a účinnost naší reklamy pomocí Google Analytics a Meta Pixelu. Bez vašeho souhlasu se nic neodesílá. Více v \u003ca href=\"/soukromi.html\"\u003ezásadách ochrany osobních údajů\u003c/a\u003e.","consent.settings_aria_label":"Nastavení soukromí","consent.settings_title":"Vaše soukromí","consent.settings_lead":"Co Zdence napíšete, zůstává mezi vámi dvěma. Obsah konzultací neodesíláme nikam a nikdy.","consent.settings_question":"Smíme sledovat, kolik lidí sem přijde a jestli má naše reklama smysl? Teď: {state}.","consent.state_yes":"ano","consent.state_no":"ne","consent.state_undecided":"zatím nerozhodnuto","errors.FREE_CREDITS_GATE":"✨ Milá duše, AI Zdenka by vám ráda odpověděla, ale vaše kredity právě došly. Doplňte si je a můžeme pokračovat v naší společné cestě. 💎","errors.INSUFFICIENT_CREDITS":"✨ Milá duše, AI Zdenka by vám ráda odpověděla, ale vaše kredity právě došly. Doplňte si je a můžeme pokračovat v naší společné cestě. 💎","errors.RATE_LIMITED":"⏳ Překročili jste limit zpráv. Zkuste to za chvíli.","errors.UNAUTHORIZED":"❌ Přihlášení vypršelo. Obnovte stránku a přihlaste se znovu.","errors.INVALID_PACKAGE":"Neplatný balíček kreditů.","errors.INVALID_TIER":"Neplatná úroveň předplatného.","errors.NO_SUBSCRIPTION":"Nemáte aktivní předplatné.","errors.TTS_FAILED":"✨ Hlas se teď nepodařilo přivolat — text najdete výše. Za hlas vám nic nebylo strženo. 🙏","errors.SERVER_ERROR":"Omlouvám se, něco se pokazilo.","cards.image_coming_soon":"Obrázek připravujeme","cards.health.1":"Anorexie","cards.health.2":"Astma, dýchání","cards.health.3":"Bolesti","cards.health.4":"Děloha","cards.health.5":"Dětské nemoci","cards.health.6":"Chrápání","cards.health.7":"Chudokrevnost","cards.health.8":"Imunitní systém","cards.health.9":"Infarkt","cards.health.10":"Játra","cards.health.11":"Jícen","cards.health.12":"Klouby","cards.health.13":"Kolena","cards.health.14":"Konečník","cards.health.15":"Krev","cards.health.16":"Křeče","cards.health.17":"Kůže","cards.health.18":"Kvasinky","cards.health.19":"Ledviny","cards.health.20":"Lokty","cards.health.21":"Mandle","cards.health.22":"Močové cesty","cards.health.23":"Cukrovka","cards.health.24":"Mozková mrtvice","cards.health.25":"Nadváha","cards.health.26":"Nehty","cards.health.27":"Nechuť k jídlu","cards.health.28":"Nohy","cards.health.29":"Oči","cards.health.30":"Pálení žáhy","cards.health.31":"Plíce","cards.health.32":"Ploténky","cards.health.33":"Pohlavní orgány","cards.health.34":"Popraskané paty","cards.health.35":"Prostata","cards.health.36":"Rakovina","cards.health.37":"Revma","cards.health.38":"Ruce","cards.health.39":"Slepé střevo","cards.health.40":"Slezina","cards.health.41":"Slinivka","cards.health.42":"Srdce","cards.health.43":"Střevo","cards.health.44":"Štítná žláza","cards.health.45":"Uši","cards.health.46":"Úraz / Zranění","cards.health.47":"Vajíčka","cards.health.48":"Vlasy / Plešatost","cards.health.49":"Vrozené vady","cards.health.50":"Záda / Páteř","cards.health.51":"Závislost","cards.health.52":"Zuby","cards.health.53":"Žaludek","cards.health.54":"Žíly a žilní systém","cards.health.55":"Žlučník","cards.health.56":"Žlázy","cards.health.57":"Žlučník","cards.magic.1":"Sběratelka kostí","cards.magic.2":"Vlídná zahradnice","cards.magic.3":"Čaroděj vnímavosti","cards.magic.4":"Duch místa","cards.magic.5":"Skřítci","cards.magic.6":"Hora","cards.magic.7":"Do neznáma","cards.magic.8":"Setkání","cards.magic.9":"Bouře","cards.magic.10":"Kamenité dno","cards.magic.11":"Získání rovnováhy","cards.magic.12":"Pomalu, ale jistě","cards.magic.13":"Samota","cards.magic.14":"Svézt se na vlně","cards.magic.15":"Cirkus jedné manéže","cards.magic.16":"Záchrana","cards.magic.17":"Země duchů","cards.magic.18":"Zázračný pramen","cards.magic.19":"Dračí doupě","cards.magic.20":"Let","cards.magic.21":"Pole snů","cards.magic.22":"Úmysl","cards.magic.23":"Palác ze zlata","cards.magic.24":"Uvízlý v blátě","cards.magic.25":"Proměna","cards.magic.26":"Krutý mráz","cards.magic.27":"Domov","cards.magic.28":"Pohyb","cards.magic.29":"Vstup do života","cards.magic.30":"Volba","cards.magic.31":"Vypráhlá poušť","cards.magic.32":"Zázračná modlitba","cards.magic.33":"Vrcholky štěstí","cards.magic.34":"Jiskra","cards.magic.35":"Vzdělání","cards.magic.36":"Závazek","cards.magic.37":"Úklid domu","cards.magic.38":"Vyléčit zranění","cards.magic.39":"Chránit poklad","cards.magic.40":"Následuj vůdce","cards.magic.41":"Nečekaní hosté","cards.magic.42":"Otevřeno dokořán","cards.magic.43":"Detaily, detaily","cards.magic.44":"Síla","cards.magic.45":"Smutné objetí","cards.magic.46":"Rozchod","cards.magic.47":"Posvátné jezírko","cards.magic.48":"Studna přání","cards.magic.49":"Amulet","cards.magic.50":"Kompas","cards.magic.51":"Měsíční svit","cards.magic.52":"Magická hybná síla","cards.magic.53":"Naslouchání","cards.magic.54":"Povzbuzení","cards.tarot.1":"Blázen","cards.tarot.2":"Mág","cards.tarot.3":"Velekněžka","cards.tarot.4":"Císařovna","cards.tarot.5":"Císař","cards.tarot.6":"Velekněz","cards.tarot.7":"Milenci","cards.tarot.8":"Vůz","cards.tarot.9":"Síla","cards.tarot.10":"Poustevník","cards.tarot.11":"Kolo štěstí","cards.tarot.12":"Spravedlnost","cards.tarot.13":"Viselec","cards.tarot.14":"Smrt","cards.tarot.15":"Umírněnost","cards.tarot.16":"Ďábel","cards.tarot.17":"Věž","cards.tarot.18":"Hvězda","cards.tarot.19":"Měsíc","cards.tarot.20":"Slunce","cards.tarot.21":"Soud","cards.tarot.22":"Svět","cards.tarot.23":"Eso pohárů","cards.tarot.24":"Dvojka pohárů","cards.tarot.25":"Trojka pohárů","cards.tarot.26":"Čtyřka pohárů","cards.tarot.27":"Pětka pohárů","cards.tarot.28":"Šestka pohárů","cards.tarot.29":"Sedmička pohárů","cards.tarot.30":"Osmička pohárů","cards.tarot.31":"Devítka pohárů","cards.tarot.32":"Desítka pohárů","cards.tarot.33":"Páže pohárů","cards.tarot.34":"Rytíř pohárů","cards.tarot.35":"Královna pohárů","cards.tarot.36":"Král pohárů","cards.tarot.37":"Eso holí","cards.tarot.38":"Dvojka holí","cards.tarot.39":"Trojka holí","cards.tarot.40":"Čtyřka holí","cards.tarot.41":"Pětka holí","cards.tarot.42":"Šestka holí","cards.tarot.43":"Sedmička holí","cards.tarot.44":"Osmička holí","cards.tarot.45":"Devítka holí","cards.tarot.46":"Desítka holí","cards.tarot.47":"Páže holí","cards.tarot.48":"Rytíř holí","cards.tarot.49":"Královna holí","cards.tarot.50":"Král holí","cards.tarot.51":"Eso mečů","cards.tarot.52":"Dvojka mečů","cards.tarot.53":"Trojka mečů","cards.tarot.54":"Čtyřka mečů","cards.tarot.55":"Pětka mečů","cards.tarot.56":"Šestka mečů","cards.tarot.57":"Sedmička mečů","cards.tarot.58":"Osmička mečů","cards.tarot.59":"Devítka mečů","cards.tarot.60":"Desítka mečů","cards.tarot.61":"Páže mečů","cards.tarot.62":"Rytíř mečů","cards.tarot.63":"Královna mečů","cards.tarot.64":"Král mečů","cards.tarot.65":"Eso pentaklů","cards.tarot.66":"Dvojka pentaklů","cards.tarot.67":"Trojka pentaklů","cards.tarot.68":"Čtyřka pentaklů","cards.tarot.69":"Pětka pentaklů","cards.tarot.70":"Šestka pentaklů","cards.tarot.71":"Sedmička pentaklů","cards.tarot.72":"Osmička pentaklů","cards.tarot.73":"Devítka pentaklů","cards.tarot.74":"Desítka pentaklů","cards.tarot.75":"Páže pentaklů","cards.tarot.76":"Rytíř pentaklů","cards.tarot.77":"Královna pentaklů","cards.tarot.78":"Král pentaklů"}</script>
+<script id="i18n-consent" type="application/json">{"bannerAriaLabel":"Souhlas s cookies","bannerHtml":"Rádi bychom měřili návštěvnost a účinnost naší reklamy pomocí Google Analytics a Meta Pixelu. Bez vašeho souhlasu se nic neodesílá. Více v \u003ca href=\"/soukromi.html\"\u003ezásadách ochrany osobních údajů\u003c/a\u003e.","rejectBtn":"Odmítnout","acceptBtn":"Přijmout","settingsAriaLabel":"Nastavení soukromí","closeAriaLabel":"Zavřít","settingsTitle":"Vaše soukromí","settingsLead":"Co Zdence napíšete, zůstává mezi vámi dvěma. Obsah konzultací neodesíláme nikam a nikdy.","settingsQuestion":"Smíme sledovat, kolik lidí sem přijde a jestli má naše reklama smysl? Teď: {state}.","stateYes":"ano","stateNo":"ne","stateUndecided":"zatím nerozhodnuto","offBtn":"Raději ne","onBtn":"Souhlasím"}</script>
+</head>
+<body>
+
+<div class="bg-glow"></div>
+
+<!-- AUTH SCREEN -->
+<div class="auth-screen" id="authScreen">
+  <div class="auth-lang-bar">
+    <label class="lang-switcher" data-i18n-title="label.language_switcher" title="Jazyk">
+      <span class="lang-switcher-icon" aria-hidden="true">🌐</span>
+      <select class="lang-select" id="authLangSelect" data-lang-switcher data-i18n-aria-label="label.language_switcher" aria-label="Jazyk"><option value="cs" lang="cs" selected>✓ Čeština</option><option value="sk" lang="sk">Slovenčina</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="zh" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option><option value="ja" lang="ja">日本語</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option><option value="tr" lang="tr">Türkçe</option></select>
+    </label>
+  </div>
+  <img src="/images/logo.jpg" data-i18n-alt="label.logo_alt" alt="AI Zdenka" class="logo-icon">
+  <h1 data-i18n="label.brand">AI Zdenka</h1>
+  <p data-i18n="auth.subtitle">AI asistentka inspirovaná Zdenkou Filipovou. Objevte osobní vedení, inspiraci a podporu pro každodenní život.</p>
+  <form class="auth-form" onsubmit="return false" autocomplete="on">
+    <div id="registerFields" class="hidden">
+      <div class="auth-name-row">
+        <input type="text" class="auth-input" id="authFirstName" data-i18n-placeholder="auth.first_name_placeholder" placeholder="Křestní jméno *" autocomplete="given-name" required>
+        <input type="text" class="auth-input" id="authLastName" data-i18n-placeholder="auth.last_name_placeholder" placeholder="Příjmení" autocomplete="family-name">
+      </div>
+      <input type="text" class="auth-input" id="authDob" data-i18n-placeholder="auth.dob_placeholder" data-i18n-title="auth.dob_hint" placeholder="Datum narození * dd/mm/yyyy" title="Formát: dd/mm/yyyy nebo dd.mm.yyyy" inputmode="numeric" maxlength="10">
+      <label class="auth-gdpr-label">
+        <input type="checkbox" id="authGdpr">
+        <span data-i18n-html="auth.gdpr_html">Souhlasím se zpracováním osobních údajů dle GDPR pro účely poskytování poradenské služby. Podrobnosti v <a href="/soukromi.html" target="_blank" rel="noopener">zásadách ochrany osobních údajů</a>.</span>
+      </label>
+    </div>
+    <input type="email" class="auth-input" id="authEmail" data-i18n-placeholder="auth.email_placeholder" placeholder="Email" autocomplete="email">
+    <input type="password" class="auth-input" id="authPassword" data-i18n-placeholder="auth.password_placeholder" placeholder="Heslo" autocomplete="current-password">
+    <input type="password" class="auth-input hidden" id="authPasswordConfirm" data-i18n-placeholder="auth.password_confirm_placeholder" placeholder="Zopakujte heslo" autocomplete="new-password">
+    <button type="button" class="btn-enter" id="loginBtn" onclick="handleLogin()" data-i18n="btn.login">Přihlásit se</button>
+    <button type="button" class="btn-enter hidden" id="registerBtn" onclick="handleRegister()" data-i18n="btn.register">Registrovat se</button>
+    <div class="auth-error" id="authError"></div>
+    <button type="button" class="auth-link" id="authToggle" onclick="toggleAuthMode()" data-i18n="auth.toggle_to_register">Nemáte účet? Registrovat se</button>
+    <button type="button" class="auth-link" id="forgotPasswordBtn" onclick="handleForgotPassword()" data-i18n="btn.forgot_password">Zapomněli jste heslo?</button>
+  </form>
+</div>
+
+<!-- CHAT APP -->
+<div class="chat-app hidden" id="chatApp">
+  <!-- Sidebar overlay (mobile) -->
+  <div class="sidebar-overlay" id="sidebarOverlay" onclick="toggleSidebar()"></div>
+  <!-- Sidebar -->
+  <div class="chat-sidebar">
+    <div class="sidebar-header">
+      <button class="btn-new-conv" onclick="startNewConversation()" data-i18n="btn.new_consultation">✦ Nová konzultace</button>
+    </div>
+    <div id="conversationList"></div>
+    <div class="sidebar-footer">
+      <!-- The address doubles as the way into privacy settings: withdrawing consent must
+           be as easy as giving it (GDPR Art. 7(3)), and the privacy page is linked only
+           from the registration form, which a signed-in visitor never sees again. -->
+      <button class="user-email" id="userName" onclick="openConsentSettings()" data-i18n-title="label.privacy_settings" title="Nastavení soukromí"></button>
+      <button class="btn-logout" onclick="handleLogout()" data-i18n="btn.logout">Odhlásit</button>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="chat-main">
+    <div class="chat-header">
+      <button class="sidebar-toggle" id="sidebarToggle" onclick="toggleSidebar()" data-i18n-title="label.sidebar_toggle" data-i18n-aria-label="label.sidebar_toggle" title="Historie konverzací" aria-label="Historie konverzací">☰</button>
+      <img src="/images/logo.jpg" data-i18n-alt="label.avatar_alt" alt="Zdenka" class="chat-avatar">
+      <div class="chat-header-info">
+        <h2 data-i18n="label.zdenka_name">Zdenka Filipová</h2>
+        <p><span class="online-dot"></span> <span data-i18n="label.assistant_role">AI asistentka</span></p>
+      </div>
+      <div class="credit-display" id="creditDisplay">
+        <span class="subscription-badge hidden" id="subscriptionBadge"></span>
+        <span class="credit-balance" id="userCredits">💎 —</span>
+        <button class="credit-buy-btn" id="creditBuyBtn" onclick="openPurchaseModal()" data-i18n="btn.buy_credits" data-i18n-title="btn.buy_credits_title" title="Doplnit kredity">💎 Doplnit kredity</button>
+      </div>
+      <label class="lang-switcher chat-lang-switcher" data-i18n-title="label.language_switcher" title="Jazyk">
+        <span class="lang-switcher-icon" aria-hidden="true">🌐</span>
+        <select class="lang-select" id="chatLangSelect" data-lang-switcher data-i18n-aria-label="label.language_switcher" aria-label="Jazyk"><option value="cs" lang="cs" selected>✓ Čeština</option><option value="sk" lang="sk">Slovenčina</option><option value="en" lang="en">English</option><option value="de" lang="de">Deutsch</option><option value="es" lang="es">Español</option><option value="fr" lang="fr">Français</option><option value="it" lang="it">Italiano</option><option value="pl" lang="pl">Polski</option><option value="pt" lang="pt">Português</option><option value="zh" lang="zh-Hans">简体中文</option><option value="ar" lang="ar">العربية</option><option value="ja" lang="ja">日本語</option><option value="ru" lang="ru">Русский</option><option value="ko" lang="ko">한국어</option><option value="tr" lang="tr">Türkçe</option></select>
+      </label>
+      <a class="btn-admin hidden" id="adminLink" href="/admin.html" data-i18n="btn.admin" data-i18n-title="btn.admin_title" title="Admin Panel">🛡️ Admin</a>
+    </div>
+    <div class="conv-title-bar" id="convTitleBar">
+      <span class="conv-title-icon">💬</span>
+      <span class="conv-title-text" id="convTitleText" data-i18n="label.new_consultation">Nová konzultace</span>
+    </div>
+
+    <div class="chat-messages" id="chatMessages">
+      <div class="welcome-msg">
+        <div class="icon">✨</div>
+        <h3 data-i18n="chat.welcome_title">Vítejte u AI Zdenky</h3>
+        <p data-i18n="chat.welcome_body">Jsem AI asistentka inspirovaná Zdenkou Filipovou. Mohu vám nabídnout osobní vedení, inspiraci a podporu pro každodenní život.</p>
+        <div class="suggestions">
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_1">Jak mohu změnit svůj život?</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_2">Potřebuji radu ohledně vztahu</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_3">Hledám směr, kudy dál</div>
+          <div class="suggestion" onclick="sendSuggestion(this)" data-i18n="chat.suggestion_4">Jak najít vnitřní klid?</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="disclaimer" data-i18n="chat.disclaimer">⚠️ Toto je AI — odpovědi jsou generovány počítačem. Nenahrazuje lékařskou ani psychologickou péči.</div>
+
+    <div class="chat-input-area">
+      <div class="input-row">
+        <textarea class="chat-input" id="chatInput" data-i18n-placeholder="chat.input_placeholder" placeholder="Napište svou otázku..." rows="1" onkeydown="handleKeyDown(event)"></textarea>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()" data-i18n-title="btn.send" data-i18n-aria-label="btn.send" title="Odeslat" aria-label="Odeslat">➤</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mode Choice Modal -->
+<div class="modal-overlay hidden" id="modeModal">
+  <div class="modal-card mode-modal">
+    <h3 data-i18n="chat.mode_modal_title">Jak chcete přijímat odpovědi?</h3>
+    <p class="mode-modal-note" data-i18n="chat.mode_modal_note">Volbu nelze v průběhu konverzace změnit.</p>
+    <div class="mode-modal-buttons">
+      <button class="mode-choice-btn" onclick="confirmMode('text')">
+        <span class="mode-choice-icon">✉️</span>
+        <span class="mode-choice-label" data-i18n="btn.mode_text">Text</span>
+        <span class="mode-choice-cost" data-i18n="label.mode_text_cost">1 kredit / zpráva</span>
+      </button>
+      <button class="mode-choice-btn" onclick="confirmMode('audio')">
+        <span class="mode-choice-icon">🔊</span>
+        <span class="mode-choice-label" data-i18n="btn.mode_audio">Hlas</span>
+        <span class="mode-choice-cost" data-i18n="label.mode_audio_cost">5 kreditů / zpráva</span>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Purchase / Subscription Modal -->
+<div class="modal-overlay hidden" id="purchaseModal">
+  <div class="modal-card modal-card-wide">
+    <div class="modal-header">
+      <h3 data-i18n="purchase.modal_title">💎 Kredity a předplatné</h3>
+      <button class="modal-close" onclick="closePurchaseModal()" data-i18n-aria-label="label.close" aria-label="Zavřít">&times;</button>
+    </div>
+
+    <!-- Tab switcher -->
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabSubscription" onclick="switchPurchaseTab('subscription')" data-i18n="btn.tab_subscription">⭐ Měsíční předplatné</button>
+      <button class="modal-tab" id="tabOneTime" onclick="switchPurchaseTab('onetime')" data-i18n="btn.tab_onetime">💎 Jednorázové</button>
+    </div>
+
+    <!-- Subscription Tab -->
+    <div class="tab-content" id="tabContentSubscription">
+      <!-- Active subscription info (shown dynamically) -->
+      <div class="active-sub-banner hidden" id="activeSubBanner">
+        <div class="active-sub-info">
+          <span class="active-sub-tier" id="activeSubTier"></span>
+          <span class="active-sub-status" id="activeSubStatus"></span>
+        </div>
+        <button class="btn-manage-sub" onclick="openBillingPortal()" data-i18n="btn.manage_subscription">⚙️ Spravovat předplatné</button>
+      </div>
+
+      <p class="modal-subtitle" id="subSubtitle" data-i18n="purchase.sub_subtitle_default">Získejte kredity levněji s měsíčním předplatným</p>
+      <div class="subscription-grid">
+        <div class="sub-card" id="subCardSvetlo" onclick="subscribeTier('svetlo')" data-i18n-current-label="label.sub_current" data-current-label="✓ Aktuální">
+          <div class="sub-tier-name" data-i18n="label.sub_tier_svetlo">Světlo</div>
+          <div class="sub-price">550 <span data-i18n="label.sub_per_month">Kč/měsíc</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_svetlo_credits">50 kreditů</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_svetlo_detail">50 zpráv · 10 výkladů · 10 audio</div>
+        </div>
+        <div class="sub-card popular" id="subCardCesta" onclick="subscribeTier('cesta')" data-i18n-current-label="label.sub_current" data-current-label="✓ Aktuální">
+          <div class="sub-badge" data-i18n="label.sub_popular">Nejoblíbenější</div>
+          <div class="sub-tier-name" data-i18n="label.sub_tier_cesta">Cesta</div>
+          <div class="sub-price">1 490 <span data-i18n="label.sub_per_month">Kč/měsíc</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_cesta_credits">150 kreditů</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_cesta_detail">150 zpráv · 30 výkladů · 30 audio</div>
+        </div>
+        <div class="sub-card" id="subCardZmena" onclick="subscribeTier('zmena')" data-i18n-current-label="label.sub_current" data-current-label="✓ Aktuální">
+          <div class="sub-tier-name" data-i18n="label.sub_tier_zmena">Změna</div>
+          <div class="sub-price">2 800 <span data-i18n="label.sub_per_month">Kč/měsíc</span></div>
+          <div class="sub-credits" data-i18n="purchase.sub_zmena_credits">300 kreditů</div>
+          <div class="sub-per-credit" data-i18n="purchase.sub_zmena_detail">300 zpráv · 60 výkladů · 60 audio</div>
+        </div>
+      </div>
+      <p class="modal-footer-text" data-i18n="purchase.sub_footer">Kredity se přičtou každý měsíc · Nevyužité kredity se nepřenášejí</p>
+    </div>
+
+    <!-- One-Time Tab -->
+    <div class="tab-content hidden" id="tabContentOnetime">
+      <p class="modal-subtitle" data-i18n="purchase.onetime_subtitle">Vyberte balíček kreditů</p>
+      <div class="package-grid">
+        <div class="package-card" onclick="purchaseCredits('small')">
+          <div class="package-amount">25</div>
+          <div class="package-label" data-i18n="purchase.pkg_small_label">kreditů — Mini</div>
+          <div class="package-price" data-i18n="purchase.pkg_small_price">390 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_small_detail">25 zpráv · 5 výkladů · 5 audio</div>
+        </div>
+        <div class="package-card popular" onclick="purchaseCredits('medium')">
+          <div class="package-badge" data-i18n="label.pkg_popular">Oblíbené</div>
+          <div class="package-amount">70</div>
+          <div class="package-label" data-i18n="purchase.pkg_medium_label">kreditů — Standard</div>
+          <div class="package-price" data-i18n="purchase.pkg_medium_price">890 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_medium_detail">70 zpráv · 14 výkladů · 14 audio</div>
+        </div>
+        <div class="package-card" onclick="purchaseCredits('large')">
+          <div class="package-amount">180</div>
+          <div class="package-label" data-i18n="purchase.pkg_large_label">kreditů — Turbo</div>
+          <div class="package-price" data-i18n="purchase.pkg_large_price">1 990 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_large_detail">180 zpráv · 36 výkladů · 36 audio</div>
+        </div>
+        <!-- Admin-only test purchase. Revealed by app.js when app_metadata.role is
+             'admin'; the backend enforces the same check, so hiding it here is
+             convenience, not security. -->
+        <div class="package-card hidden" id="testPackageCard" onclick="purchaseCredits('test')">
+          <div class="package-amount">1</div>
+          <div class="package-label" data-i18n="purchase.pkg_test_label">kredit — TEST</div>
+          <div class="package-price" data-i18n="purchase.pkg_test_price">20 Kč</div>
+          <div class="package-detail" data-i18n="purchase.pkg_test_detail">Ověření platby a měření · min. Stripe je 15 Kč</div>
+        </div>
+      </div>
+      <p class="modal-footer-text" data-i18n="purchase.onetime_footer">1 kredit = textová odpověď · 5 kreditů = kartový výklad · 5 kreditů = hlasová odpověď</p>
+    </div>
+
+    <div class="purchase-status hidden" id="purchaseStatus"></div>
+  </div>
+</div>
+
+<!-- Load order: config.js -> i18n.js -> consent.js -> app.js -->
+<script src="/config.js?v=1"></script>
+<script src="/i18n.js?v=i18n1"></script>
+<script src="/consent.js?v=i18n1"></script>
+<script src="/app.js?v=i18n1"></script>
+</body>
+</html>

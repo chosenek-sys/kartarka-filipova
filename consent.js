@@ -19,7 +19,53 @@
   var META_PIXEL_ID = '703651071435743';
   var STORAGE_KEY = 'aizdenka_consent_v1';
   var DECIDED_AT_KEY = 'aizdenka_consent_at_v1';
-  var POLICY_URL = 'soukromi.html';
+  var POLICY_URL = '/soukromi.html';
+
+  var DEFAULT_STRINGS = {
+    bannerAriaLabel: 'Souhlas s cookies',
+    bannerHtml: 'Rádi bychom měřili návštěvnost a účinnost naší reklamy pomocí '
+      + 'Google Analytics a Meta Pixelu. Bez vašeho souhlasu se nic neodesílá. '
+      + 'Více v <a href="' + POLICY_URL + '">zásadách ochrany osobních údajů</a>.',
+    rejectBtn: 'Odmítnout',
+    acceptBtn: 'Přijmout',
+    settingsAriaLabel: 'Nastavení soukromí',
+    closeAriaLabel: 'Zavřít',
+    settingsTitle: 'Vaše soukromí',
+    settingsLead: 'Co Zdence napíšete, zůstává mezi vámi dvěma. Obsah konzultací '
+      + 'neodesíláme nikam a nikdy.',
+    settingsQuestion: 'Smíme sledovat, kolik lidí sem přijde a jestli '
+      + 'má naše reklama smysl? Teď: {state}.',
+    stateYes: 'ano',
+    stateNo: 'ne',
+    stateUndecided: 'zatím nerozhodnuto',
+    offBtn: 'Raději ne',
+    onBtn: 'Souhlasím',
+  };
+
+  function readStrings() {
+    var result = {};
+    for (var k in DEFAULT_STRINGS) {
+      if (Object.prototype.hasOwnProperty.call(DEFAULT_STRINGS, k)) {
+        result[k] = DEFAULT_STRINGS[k];
+      }
+    }
+    var el = document.getElementById('i18n-consent');
+    if (el && el.textContent) {
+      try {
+        var parsed = JSON.parse(el.textContent);
+        if (parsed && typeof parsed === 'object') {
+          for (var key in DEFAULT_STRINGS) {
+            if (typeof parsed[key] === 'string' && parsed[key].length > 0) {
+              result[key] = parsed[key];
+            }
+          }
+        }
+      } catch (e) { /* keep Czech defaults */ }
+    }
+    return result;
+  }
+
+  var STRINGS = readStrings();
 
   var loaded = false;
 
@@ -199,7 +245,7 @@
     '.aiz-consent{position:fixed;left:0;right:0;bottom:0;z-index:9999;',
     'background:#fffdf9;border-top:1px solid rgba(107,58,42,.18);',
     'box-shadow:0 -4px 24px rgba(0,0,0,.10);padding:1rem 1.2rem;',
-    'font-family:Inter,system-ui,sans-serif;color:#3b2a24}',
+    'font-family:var(--font-sans,Inter,system-ui,sans-serif);color:#3b2a24}',
     '.aiz-consent-inner{max-width:900px;margin:0 auto;display:flex;gap:1rem;',
     'align-items:center;flex-wrap:wrap;justify-content:space-between}',
     '.aiz-consent p{margin:0;font-size:.86rem;line-height:1.55;flex:1 1 320px}',
@@ -239,15 +285,13 @@
     var bar = document.createElement('div');
     bar.className = 'aiz-consent';
     bar.setAttribute('role', 'dialog');
-    bar.setAttribute('aria-label', 'Souhlas s cookies');
+    bar.setAttribute('aria-label', STRINGS.bannerAriaLabel);
 
     var inner = document.createElement('div');
     inner.className = 'aiz-consent-inner';
 
     var text = document.createElement('p');
-    text.innerHTML = 'Rádi bychom měřili návštěvnost a účinnost naší reklamy pomocí '
-      + 'Google Analytics a Meta Pixelu. Bez vašeho souhlasu se nic neodesílá. '
-      + 'Více v <a href="' + POLICY_URL + '">zásadách ochrany osobních údajů</a>.';
+    text.innerHTML = STRINGS.bannerHtml;
 
     var actions = document.createElement('div');
     actions.className = 'aiz-consent-actions';
@@ -255,12 +299,12 @@
     var reject = document.createElement('button');
     reject.className = 'aiz-reject';
     reject.type = 'button';
-    reject.textContent = 'Odmítnout';
+    reject.textContent = STRINGS.rejectBtn;
 
     var accept = document.createElement('button');
     accept.className = 'aiz-accept';
     accept.type = 'button';
-    accept.textContent = 'Přijmout';
+    accept.textContent = STRINGS.acceptBtn;
 
     function close() {
       if (bar.parentNode) bar.parentNode.removeChild(bar);
@@ -314,7 +358,7 @@
   var SETTINGS_CSS = [
     '.aiz-set-ov{position:fixed;inset:0;z-index:99999;background:rgba(24,14,10,.45);',
     'display:flex;align-items:center;justify-content:center;padding:1.2rem;',
-    'font-family:Inter,system-ui,sans-serif;color:#3b2a24}',
+    'font-family:var(--font-sans,Inter,system-ui,sans-serif);color:#3b2a24}',
     '.aiz-set{background:#fffdf9;max-width:340px;width:100%;border-radius:14px;',
     'padding:1.4rem 1.4rem 1.2rem;box-shadow:0 14px 40px rgba(0,0,0,.25);',
     'border:1px solid rgba(107,58,42,.14);position:relative}',
@@ -326,7 +370,7 @@
     'padding:.6rem .8rem;border-radius:8px;cursor:pointer;border:1.5px solid #6b3a2a}',
     '.aiz-set-row .on{background:#6b3a2a;color:#fff}',
     '.aiz-set-row .off{background:transparent;color:#6b3a2a}',
-    '.aiz-set-x{position:absolute;top:.5rem;right:.7rem;background:none;border:none;',
+    '.aiz-set-x{position:absolute;top:.5rem;inset-inline-end:.7rem;background:none;border:none;',
     'font-size:1.2rem;line-height:1;cursor:pointer;color:#8a7266}',
   ].join('');
 
@@ -356,31 +400,32 @@
     box.className = 'aiz-set';
     box.setAttribute('role', 'dialog');
     box.setAttribute('aria-modal', 'true');
-    box.setAttribute('aria-label', 'Nastavení soukromí');
+    box.setAttribute('aria-label', STRINGS.settingsAriaLabel);
 
     var x = document.createElement('button');
     x.className = 'aiz-set-x';
     x.type = 'button';
-    x.setAttribute('aria-label', 'Zavřít');
+    x.setAttribute('aria-label', STRINGS.closeAriaLabel);
     x.textContent = '×';
 
     var h = document.createElement('h3');
-    h.textContent = 'Vaše soukromí';
+    h.textContent = STRINGS.settingsTitle;
 
     // Warm and in the site's voice, but deliberately free of the vocabulary that got the
     // domain filed under a restricted category — reassurance, not spiritual framing.
     var lead = document.createElement('p');
-    lead.textContent = 'Co Zdence napíšete, zůstává mezi vámi dvěma. Obsah konzultací '
-      + 'neodesíláme nikam a nikdy.';
+    lead.textContent = STRINGS.settingsLead;
 
     var p = document.createElement('p');
     var state = document.createElement('span');
     state.className = 'aiz-set-state';
-    state.textContent = granted() ? 'ano' : (decided() ? 'ne' : 'zatím nerozhodnuto');
-    p.appendChild(document.createTextNode('Smíme sledovat, kolik lidí sem přijde a jestli '
-      + 'má naše reklama smysl? Teď: '));
+    state.textContent = granted() ? STRINGS.stateYes : (decided() ? STRINGS.stateNo : STRINGS.stateUndecided);
+    var qParts = STRINGS.settingsQuestion.split('{state}');
+    p.appendChild(document.createTextNode(qParts[0]));
     p.appendChild(state);
-    p.appendChild(document.createTextNode('.'));
+    if (qParts.length > 1) {
+      p.appendChild(document.createTextNode(qParts.slice(1).join('')));
+    }
 
     var row = document.createElement('div');
     row.className = 'aiz-set-row';
@@ -388,12 +433,12 @@
     var off = document.createElement('button');
     off.className = 'off';
     off.type = 'button';
-    off.textContent = 'Raději ne';
+    off.textContent = STRINGS.offBtn;
 
     var on = document.createElement('button');
     on.className = 'on';
     on.type = 'button';
-    on.textContent = 'Souhlasím';
+    on.textContent = STRINGS.onBtn;
 
     function close() {
       if (ov.parentNode) ov.parentNode.removeChild(ov);
