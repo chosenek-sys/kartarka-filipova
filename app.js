@@ -122,7 +122,7 @@ const CARD_MARKER_REGEX = /\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]/g;
 const DECK_OFFER_REGEX = /\[DECK_OFFER:([a-z,\s]+)\]\n?/gi;
 // Written by the assistant when it needs one more detail (e.g. the date of birth) before a reading;
 // the server reads it from the history, the visitor never sees it.
-const AWAIT_DRAW_REGEX = /\[AWAIT_DRAW:[a-z]+\]\n?/gi;
+const AWAIT_DRAW_REGEX = /\[AWAIT_DRAW:\s*[a-z]+\s*\]\n?/gi;
 
 // Magic map card images — hosted on GitHub Pages alongside health cards
 const MAGIC_MAP_IMAGE_BASE = '/images/karty_mapy/';
@@ -2371,7 +2371,7 @@ async function sendMessage(retryCount = 0) {
                 // Check if it's a card marker — supports [CARD:N:name] and [CARD:deck:N:name]
                 const candidate = cardMarkerBuffer.slice(0, closeBracketIdx + 1);
                 const cardMatch = candidate.match(/^\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]$/);
-                if (/^\[(?:DECK_OFFER:[a-z,\s]+|AWAIT_DRAW:[a-z]+)\]$/i.test(candidate)) {
+                if (/^\[(?:DECK_OFFER:[a-z,\s]+|AWAIT_DRAW:\s*[a-z]+\s*)\]$/i.test(candidate)) {
                   // Deck offer: never shown as text; chips are rendered when the stream ends
                 } else if (cardMatch) {
                   const matchDeck = cardMatch[1] || 'health';
