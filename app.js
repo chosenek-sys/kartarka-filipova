@@ -95,8 +95,10 @@ function renderSimpleMarkdown(text) {
 }
 
 const CARD_POSITIONS = ['Minulost', 'Přítomnost', 'Budoucnost'];
-// Supports both old format [CARD:N:name] and new [CARD:deck:N:name]
-const CARD_MARKER_REGEX = /\[CARD:(?:(health|magic):)?(\d+):([^\]]+)\]/g;
+// Supports both old format [CARD:N:name] and new [CARD:deck:N:name] (exactly 3 capture groups)
+const CARD_MARKER_REGEX = /\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]/g;
+// Deck offer written by the assistant: [DECK_OFFER:magic,tarot] or [DECK_OFFER:magic,tarot,health]
+const DECK_OFFER_REGEX = /\[DECK_OFFER:([a-z,\s]+)\]\n?/g;
 
 // Magic map card images — hosted on GitHub Pages alongside health cards
 const MAGIC_MAP_IMAGE_BASE = 'images/karty_mapy/';
@@ -156,6 +158,127 @@ const MAGIC_MAP_DATA = {
   53: { name: 'Naslouchání', image: MAGIC_MAP_IMAGE_BASE + '53.jpg' },
   54: { name: 'Povzbuzení', image: MAGIC_MAP_IMAGE_BASE + '54.jpg' },
 };
+
+// Tarot (third deck). Card names only: the images are licensed separately and are deployed to
+// staging only, so on any host without them the named fallback face is shown instead.
+const TAROT_IMAGE_BASE = 'images/karty_tarot/';
+const TAROT_DATA = {
+  1: { name: 'Blázen', image: TAROT_IMAGE_BASE + '1.webp' },
+  2: { name: 'Mág', image: TAROT_IMAGE_BASE + '2.webp' },
+  3: { name: 'Velekněžka', image: TAROT_IMAGE_BASE + '3.webp' },
+  4: { name: 'Císařovna', image: TAROT_IMAGE_BASE + '4.webp' },
+  5: { name: 'Císař', image: TAROT_IMAGE_BASE + '5.webp' },
+  6: { name: 'Velekněz', image: TAROT_IMAGE_BASE + '6.webp' },
+  7: { name: 'Milenci', image: TAROT_IMAGE_BASE + '7.webp' },
+  8: { name: 'Vůz', image: TAROT_IMAGE_BASE + '8.webp' },
+  9: { name: 'Síla', image: TAROT_IMAGE_BASE + '9.webp' },
+  10: { name: 'Poustevník', image: TAROT_IMAGE_BASE + '10.webp' },
+  11: { name: 'Kolo štěstí', image: TAROT_IMAGE_BASE + '11.webp' },
+  12: { name: 'Spravedlnost', image: TAROT_IMAGE_BASE + '12.webp' },
+  13: { name: 'Viselec', image: TAROT_IMAGE_BASE + '13.webp' },
+  14: { name: 'Smrt', image: TAROT_IMAGE_BASE + '14.webp' },
+  15: { name: 'Umírněnost', image: TAROT_IMAGE_BASE + '15.webp' },
+  16: { name: 'Ďábel', image: TAROT_IMAGE_BASE + '16.webp' },
+  17: { name: 'Věž', image: TAROT_IMAGE_BASE + '17.webp' },
+  18: { name: 'Hvězda', image: TAROT_IMAGE_BASE + '18.webp' },
+  19: { name: 'Měsíc', image: TAROT_IMAGE_BASE + '19.webp' },
+  20: { name: 'Slunce', image: TAROT_IMAGE_BASE + '20.webp' },
+  21: { name: 'Soud', image: TAROT_IMAGE_BASE + '21.webp' },
+  22: { name: 'Svět', image: TAROT_IMAGE_BASE + '22.webp' },
+  23: { name: 'Eso pohárů', image: TAROT_IMAGE_BASE + '23.webp' },
+  24: { name: 'Dvojka pohárů', image: TAROT_IMAGE_BASE + '24.webp' },
+  25: { name: 'Trojka pohárů', image: TAROT_IMAGE_BASE + '25.webp' },
+  26: { name: 'Čtyřka pohárů', image: TAROT_IMAGE_BASE + '26.webp' },
+  27: { name: 'Pětka pohárů', image: TAROT_IMAGE_BASE + '27.webp' },
+  28: { name: 'Šestka pohárů', image: TAROT_IMAGE_BASE + '28.webp' },
+  29: { name: 'Sedmička pohárů', image: TAROT_IMAGE_BASE + '29.webp' },
+  30: { name: 'Osmička pohárů', image: TAROT_IMAGE_BASE + '30.webp' },
+  31: { name: 'Devítka pohárů', image: null, placeholder: 'Obrázek připravujeme' },
+  32: { name: 'Desítka pohárů', image: TAROT_IMAGE_BASE + '32.webp' },
+  33: { name: 'Páže pohárů', image: TAROT_IMAGE_BASE + '33.webp' },
+  34: { name: 'Rytíř pohárů', image: TAROT_IMAGE_BASE + '34.webp' },
+  35: { name: 'Královna pohárů', image: TAROT_IMAGE_BASE + '35.webp' },
+  36: { name: 'Král pohárů', image: TAROT_IMAGE_BASE + '36.webp' },
+  37: { name: 'Eso holí', image: TAROT_IMAGE_BASE + '37.webp' },
+  38: { name: 'Dvojka holí', image: TAROT_IMAGE_BASE + '38.webp' },
+  39: { name: 'Trojka holí', image: TAROT_IMAGE_BASE + '39.webp' },
+  40: { name: 'Čtyřka holí', image: TAROT_IMAGE_BASE + '40.webp' },
+  41: { name: 'Pětka holí', image: TAROT_IMAGE_BASE + '41.webp' },
+  42: { name: 'Šestka holí', image: TAROT_IMAGE_BASE + '42.webp' },
+  43: { name: 'Sedmička holí', image: TAROT_IMAGE_BASE + '43.webp' },
+  44: { name: 'Osmička holí', image: TAROT_IMAGE_BASE + '44.webp' },
+  45: { name: 'Devítka holí', image: TAROT_IMAGE_BASE + '45.webp' },
+  46: { name: 'Desítka holí', image: TAROT_IMAGE_BASE + '46.webp' },
+  47: { name: 'Páže holí', image: TAROT_IMAGE_BASE + '47.webp' },
+  48: { name: 'Rytíř holí', image: TAROT_IMAGE_BASE + '48.webp' },
+  49: { name: 'Královna holí', image: TAROT_IMAGE_BASE + '49.webp' },
+  50: { name: 'Král holí', image: TAROT_IMAGE_BASE + '50.webp' },
+  51: { name: 'Eso mečů', image: TAROT_IMAGE_BASE + '51.webp' },
+  52: { name: 'Dvojka mečů', image: TAROT_IMAGE_BASE + '52.webp' },
+  53: { name: 'Trojka mečů', image: TAROT_IMAGE_BASE + '53.webp' },
+  54: { name: 'Čtyřka mečů', image: TAROT_IMAGE_BASE + '54.webp' },
+  55: { name: 'Pětka mečů', image: TAROT_IMAGE_BASE + '55.webp' },
+  56: { name: 'Šestka mečů', image: TAROT_IMAGE_BASE + '56.webp' },
+  57: { name: 'Sedmička mečů', image: TAROT_IMAGE_BASE + '57.webp' },
+  58: { name: 'Osmička mečů', image: TAROT_IMAGE_BASE + '58.webp' },
+  59: { name: 'Devítka mečů', image: TAROT_IMAGE_BASE + '59.webp' },
+  60: { name: 'Desítka mečů', image: TAROT_IMAGE_BASE + '60.webp' },
+  61: { name: 'Páže mečů', image: TAROT_IMAGE_BASE + '61.webp' },
+  62: { name: 'Rytíř mečů', image: TAROT_IMAGE_BASE + '62.webp' },
+  63: { name: 'Královna mečů', image: TAROT_IMAGE_BASE + '63.webp' },
+  64: { name: 'Král mečů', image: TAROT_IMAGE_BASE + '64.webp' },
+  65: { name: 'Eso pentaklů', image: TAROT_IMAGE_BASE + '65.webp' },
+  66: { name: 'Dvojka pentaklů', image: TAROT_IMAGE_BASE + '66.webp' },
+  67: { name: 'Trojka pentaklů', image: TAROT_IMAGE_BASE + '67.webp' },
+  68: { name: 'Čtyřka pentaklů', image: TAROT_IMAGE_BASE + '68.webp' },
+  69: { name: 'Pětka pentaklů', image: TAROT_IMAGE_BASE + '69.webp' },
+  70: { name: 'Šestka pentaklů', image: TAROT_IMAGE_BASE + '70.webp' },
+  71: { name: 'Sedmička pentaklů', image: TAROT_IMAGE_BASE + '71.webp' },
+  72: { name: 'Osmička pentaklů', image: TAROT_IMAGE_BASE + '72.webp' },
+  73: { name: 'Devítka pentaklů', image: TAROT_IMAGE_BASE + '73.webp' },
+  74: { name: 'Desítka pentaklů', image: TAROT_IMAGE_BASE + '74.webp' },
+  75: { name: 'Páže pentaklů', image: TAROT_IMAGE_BASE + '75.webp' },
+  76: { name: 'Rytíř pentaklů', image: TAROT_IMAGE_BASE + '76.webp' },
+  77: { name: 'Královna pentaklů', image: TAROT_IMAGE_BASE + '77.webp' },
+  78: { name: 'Král pentaklů', image: TAROT_IMAGE_BASE + '78.webp' },
+};
+
+// One registry for everything that differs per deck.
+const DECKS = {
+  health: { name: 'Karty zdraví', spreadLabel: '✦ Karty zdraví ✦', chipIcon: '💊', fallbackIcon: '🃏', cardClass: null, backClass: null, data: CARD_DATA },
+  magic: { name: 'Kouzelné mapy', spreadLabel: '✦ Kouzelné mapy ✦', chipIcon: '🗺️', fallbackIcon: '🗺️', cardClass: 'magic-card', backClass: 'magic-back', data: MAGIC_MAP_DATA },
+  tarot: { name: 'Tarot', spreadLabel: '✦ Tarot ✦', chipIcon: '🔮', fallbackIcon: '🔮', cardClass: 'tarot-card', backClass: 'tarot-back', data: TAROT_DATA },
+};
+
+/** Deck settings for a marker's deck; old markers without a deck are health cards. */
+function deckOf(deckType) {
+  return DECKS[deckType] || DECKS.health;
+}
+
+/** Decks offered by a [DECK_OFFER:...] marker in an assistant message, or null. */
+function parseDeckOffer(text) {
+  DECK_OFFER_REGEX.lastIndex = 0;
+  const match = DECK_OFFER_REGEX.exec(text || '');
+  DECK_OFFER_REGEX.lastIndex = 0;
+  if (!match) return null;
+  const decks = [...new Set(match[1].split(',').map(d => d.trim()).filter(d => DECKS[d]))];
+  return decks.length ? decks : null;
+}
+
+/** Clickable deck chips under an offer; a chip sends the deck name with a structured deck. */
+function buildDeckChips(decks) {
+  const wrap = document.createElement('div');
+  wrap.className = 'suggestions card-suggestions deck-chips';
+  for (const key of decks) {
+    const chip = document.createElement('div');
+    chip.className = 'suggestion suggestion-card deck-chip';
+    chip.dataset.deck = key;
+    chip.textContent = `${DECKS[key].chipIcon} ${DECKS[key].name}`;
+    chip.addEventListener('click', () => sendSuggestion(chip));
+    wrap.appendChild(chip);
+  }
+  return wrap;
+}
 
 // ============ UUID GENERATION ============
 function generateUUID() {
@@ -795,8 +918,9 @@ function showWelcome() {
       <div class="welcome-section">
         <div class="welcome-section-title">🃏 Kartové výklady</div>
         <div class="suggestions card-suggestions">
-          <div class="suggestion suggestion-card" onclick="sendSuggestion(this)">🗺️ Vylož mi kouzelné mapy</div>
-          <div class="suggestion suggestion-card" onclick="sendSuggestion(this)">💊 Vylož mi karty zdraví</div>
+          <div class="suggestion suggestion-card" data-deck="magic" onclick="sendSuggestion(this)">🗺️ Vylož mi kouzelné mapy</div>
+          <div class="suggestion suggestion-card" data-deck="tarot" onclick="sendSuggestion(this)">🔮 Vylož mi tarot</div>
+          <div class="suggestion suggestion-card" data-deck="health" onclick="sendSuggestion(this)">💊 Vylož mi karty zdraví</div>
           <div class="suggestion suggestion-card" onclick="sendSuggestion(this)">🃏 Vylož mi karty</div>
         </div>
       </div>
@@ -1494,8 +1618,15 @@ function confirmMode(mode) {
 }
 
 // ============ CHAT ============
+// A deck button or chip sends its text plus a structured deck. The deck applies only while the
+// input still holds exactly that text (it survives the first-message mode dialog).
+let pendingSuggestionDeck = null;
+let lastRequestDeck = null;
+
 function sendSuggestion(element) {
   document.getElementById('chatInput').value = element.textContent;
+  const deck = element.dataset ? element.dataset.deck : null;
+  pendingSuggestionDeck = deck && DECKS[deck] ? { deck, text: element.textContent.trim() } : null;
   sendMessage();
 }
 
@@ -1525,6 +1656,7 @@ function addMessage(role, content, withAudio = false) {
   messageDiv.className = `message ${role}`;
 
   // Strip internal context (card_draw XML, --- separators) from assistant messages
+  const deckOffer = role === 'assistant' ? parseDeckOffer(content) : null;
   if (role === 'assistant') {
     content = stripInternalContext(content);
   }
@@ -1553,9 +1685,7 @@ function addMessage(role, content, withAudio = false) {
       cardContainer.className = 'card-reading-container';
       const spreadLabel = document.createElement('div');
       spreadLabel.className = 'card-spread-label';
-      spreadLabel.textContent = deckType === 'magic'
-        ? '✦ Kouzelné mapy ✦'
-        : '✦ Karty zdraví ✦';
+      spreadLabel.textContent = deckOf(deckType).spreadLabel;
       cardContainer.appendChild(spreadLabel);
 
       markers.forEach((match, index) => {
@@ -1591,6 +1721,10 @@ function addMessage(role, content, withAudio = false) {
     messageDiv.appendChild(bubbleDiv);
   }
 
+  if (deckOffer) {
+    messageDiv.appendChild(buildDeckChips(deckOffer));
+  }
+
   const timeDiv = document.createElement('div');
   timeDiv.className = 'msg-time';
   timeDiv.textContent = formatTime();
@@ -1611,8 +1745,11 @@ function addMessage(role, content, withAudio = false) {
 function stripInternalContext(text) {
   // Remove <card_draw>...</card_draw> blocks (may span multiple lines)
   let cleaned = text.replace(/<card_draw[^>]*>[\s\S]*?<\/card_draw>\s*/gi, '');
-  // Remove <deck_choice>...</deck_choice> internal markers
-  cleaned = cleaned.replace(/<deck_choice>(?:health|magic)<\/deck_choice>/g, '');
+  // Remove <deck_choice>...</deck_choice> and <deck_offer>...</deck_offer> internal markers
+  cleaned = cleaned.replace(/<deck_choice>(?:health|magic|tarot)<\/deck_choice>/g, '');
+  cleaned = cleaned.replace(/<deck_offer[^>]*>[\s\S]*?<\/deck_offer>\s*/gi, '');
+  // The deck offer marker is shown as chips, never as text
+  cleaned = cleaned.replace(DECK_OFFER_REGEX, '');
   // Remove standalone --- separators (horizontal rules the AI may add)
   cleaned = cleaned.replace(/^---\s*$/gm, '');
   // Collapse excessive blank lines (3+ newlines → 2)
@@ -1621,13 +1758,14 @@ function stripInternalContext(text) {
 }
 
 function stripCardMarkers(text) {
-  return stripInternalContext(text).replace(/\[CARD:(?:(?:health|magic):)?\d+:[^\]]+\]\n?/g, '');
+  return stripInternalContext(text).replace(/\[CARD:(?:(?:health|magic|tarot):)?\d+:[^\]]+\]\n?/g, '');
 }
 
 function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType = 'health') {
   const card = document.createElement('div');
+  const deck = deckOf(deckType);
   card.className = 'health-card';
-  if (deckType === 'magic') card.classList.add('magic-card');
+  if (deck.cardClass) card.classList.add(deck.cardClass);
   if (preFlipped) card.classList.add('card-flipped');
 
   const posLabel = document.createElement('div');
@@ -1643,9 +1781,7 @@ function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType 
   front.className = 'card-front';
 
   // Pick correct data source based on deck type
-  const cardData = deckType === 'magic'
-    ? (MAGIC_MAP_DATA[cardId] || null)
-    : (CARD_DATA[cardId] || null);
+  const cardData = deck.data[cardId] || null;
 
   if (cardData && cardData.image) {
     const img = document.createElement('img');
@@ -1665,12 +1801,19 @@ function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType 
   if (!cardData || !cardData.image) fallback.style.display = 'flex';
   const fallbackIcon = document.createElement('div');
   fallbackIcon.className = 'card-fallback-icon';
-  fallbackIcon.textContent = deckType === 'magic' ? '🗺️' : '🃏';
+  fallbackIcon.textContent = deck.fallbackIcon;
   const fallbackName = document.createElement('div');
   fallbackName.className = 'card-fallback-name';
   fallbackName.textContent = cardName;
   fallback.appendChild(fallbackIcon);
   fallback.appendChild(fallbackName);
+  if (cardData && cardData.placeholder) {
+    // A card whose picture has not been delivered yet: say so instead of showing a bare back.
+    const note = document.createElement('div');
+    note.className = 'card-fallback-note';
+    note.textContent = cardData.placeholder;
+    fallback.appendChild(note);
+  }
   front.appendChild(fallback);
 
 
@@ -1684,7 +1827,7 @@ function renderHealthCard(cardId, cardName, positionIndex, preFlipped, deckType 
   // Back face (shown initially)
   const back = document.createElement('div');
   back.className = 'card-back';
-  if (deckType === 'magic') back.classList.add('magic-back');
+  if (deck.backClass) back.classList.add(deck.backClass);
 
   inner.appendChild(front);
   inner.appendChild(back);
@@ -1727,6 +1870,13 @@ async function sendMessage(retryCount = 0) {
 
   isGenerating = true;
   document.getElementById('sendBtn').disabled = true;
+
+  const requestDeck = retryCount > 0
+    ? lastRequestDeck
+    : (pendingSuggestionDeck && pendingSuggestionDeck.text === userText ? pendingSuggestionDeck.deck : null);
+  pendingSuggestionDeck = null;
+  lastRequestDeck = requestDeck;
+  const deckField = requestDeck ? { deck: requestDeck } : {};
 
   // Ensure we have a conversation ID
   if (!currentConversationId) {
@@ -1785,6 +1935,7 @@ async function sendMessage(retryCount = 0) {
         messages: conversationHistory,
         conversation_id: currentConversationId,
         responseMode: responseMode,
+        ...deckField,
       }),
     });
 
@@ -1797,7 +1948,7 @@ async function sendMessage(retryCount = 0) {
           method: 'POST',
           signal: chatAbort.signal,
           headers: { 'Content-Type': 'application/json', 'Authorization': `Bearer ${retryToken}` },
-          body: JSON.stringify({ messages: conversationHistory, conversation_id: currentConversationId, responseMode }),
+          body: JSON.stringify({ messages: conversationHistory, conversation_id: currentConversationId, responseMode, ...deckField }),
         });
         if (retryResponse.ok) {
           response = retryResponse;
@@ -1914,8 +2065,10 @@ async function sendMessage(retryCount = 0) {
     }
 
     const FILTER_TAGS = [
-      { open: '<card_draw>', close: '</card_draw>' },
-      { open: '<deck_choice>', close: '</deck_choice>' },
+      // Prefixes, so tags with attributes (<card_draw deck="tarot">) are filtered too
+      { open: '<card_draw', close: '</card_draw>' },
+      { open: '<deck_choice', close: '</deck_choice>' },
+      { open: '<deck_offer', close: '</deck_offer>' },
     ];
 
     function filterInternalContext(text) {
@@ -2115,7 +2268,7 @@ async function sendMessage(retryCount = 0) {
                 const closeBracketIdx = cardMarkerBuffer.indexOf(']');
                 if (closeBracketIdx === -1) {
                   // Incomplete — wait for more data (unless buffer is huge)
-                  if (cardMarkerBuffer.length > 60) {
+                  if (cardMarkerBuffer.length > 120) {
                     // Not a marker, flush as text
                     safeText += cardMarkerBuffer;
                     cardMarkerBuffer = '';
@@ -2124,8 +2277,10 @@ async function sendMessage(retryCount = 0) {
                 }
                 // Check if it's a card marker — supports [CARD:N:name] and [CARD:deck:N:name]
                 const candidate = cardMarkerBuffer.slice(0, closeBracketIdx + 1);
-                const cardMatch = candidate.match(/^\[CARD:(?:(health|magic):)?(\d+):([^\]]+)\]$/);
-                if (cardMatch) {
+                const cardMatch = candidate.match(/^\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]$/);
+                if (/^\[DECK_OFFER:[a-z,\s]+\]$/.test(candidate)) {
+                  // Deck offer: never shown as text; chips are rendered when the stream ends
+                } else if (cardMatch) {
                   const matchDeck = cardMatch[1] || 'health';
                   const cardId = parseInt(cardMatch[2], 10);
                   const cardName = cardMatch[3];
@@ -2147,9 +2302,7 @@ async function sendMessage(retryCount = 0) {
                     cardContainer.id = 'cardSpread-' + Date.now();
                     const spreadLabel = document.createElement('div');
                     spreadLabel.className = 'card-spread-label';
-                    spreadLabel.textContent = matchDeck === 'magic'
-                      ? '✦ Kouzelné mapy ✦'
-                      : '✦ Karty zdraví ✦';
+                    spreadLabel.textContent = deckOf(matchDeck).spreadLabel;
                     cardContainer.appendChild(spreadLabel);
                     const timeEl = messageDiv.querySelector('.msg-time');
                     messageDiv.insertBefore(cardContainer, timeEl);
@@ -2195,10 +2348,16 @@ async function sendMessage(retryCount = 0) {
     }
     // Flush any remaining card marker buffer as plain text
     if (cardMarkerBuffer) {
-      typewriterAppend(cardMarkerBuffer);
+      typewriterAppend(cardMarkerBuffer.replace(DECK_OFFER_REGEX, ''));
       cardMarkerBuffer = '';
     }
     typewriterFlush();
+
+    // Deck offer: render the chips under the finished message
+    const streamedOffer = parseDeckOffer(assistantText);
+    if (streamedOffer && messageDiv) {
+      messageDiv.insertBefore(buildDeckChips(streamedOffer), messageDiv.querySelector('.msg-time'));
+    }
 
     // Silent-drop guard: the stream ended (done) while we were mid-TTS without ever receiving a
     // terminal tts_done/tts_error/error event (backend died / Vercel SIGKILL / abrupt disconnect).

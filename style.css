@@ -513,6 +513,11 @@ body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overf
 .magic-card .card-back.magic-back{background:linear-gradient(135deg,#2a4858,#1a3040);border-color:#4a8ca8}
 .magic-card .card-back.magic-back::before{content:'🗺️';font-size:1.8rem;animation:card-pulse 2s ease-in-out infinite;backface-visibility:hidden}
 .magic-card .card-back.magic-back::after{border-color:rgba(74,140,168,.2);backface-visibility:hidden}
+/* Tarot: the deck's own back when its images are deployed (staging), a deep gold gradient otherwise */
+.tarot-card .card-back.tarot-back{background:url('images/karty_tarot/back.webp') center/cover no-repeat,linear-gradient(135deg,#3b2a4a,#1f1530);border-color:var(--gold)}
+.tarot-card .card-back.tarot-back::before{content:''}
+.card-front .card-fallback .card-fallback-note{font-size:.68rem;color:var(--brown-light);text-align:center;font-style:italic}
+.deck-chips{justify-content:flex-start;margin:.6rem 0 .2rem}
 
 /* Auth Name Row & GDPR */
 .auth-name-row{display:flex;gap:.5rem}
