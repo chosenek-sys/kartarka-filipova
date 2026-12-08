@@ -24,12 +24,12 @@
 <script>
 (function () {
   var SUPPORTED = ["cs","sk","en","de","es","fr","it","pl","pt","zh","ar","ja","ru","ko","tr"];
-  var ALIASES = {"cs":"cs","cs-cz":"cs","sk":"sk","sk-sk":"sk","en":"en","en-us":"en","en-gb":"en","en-au":"en","en-ca":"en","en-nz":"en","en-ie":"en","de":"de","de-de":"de","de-at":"de","de-ch":"de","es":"es","es-es":"es","es-mx":"es","es-ar":"es","es-co":"es","es-419":"es","fr":"fr","fr-fr":"fr","fr-ca":"fr","fr-be":"fr","fr-ch":"fr","it":"it","it-it":"it","it-ch":"it","pl":"pl","pl-pl":"pl","pt":"pt","pt-br":"pt","pt-pt":"pt","zh":"zh","zh-hans":"zh","zh-cn":"zh","zh-sg":"zh","zh-hans-cn":"zh","zh-hans-sg":"zh","ar":"ar","ar-eg":"ar","ar-sa":"ar","ar-ae":"ar","ar-ma":"ar","ar-dz":"ar","ar-iq":"ar","ar-jo":"ar","ar-lb":"ar","ja":"ja","ja-jp":"ja","ru":"ru","ru-ru":"ru","ko":"ko","ko-kr":"ko","tr":"tr","tr-tr":"tr"};
+  var ALIASES = {"cs":"cs","cs-cz":"cs","cz":"cs","sk":"sk","sk-sk":"sk","en":"en","en-us":"en","en-gb":"en","en-au":"en","en-ca":"en","en-nz":"en","en-ie":"en","de":"de","de-de":"de","de-at":"de","de-ch":"de","es":"es","es-es":"es","es-mx":"es","es-ar":"es","es-co":"es","es-419":"es","fr":"fr","fr-fr":"fr","fr-ca":"fr","fr-be":"fr","fr-ch":"fr","it":"it","it-it":"it","it-ch":"it","pl":"pl","pl-pl":"pl","pt":"pt","pt-br":"pt","pt-pt":"pt","zh":"zh","zh-hans":"zh","zh-cn":"zh","zh-sg":"zh","zh-hans-cn":"zh","zh-hans-sg":"zh","ar":"ar","ar-eg":"ar","ar-sa":"ar","ar-ae":"ar","ar-ma":"ar","ar-dz":"ar","ar-iq":"ar","ar-jo":"ar","ar-lb":"ar","ar-001":"ar","ja":"ja","ja-jp":"ja","ru":"ru","ru-ru":"ru","ko":"ko","ko-kr":"ko","tr":"tr","tr-tr":"tr"};
   function resolve(tag) {
     if (!tag || typeof tag !== 'string') return null;
     var norm = tag.trim().toLowerCase().replace(/_/g, '-');
     if (!norm) return null;
-    if (ALIASES[norm]) return ALIASES[norm];
+    if (Object.prototype.hasOwnProperty.call(ALIASES, norm)) return ALIASES[norm];
     var primary = norm.split('-')[0];
     if (SUPPORTED.indexOf(primary) !== -1) return primary;
     return null;
@@ -38,6 +38,11 @@
   try {
     chosen = resolve(window.localStorage.getItem('aizdenka_lang'));
   } catch (e) {}
+  if (!chosen) {
+    try {
+      chosen = resolve(window.sessionStorage.getItem('aizdenka_lang'));
+    } catch (e) {}
+  }
   if (!chosen) {
     var nav = (navigator.languages && navigator.languages.length)
       ? navigator.languages

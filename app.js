@@ -119,7 +119,10 @@ const CARD_POSITION_KEYS = ['label.pos_past', 'label.pos_present', 'label.pos_fu
 // Supports both old format [CARD:N:name] and new [CARD:deck:N:name] (exactly 3 capture groups)
 const CARD_MARKER_REGEX = /\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]/g;
 // Deck offer written by the assistant: [DECK_OFFER:magic,tarot] or [DECK_OFFER:magic,tarot,health]
-const DECK_OFFER_REGEX = /\[DECK_OFFER:([a-z,\s]+)\]\n?/g;
+const DECK_OFFER_REGEX = /\[DECK_OFFER:([a-z,\s]+)\]\n?/gi;
+// Written by the assistant when it needs one more detail (e.g. the date of birth) before a reading;
+// the server reads it from the history, the visitor never sees it.
+const AWAIT_DRAW_REGEX = /\[AWAIT_DRAW:[a-z]+\]\n?/gi;
 
 // Magic map card images — hosted on GitHub Pages alongside health cards
 const MAGIC_MAP_IMAGE_BASE = '/images/karty_mapy/';
@@ -289,7 +292,7 @@ function parseDeckOffer(text) {
   const match = DECK_OFFER_REGEX.exec(text || '');
   DECK_OFFER_REGEX.lastIndex = 0;
   if (!match) return null;
-  const decks = [...new Set(match[1].split(',').map(d => d.trim()).filter(d => DECKS[d]))];
+  const decks = [...new Set(match[1].split(',').map(d => d.trim().toLowerCase()).filter(d => Object.prototype.hasOwnProperty.call(DECKS, d)))];
   return decks.length ? decks : null;
 }
 
@@ -349,6 +352,8 @@ async function initAuth() {
       return;
     }
     if (event === 'SIGNED_IN' && session) {
+      // During password recovery the reset dialog owns the screen: no chat, no language redirect.
+      if (isPasswordRecovery) return;
       if (maybeRedirectToAccountLanguage(session.user)) return;
       if (!chatInitialized) {
         showChat(session.user);
@@ -1833,6 +1838,7 @@ function stripInternalContext(text) {
   cleaned = cleaned.replace(/<deck_offer[^>]*>[\s\S]*?<\/deck_offer>\s*/gi, '');
   // The deck offer marker is shown as chips, never as text
   cleaned = cleaned.replace(DECK_OFFER_REGEX, '');
+  cleaned = cleaned.replace(AWAIT_DRAW_REGEX, '');
   // Remove standalone --- separators (horizontal rules the AI may add)
   cleaned = cleaned.replace(/^---\s*$/gm, '');
   // Collapse excessive blank lines (3+ newlines → 2)
@@ -2365,7 +2371,7 @@ async function sendMessage(retryCount = 0) {
                 // Check if it's a card marker — supports [CARD:N:name] and [CARD:deck:N:name]
                 const candidate = cardMarkerBuffer.slice(0, closeBracketIdx + 1);
                 const cardMatch = candidate.match(/^\[CARD:(?:(health|magic|tarot):)?(\d+):([^\]]+)\]$/);
-                if (/^\[DECK_OFFER:[a-z,\s]+\]$/.test(candidate)) {
+                if (/^\[(?:DECK_OFFER:[a-z,\s]+|AWAIT_DRAW:[a-z]+)\]$/i.test(candidate)) {
                   // Deck offer: never shown as text; chips are rendered when the stream ends
                 } else if (cardMatch) {
                   const matchDeck = cardMatch[1] || 'health';
@@ -2435,7 +2441,7 @@ async function sendMessage(retryCount = 0) {
     }
     // Flush any remaining card marker buffer as plain text
     if (cardMarkerBuffer) {
-      typewriterAppend(cardMarkerBuffer.replace(DECK_OFFER_REGEX, ''));
+      typewriterAppend(cardMarkerBuffer.replace(DECK_OFFER_REGEX, '').replace(AWAIT_DRAW_REGEX, ''));
       cardMarkerBuffer = '';
     }
     typewriterFlush();
@@ -2674,17 +2680,20 @@ async function handleLanguageSwitch(newLang) {
   if (!code || code === I18N.lang) return;
   I18N.setStoredLanguage(code);
   try {
+    // Save the choice to the account so e-mails and other devices follow it. Navigation must not
+    // depend on it, but give a slow connection a fair chance before leaving the page.
     await Promise.race([
       (async () => {
         const { data: { session } } = await supabaseClient.auth.getSession();
         if (session) {
-          await supabaseClient.auth.updateUser({ data: { language: code } });
+          const { error } = await supabaseClient.auth.updateUser({ data: { language: code } });
+          if (error) console.warn('Saving the language to the account failed:', error.message);
         }
       })(),
-      new Promise((resolve) => setTimeout(resolve, 1200)),
+      new Promise((resolve) => setTimeout(resolve, 4000)),
     ]);
   } catch (e) {
-    // Navigation must not depend on updateUser succeeding
+    console.warn('Saving the language to the account failed:', e);
   }
   window.location.assign('/' + code + '/' + window.location.search + window.location.hash);
 }

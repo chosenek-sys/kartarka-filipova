@@ -217,7 +217,7 @@ ${hreflangs}
     if (!tag || typeof tag !== 'string') return null;
     var norm = tag.trim().toLowerCase().replace(/_/g, '-');
     if (!norm) return null;
-    if (ALIASES[norm]) return ALIASES[norm];
+    if (Object.prototype.hasOwnProperty.call(ALIASES, norm)) return ALIASES[norm];
     var primary = norm.split('-')[0];
     if (SUPPORTED.indexOf(primary) !== -1) return primary;
     return null;
@@ -226,6 +226,11 @@ ${hreflangs}
   try {
     chosen = resolve(window.localStorage.getItem('aizdenka_lang'));
   } catch (e) {}
+  if (!chosen) {
+    try {
+      chosen = resolve(window.sessionStorage.getItem('aizdenka_lang'));
+    } catch (e) {}
+  }
   if (!chosen) {
     var nav = (navigator.languages && navigator.languages.length)
       ? navigator.languages

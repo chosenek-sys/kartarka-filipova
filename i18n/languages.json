@@ -9,7 +9,10 @@
     "ogLocale": "cs_CZ",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["cs-CZ"]
+    "aliases": [
+      "cs-CZ",
+      "cz"
+    ]
   },
   {
     "code": "sk",
@@ -21,7 +24,9 @@
     "ogLocale": "sk_SK",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["sk-SK"]
+    "aliases": [
+      "sk-SK"
+    ]
   },
   {
     "code": "en",
@@ -33,7 +38,14 @@
     "ogLocale": "en_US",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["en-US", "en-GB", "en-AU", "en-CA", "en-NZ", "en-IE"]
+    "aliases": [
+      "en-US",
+      "en-GB",
+      "en-AU",
+      "en-CA",
+      "en-NZ",
+      "en-IE"
+    ]
   },
   {
     "code": "de",
@@ -45,7 +57,11 @@
     "ogLocale": "de_DE",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["de-DE", "de-AT", "de-CH"]
+    "aliases": [
+      "de-DE",
+      "de-AT",
+      "de-CH"
+    ]
   },
   {
     "code": "es",
@@ -57,7 +73,13 @@
     "ogLocale": "es_ES",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["es-ES", "es-MX", "es-AR", "es-CO", "es-419"]
+    "aliases": [
+      "es-ES",
+      "es-MX",
+      "es-AR",
+      "es-CO",
+      "es-419"
+    ]
   },
   {
     "code": "fr",
@@ -69,7 +91,12 @@
     "ogLocale": "fr_FR",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["fr-FR", "fr-CA", "fr-BE", "fr-CH"]
+    "aliases": [
+      "fr-FR",
+      "fr-CA",
+      "fr-BE",
+      "fr-CH"
+    ]
   },
   {
     "code": "it",
@@ -81,7 +108,10 @@
     "ogLocale": "it_IT",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["it-IT", "it-CH"]
+    "aliases": [
+      "it-IT",
+      "it-CH"
+    ]
   },
   {
     "code": "pl",
@@ -93,7 +123,9 @@
     "ogLocale": "pl_PL",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["pl-PL"]
+    "aliases": [
+      "pl-PL"
+    ]
   },
   {
     "code": "pt",
@@ -105,7 +137,10 @@
     "ogLocale": "pt_BR",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["pt-BR", "pt-PT"]
+    "aliases": [
+      "pt-BR",
+      "pt-PT"
+    ]
   },
   {
     "code": "zh",
@@ -117,7 +152,13 @@
     "ogLocale": "zh_CN",
     "fontFamily": "Noto Sans SC",
     "voiceEnabled": true,
-    "aliases": ["zh-CN", "zh-SG", "zh-Hans", "zh-Hans-CN", "zh-Hans-SG"]
+    "aliases": [
+      "zh-CN",
+      "zh-SG",
+      "zh-Hans",
+      "zh-Hans-CN",
+      "zh-Hans-SG"
+    ]
   },
   {
     "code": "ar",
@@ -129,7 +170,17 @@
     "ogLocale": "ar_AR",
     "fontFamily": "Noto Sans Arabic",
     "voiceEnabled": true,
-    "aliases": ["ar-EG", "ar-SA", "ar-AE", "ar-MA", "ar-DZ", "ar-IQ", "ar-JO", "ar-LB"]
+    "aliases": [
+      "ar-EG",
+      "ar-SA",
+      "ar-AE",
+      "ar-MA",
+      "ar-DZ",
+      "ar-IQ",
+      "ar-JO",
+      "ar-LB",
+      "ar-001"
+    ]
   },
   {
     "code": "ja",
@@ -141,7 +192,9 @@
     "ogLocale": "ja_JP",
     "fontFamily": "Noto Sans JP",
     "voiceEnabled": true,
-    "aliases": ["ja-JP"]
+    "aliases": [
+      "ja-JP"
+    ]
   },
   {
     "code": "ru",
@@ -153,7 +206,9 @@
     "ogLocale": "ru_RU",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["ru-RU"]
+    "aliases": [
+      "ru-RU"
+    ]
   },
   {
     "code": "ko",
@@ -165,7 +220,9 @@
     "ogLocale": "ko_KR",
     "fontFamily": "Noto Sans KR",
     "voiceEnabled": true,
-    "aliases": ["ko-KR"]
+    "aliases": [
+      "ko-KR"
+    ]
   },
   {
     "code": "tr",
@@ -177,6 +234,8 @@
     "ogLocale": "tr_TR",
     "fontFamily": null,
     "voiceEnabled": true,
-    "aliases": ["tr-TR"]
+    "aliases": [
+      "tr-TR"
+    ]
   }
 ]

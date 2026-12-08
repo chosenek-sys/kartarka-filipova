@@ -48,9 +48,9 @@
     if (!tag || typeof tag !== 'string') return null;
     var norm = tag.trim().toLowerCase().replace(/_/g, '-');
     if (!norm) return null;
-    if (aliasMap[norm]) return aliasMap[norm];
+    if (Object.prototype.hasOwnProperty.call(aliasMap, norm)) return aliasMap[norm];
     var primary = norm.split('-')[0];
-    if (byCode[primary]) return byCode[primary].code;
+    if (Object.prototype.hasOwnProperty.call(byCode, primary)) return byCode[primary].code;
     return null;
   }
 
@@ -113,20 +113,24 @@
     }
   }
 
+  // An explicit choice lives in localStorage; sessionStorage is a fallback for browsers that block
+  // localStorage, so an explicit switch is never undone by the account language in the same session.
   function getStoredLanguage() {
-    try {
-      return resolveLanguage(window.localStorage.getItem(STORAGE_KEY));
-    } catch (e) {
-      return null;
+    var stores = ['localStorage', 'sessionStorage'];
+    for (var i = 0; i < stores.length; i++) {
+      try {
+        var found = resolveLanguage(window[stores[i]].getItem(STORAGE_KEY));
+        if (found) return found;
+      } catch (e) { /* storage disabled / private mode */ }
     }
+    return null;
   }
 
   function setStoredLanguage(code) {
     var resolved = resolveLanguage(code);
     if (!resolved) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, resolved);
-    } catch (e) { /* storage disabled / private mode */ }
+    try { window.localStorage.setItem(STORAGE_KEY, resolved); } catch (e) { /* blocked */ }
+    try { window.sessionStorage.setItem(STORAGE_KEY, resolved); } catch (e) { /* blocked */ }
   }
 
   function applyElement(el) {
