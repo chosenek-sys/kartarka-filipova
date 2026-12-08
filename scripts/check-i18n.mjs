@@ -20,6 +20,62 @@ const EXPECTED_CODES = ['cs', 'sk', 'en', 'de', 'es', 'fr', 'it', 'pl', 'pt', 'z
 const NOTO_CODES = new Set(['ar', 'zh', 'ja', 'ko']);
 
 // Keys whose values are legitimately identical to Czech across languages (brands, proper nouns, international terms).
+// Per-language cognates: words that are genuinely the same as Czech in that language
+// (Slovak shares much vocabulary with Czech). Checked by a person, key by key, 2026-12-08.
+const IDENTICAL_TO_CS_BY_LANG = {
+  pl: new Set([
+    'cards.health.35',
+    'cards.magic.50',
+  ]),
+  sk: new Set([
+    'auth.new_password_confirm_placeholder',
+    'auth.new_password_placeholder',
+    'auth.password_confirm_placeholder',
+    'auth.password_placeholder',
+    'auth.reset_modal_title',
+    'btn.mode_audio',
+    'cards.health.14',
+    'cards.health.18',
+    'cards.health.21',
+    'cards.health.22',
+    'cards.health.23',
+    'cards.health.25',
+    'cards.health.28',
+    'cards.health.29',
+    'cards.health.3',
+    'cards.health.35',
+    'cards.health.36',
+    'cards.health.40',
+    'cards.health.42',
+    'cards.health.45',
+    'cards.health.52',
+    'cards.health.9',
+    'cards.magic.13',
+    'cards.magic.16',
+    'cards.magic.20',
+    'cards.magic.26',
+    'cards.magic.27',
+    'cards.magic.28',
+    'cards.magic.29',
+    'cards.magic.32',
+    'cards.magic.43',
+    'cards.magic.46',
+    'cards.magic.50',
+    'cards.magic.6',
+    'cards.magic.7',
+    'cards.tarot.2',
+    'cards.tarot.7',
+    'label.assistant_role',
+    'label.credits_fallback',
+    'label.language_switcher',
+    'label.sub_badge_cesta',
+    'label.sub_past_due',
+    'label.sub_tier_cesta',
+    'purchase.pkg_test_label',
+    'purchase.sub_valid_until',
+  ]),
+};
+
 const IDENTICAL_TO_CS_WHITELIST = new Set([
   'label.brand',
   'label.zdenka_name',
@@ -244,7 +300,7 @@ function main() {
 
       if (code !== 'cs') {
         // Untranslated value check
-        if (val === csVal && !IDENTICAL_TO_CS_WHITELIST.has(k)) {
+        if (val === csVal && !IDENTICAL_TO_CS_WHITELIST.has(k) && !(IDENTICAL_TO_CS_BY_LANG[code] && IDENTICAL_TO_CS_BY_LANG[code].has(k))) {
           errors.push(`${code}.json["${k}"]: value identical to cs ("${val}") — translate or whitelist if brand/cognate`);
         }
 
