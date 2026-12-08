@@ -2185,7 +2185,7 @@ async function sendMessage(retryCount = 0) {
     clearTimeout(idleTimer);  // stream finished cleanly — stop the silence watchdog
 
     // Flush any remaining context filter buffer
-    if (contextFilterBuffer && !insideCardDraw) {
+    if (contextFilterBuffer && !insideFilterTag) {
       const remainingFiltered = contextFilterBuffer.replace(/^---\s*$/gm, '').replace(/\n{3,}/g, '\n\n');
       if (remainingFiltered.trim()) {
         cardMarkerBuffer += remainingFiltered;
