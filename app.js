@@ -21,8 +21,10 @@ function resolveServerError(body, fallbackKey) {
     const codeKey = 'errors.' + body.code;
     if (I18N && I18N.has(codeKey)) return t(codeKey);
   }
-  if (body && typeof body.error === 'string' && body.error) return body.error;
-  if (body && typeof body.message === 'string' && body.message) return body.message;
+  // Server texts are Czech: show them only on the Czech page, otherwise the localized fallback.
+  const czechPage = !I18N || I18N.lang === 'cs';
+  if (czechPage && body && typeof body.error === 'string' && body.error) return body.error;
+  if (czechPage && body && typeof body.message === 'string' && body.message) return body.message;
   return t(fallbackKey);
 }
 
