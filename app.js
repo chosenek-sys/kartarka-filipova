@@ -217,7 +217,7 @@ const TAROT_DATA = {
   28: { image: TAROT_IMAGE_BASE + '28.webp' },
   29: { image: TAROT_IMAGE_BASE + '29.webp' },
   30: { image: TAROT_IMAGE_BASE + '30.webp' },
-  31: { image: null, placeholderKey: 'cards.image_coming_soon' },
+  31: { image: TAROT_IMAGE_BASE + '31.webp' },
   32: { image: TAROT_IMAGE_BASE + '32.webp' },
   33: { image: TAROT_IMAGE_BASE + '33.webp' },
   34: { image: TAROT_IMAGE_BASE + '34.webp' },
