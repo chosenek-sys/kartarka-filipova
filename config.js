@@ -1,5 +1,5 @@
 /**
- * Host-based configuration, loaded before consent.js, app.js and admin.js.
+ * Host-based configuration, loaded before consent-v2.js, app-v2.js and admin-v2.js.
  *
  * aizdenka.com (and www) keep the production API and Supabase project exactly as before.
  * Any other host is the private staging preview: it talks to the API on its own origin and

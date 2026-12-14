@@ -9,8 +9,9 @@
 {{HEAD_I18N_TAGS}}
 <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 {{LOCALE_FONT_LINK}}
+{{ROOT_GEO_SCRIPT}}
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
-<link rel="stylesheet" href="/style.css?v=i18n1">
+<link rel="stylesheet" href="/style-v2.css?v=r1">
 {{INLINE_I18N_SCRIPTS}}
 </head>
 <body>
@@ -215,7 +216,7 @@
           <div class="package-price" data-i18n="purchase.pkg_large_price">1 990 Kč</div>
           <div class="package-detail" data-i18n="purchase.pkg_large_detail">180 zpráv · 36 výkladů · 36 audio</div>
         </div>
-        <!-- Admin-only test purchase. Revealed by app.js when app_metadata.role is
+        <!-- Admin-only test purchase. Revealed by app-v2.js when app_metadata.role is
              'admin'; the backend enforces the same check, so hiding it here is
              convenience, not security. -->
         <div class="package-card hidden" id="testPackageCard" onclick="purchaseCredits('test')">
@@ -232,10 +233,10 @@
   </div>
 </div>
 
-<!-- Load order: config.js -> i18n.js -> consent.js -> app.js -->
+<!-- Load order: config.js -> i18n.js -> consent-v2.js -> app-v2.js -->
 <script src="/config.js?v=1"></script>
 <script src="/i18n.js?v=i18n1"></script>
-<script src="/consent.js?v=i18n1"></script>
-<script src="/app.js?v=i18n1"></script>
+<script src="/consent-v2.js?v=r1"></script>
+<script src="/app-v2.js?v=r1"></script>
 </body>
 </html>

@@ -17,6 +17,7 @@ const ROOT = path.resolve(__dirname, '..');
 const I18N_DIR = path.join(ROOT, 'i18n');
 
 const EXPECTED_CODES = ['cs', 'sk', 'en', 'de', 'es', 'fr', 'it', 'pl', 'pt', 'zh', 'ar', 'ja', 'ru', 'ko', 'tr'];
+const CZECH_PRIVACY_LANGS = new Set(['cs', 'sk']);
 const NOTO_CODES = new Set(['ar', 'zh', 'ja', 'ko']);
 
 // Keys whose values are legitimately identical to Czech across languages (brands, proper nouns, international terms).
@@ -93,13 +94,34 @@ const IDENTICAL_TO_CS_WHITELIST = new Set([
 function parseCompleteArg() {
   const arg = process.argv.find((a) => a.startsWith('--complete='));
   if (!arg) return new Set(['cs', 'en']);
+  const raw = arg.slice('--complete='.length).trim();
+  if (raw === 'all') return new Set(EXPECTED_CODES);
   return new Set(
-    arg
-      .slice('--complete='.length)
+    raw
       .split(',')
       .map((s) => s.trim())
       .filter(Boolean)
   );
+}
+
+function readEmbeddedJson(html, id) {
+  const re = new RegExp(`<script id="${id}" type="application/json">([\\s\\S]*?)</script>`);
+  const m = html.match(re);
+  if (!m) return null;
+  try {
+    return JSON.parse(m[1]);
+  } catch {
+    return null;
+  }
+}
+
+function validatePrivacyAnchorHtml(val, expectedHref, label, errors) {
+  if (typeof val !== 'string' || !val.includes(`<a href="${expectedHref}"`) || !val.includes('</a>')) {
+    errors.push(`${label}: must contain a valid <a href="${expectedHref}"...>...</a> link`);
+  }
+  if (typeof val === 'string' && /<(?!\/?a(?:\s|>))|on[a-z]+\s*=|javascript:/i.test(val)) {
+    errors.push(`${label}: contains disallowed HTML tag or attribute`);
+  }
 }
 
 function readJson(filePath) {
@@ -288,14 +310,10 @@ function main() {
         errors.push(`${code}.json["${k}"]: placeholder mismatch (expected {${csPh.join(', ')}}, got {${valPh.join(', ')}})`);
       }
 
-      // Safe HTML validation for *_html keys (only <a> links to /soukromi.html allowed)
+      // Safe HTML validation for *_html keys (source dictionaries link /soukromi.html;
+      // build-lang-pages maps non-cs/sk built pages to /privacy.html)
       if (k.endsWith('_html')) {
-        if (!val.includes('<a href="/soukromi.html"') || !val.includes('</a>')) {
-          errors.push(`${code}.json["${k}"]: must contain a valid <a href="/soukromi.html"...>...</a> link`);
-        }
-        if (/<(?!\/?a(?:\s|>))|on[a-z]+\s*=|javascript:/i.test(val)) {
-          errors.push(`${code}.json["${k}"]: contains disallowed HTML tag or attribute`);
-        }
+        validatePrivacyAnchorHtml(val, '/soukromi.html', `${code}.json["${k}"]`, errors);
       }
 
       if (code !== 'cs') {
@@ -327,6 +345,54 @@ function main() {
     });
   } catch (err) {
     errors.push(`Generated pages are stale:\n${(err.stderr || err.stdout || err.message).trim()}`);
+  }
+
+  // 6. Validate mapped privacy URLs in built pages (cs, sk, root -> /soukromi.html; others -> /privacy.html)
+  const builtTargets = [
+    { rel: 'index.html', expectedHref: '/soukromi.html' },
+    ...EXPECTED_CODES.map((code) => ({
+      rel: path.join(code, 'index.html'),
+      expectedHref: CZECH_PRIVACY_LANGS.has(code) ? '/soukromi.html' : '/privacy.html',
+    })),
+  ];
+
+  for (const target of builtTargets) {
+    const filePath = path.join(ROOT, target.rel);
+    if (!fs.existsSync(filePath)) continue;
+    const html = fs.readFileSync(filePath, 'utf8');
+    const meta = readEmbeddedJson(html, 'i18n-meta');
+    const dict = readEmbeddedJson(html, 'i18n-dict');
+    const consent = readEmbeddedJson(html, 'i18n-consent');
+    if (!meta || meta.privacyUrl !== target.expectedHref) {
+      errors.push(`${target.rel}: #i18n-meta privacyUrl must be "${target.expectedHref}"`);
+    }
+    if (!dict) {
+      errors.push(`${target.rel}: missing or invalid #i18n-dict JSON`);
+    } else {
+      for (const k of Object.keys(dict)) {
+        if (k.endsWith('_html')) {
+          validatePrivacyAnchorHtml(dict[k], target.expectedHref, `${target.rel}#i18n-dict["${k}"]`, errors);
+        }
+      }
+    }
+    if (!consent) {
+      errors.push(`${target.rel}: missing or invalid #i18n-consent JSON`);
+    } else {
+      validatePrivacyAnchorHtml(consent.bannerHtml, target.expectedHref, `${target.rel}#i18n-consent.bannerHtml`, errors);
+    }
+  }
+
+  const privacyPagePath = path.join(ROOT, 'privacy.html');
+  if (!fs.existsSync(privacyPagePath)) {
+    errors.push('privacy.html is missing');
+  } else {
+    const privacyHtml = fs.readFileSync(privacyPagePath, 'utf8');
+    const privacyConsent = readEmbeddedJson(privacyHtml, 'i18n-consent');
+    if (!privacyConsent) {
+      errors.push('privacy.html: missing or invalid #i18n-consent JSON');
+    } else {
+      validatePrivacyAnchorHtml(privacyConsent.bannerHtml, '/privacy.html', 'privacy.html#i18n-consent.bannerHtml', errors);
+    }
   }
 
   console.log(`check-i18n summary (${csKeys.length} source keys, complete=[${[...completeLangs].join(',')}]):`);

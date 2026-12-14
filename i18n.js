@@ -1,6 +1,6 @@
 /**
  * Runtime i18n helper for AI Zdenka.
- * Loaded after config.js and before consent.js and app.js.
+ * Loaded after config.js and before consent-v2.js and app-v2.js.
  *
  * Reads the inlined per-page dictionary (#i18n-dict) and catalog metadata (#i18n-meta),
  * exposes window.AIZ_I18N, and runs one applyI18n() pass on DOM ready.
@@ -73,6 +73,9 @@
     aliases: [],
   };
   var dir = language.dir || (docEl && docEl.dir) || 'ltr';
+  var privacyUrl = (meta && typeof meta.privacyUrl === 'string' && meta.privacyUrl)
+    ? meta.privacyUrl
+    : '/soukromi.html';
 
   function has(key) {
     return Object.prototype.hasOwnProperty.call(dict, key);
@@ -174,6 +177,7 @@
   window.AIZ_I18N = Object.freeze({
     lang: lang,
     dir: dir,
+    privacyUrl: privacyUrl,
     language: Object.freeze(Object.assign({}, language)),
     languages: languages,
     t: t,

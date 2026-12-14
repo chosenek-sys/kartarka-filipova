@@ -2,6 +2,25 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
+    <loc>https://aizdenka.com/</loc>
+    <xhtml:link rel="alternate" hreflang="cs" href="https://aizdenka.com/cs/"/>
+    <xhtml:link rel="alternate" hreflang="sk" href="https://aizdenka.com/sk/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aizdenka.com/de/"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://aizdenka.com/es/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://aizdenka.com/fr/"/>
+    <xhtml:link rel="alternate" hreflang="it" href="https://aizdenka.com/it/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://aizdenka.com/pl/"/>
+    <xhtml:link rel="alternate" hreflang="pt" href="https://aizdenka.com/pt/"/>
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://aizdenka.com/zh/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://aizdenka.com/ar/"/>
+    <xhtml:link rel="alternate" hreflang="ja" href="https://aizdenka.com/ja/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
+    <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
+  </url>
+  <url>
     <loc>https://aizdenka.com/cs/</loc>
     <xhtml:link rel="alternate" hreflang="cs" href="https://aizdenka.com/cs/"/>
     <xhtml:link rel="alternate" hreflang="sk" href="https://aizdenka.com/sk/"/>
@@ -18,7 +37,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/sk/</loc>
@@ -37,7 +56,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/en/</loc>
@@ -56,7 +75,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/de/</loc>
@@ -75,7 +94,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/es/</loc>
@@ -94,7 +113,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/fr/</loc>
@@ -113,7 +132,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/it/</loc>
@@ -132,7 +151,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/pl/</loc>
@@ -151,7 +170,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/pt/</loc>
@@ -170,7 +189,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/zh/</loc>
@@ -189,7 +208,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/ar/</loc>
@@ -208,7 +227,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/ja/</loc>
@@ -227,7 +246,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/ru/</loc>
@@ -246,7 +265,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/ko/</loc>
@@ -265,7 +284,7 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
   <url>
     <loc>https://aizdenka.com/tr/</loc>
@@ -284,6 +303,6 @@
     <xhtml:link rel="alternate" hreflang="ru" href="https://aizdenka.com/ru/"/>
     <xhtml:link rel="alternate" hreflang="ko" href="https://aizdenka.com/ko/"/>
     <xhtml:link rel="alternate" hreflang="tr" href="https://aizdenka.com/tr/"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/en/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aizdenka.com/"/>
   </url>
 </urlset>

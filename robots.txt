@@ -1,0 +1,5 @@
+User-agent: *
+Disallow: /app.template.html
+Disallow: /scripts/
+Disallow: /i18n/
+Sitemap: https://aizdenka.com/sitemap.xml
