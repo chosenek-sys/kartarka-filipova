@@ -426,6 +426,8 @@ function parseDob(raw) {
 }
 
 async function handleLogin() {
+  // On the root page the app starts only after the country check (up to 1.5 s); ignore early clicks.
+  if (!supabaseClient) return;
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
   const errorEl = document.getElementById('authError');
@@ -446,6 +448,8 @@ async function handleLogin() {
 }
 
 async function handleRegister() {
+  // On the root page the app starts only after the country check (up to 1.5 s); ignore early clicks.
+  if (!supabaseClient) return;
   const email = document.getElementById('authEmail').value.trim();
   const password = document.getElementById('authPassword').value;
   const passwordConfirm = document.getElementById('authPasswordConfirm').value;
@@ -550,6 +554,8 @@ async function handleLogout() {
 }
 
 async function handleForgotPassword() {
+  // On the root page the app starts only after the country check (up to 1.5 s); ignore early clicks.
+  if (!supabaseClient) return;
   const email = document.getElementById('authEmail').value.trim();
   const errorEl = document.getElementById('authError');
   const forgotBtn = document.getElementById('forgotPasswordBtn') || document.querySelector('[onclick="handleForgotPassword()"]');

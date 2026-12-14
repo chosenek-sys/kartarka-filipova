@@ -193,7 +193,7 @@ function buildRootGeoScript(languages) {
   if (/[?&](?:purchase|subscription)=/.test(search)
       || hash.indexOf('access_token') !== -1
       || hash.indexOf('type=recovery') !== -1
-      || hash.indexOf('error') !== -1) {
+      || /[#&]error(?:_code|_description)?=/.test(hash)) {
     window.AIZ_GEO_DECISION = Promise.resolve('stay');
     return;
   }
