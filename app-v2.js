@@ -2120,33 +2120,55 @@ async function sendMessage(retryCount = 0) {
     let insideFilterTag = null;
     let audioChunks = [];        // chunks for current segment
     let allAudioChunks = [];     // ALL chunks across all segments
-    let segmentBlobs = [];       // completed segment blobs for sequential playback
+    let segmentBlobs = [];       // completed, loudness-leveled segments ({ blob, samples, rate }) in order
+    let segmentChain = Promise.resolve(); // keeps segment order while each one is leveled
     let ttsStreaming = false;
     let currentSegmentAudio = null;
     let segmentPlayIndex = 0;
     let ttsFullyDone = false;
+    let mergedPlayerShown = false;
 
     function playNextSegment() {
       if (segmentPlayIndex >= segmentBlobs.length) {
+        currentSegmentAudio = null;
         // All segments played — show merged player if TTS is done
         if (ttsFullyDone) showMergedPlayer();
         return;
       }
-      const blob = segmentBlobs[segmentPlayIndex++];
-      currentSegmentAudio = new Audio(URL.createObjectURL(blob));
+      const seg = segmentBlobs[segmentPlayIndex++];
+      currentSegmentAudio = new Audio(URL.createObjectURL(seg.blob));
       currentSegmentAudio.onended = () => playNextSegment();
       currentSegmentAudio.play().catch(() => {});
     }
 
+    // Each ElevenLabs segment comes out at a different loudness; level it before it is queued.
+    function enqueueSegment(rawBlob) {
+      segmentChain = segmentChain
+        .then(() => levelSpeechAudio(rawBlob))
+        .then(seg => {
+          segmentBlobs.push(seg);
+          if (segmentBlobs.length === 1) {
+            messageDiv?.classList.add('voice-only');
+            messageDiv?.classList.add('audio-ready');
+          }
+          // Start (or restart after a gap) when nothing is playing
+          if (!currentSegmentAudio && !mergedPlayerShown) playNextSegment();
+        });
+    }
+
     function showMergedPlayer() {
-      if (!messageDiv || allAudioChunks.length === 0) return;
+      if (mergedPlayerShown || !messageDiv || allAudioChunks.length === 0) return;
+      mergedPlayerShown = true;
       // Stop any currently playing segment
       if (currentSegmentAudio) {
         currentSegmentAudio.onended = null;
         currentSegmentAudio.pause();
         currentSegmentAudio = null;
       }
-      const fullBlob = new Blob(allAudioChunks, { type: 'audio/mpeg' });
+      const leveled = segmentBlobs.length > 0 && segmentBlobs.every(s => s.samples && s.rate === segmentBlobs[0].rate);
+      const fullBlob = leveled
+        ? encodeWav16(concatFloat32(segmentBlobs.map(s => s.samples)), segmentBlobs[0].rate)
+        : new Blob(allAudioChunks, { type: 'audio/mpeg' });
       const fullAudio = new Audio(URL.createObjectURL(fullBlob));
       const ac = messageDiv.querySelector('[id^="audioContainer"]');
       if (ac) renderAudioPlayer(ac, fullAudio);
@@ -2284,15 +2306,9 @@ async function sendMessage(retryCount = 0) {
           if (parsed.type === 'audio_segment_done') {
             // Segment complete — create blob and queue for playback
             if (audioChunks.length > 0) {
-              const segBlob = new Blob(audioChunks, { type: 'audio/mpeg' });
-              segmentBlobs.push(segBlob);
+              // Queue for playback (background, no visible player); the first one starts at once
+              enqueueSegment(new Blob(audioChunks, { type: 'audio/mpeg' }));
               audioChunks = [];
-              // Auto-play first segment immediately (background, no visible player)
-              if (segmentBlobs.length === 1) {
-                messageDiv?.classList.add('voice-only');
-                messageDiv?.classList.add('audio-ready');
-                playNextSegment();
-              }
             }
             continue;
           }
@@ -2301,16 +2317,13 @@ async function sendMessage(retryCount = 0) {
             ttsFullyDone = true;
             // Flush any remaining chunks as final segment
             if (audioChunks.length > 0) {
-              segmentBlobs.push(new Blob(audioChunks, { type: 'audio/mpeg' }));
+              enqueueSegment(new Blob(audioChunks, { type: 'audio/mpeg' }));
               audioChunks = [];
-              if (segmentBlobs.length === 1) {
-                messageDiv?.classList.add('voice-only');
-                messageDiv?.classList.add('audio-ready');
-                playNextSegment();
-              }
             }
             // If all segments already played, show final merged player now
-            if (segmentPlayIndex >= segmentBlobs.length) showMergedPlayer();
+            segmentChain.then(() => {
+              if (!currentSegmentAudio && segmentPlayIndex >= segmentBlobs.length) showMergedPlayer();
+            });
             continue;
           }
           if (parsed.type === 'tts_error') {
@@ -2585,7 +2598,7 @@ async function generateAudio(text, container, retryCount = 0) {
       return;
     }
 
-    const audioBlob = await response.blob();
+    const audioBlob = (await levelSpeechAudio(await response.blob())).blob;
 
     // Optimistic credit update for TTS (5 credits)
     if (sessionStats.creditBalance !== null) {
@@ -2628,13 +2641,135 @@ async function loadStoredAudio(container, audioPath) {
       return;
     }
     const { url } = await res.json();
-    const audio = new Audio(url);
+    let src = url;
+    try {
+      const audioRes = await fetch(url);
+      if (audioRes.ok) src = URL.createObjectURL((await levelSpeechAudio(await audioRes.blob())).blob);
+    } catch (_) { /* play the stored file as it is */ }
+    const audio = new Audio(src);
     renderAudioPlayer(container, audio);
     const messageDiv = container.closest('.message');
     if (messageDiv) messageDiv.classList.add('audio-ready');
   } catch (err) {
     console.error('Stored audio load error:', err);
     container.innerHTML = `<div class="audio-loading" style="color:#999">${escapeHtml(t('chat.audio_load_error'))}</div>`;
+  }
+}
+
+// ─── Speech loudness leveling ───
+// ElevenLabs returns every segment (and the end of a long segment) at a different loudness,
+// measured up to ~12 dB apart in one reading. Decode, follow the speech level over a ~3 s window,
+// bring it to one target level, and hand back a WAV blob. Any failure returns the original blob.
+const SPEECH_LEVEL_RATE = 32000;
+const SPEECH_TARGET_DB = -20;
+const SPEECH_MAX_GAIN_DB = 12;
+
+// BEGIN levelSpeechSamples (pure; also run by the Node check in scripts/)
+function levelSpeechSamples(x, sampleRate) {
+  const blk = Math.max(1, Math.round(sampleRate * 0.05));
+  const n = Math.ceil(x.length / blk);
+  if (n < 4) return x;
+  const pow = new Float64Array(n);
+  const peak = new Float64Array(n);
+  let maxDb = -Infinity;
+  for (let b = 0; b < n; b++) {
+    const start = b * blk;
+    const end = Math.min(x.length, start + blk);
+    let s = 0, p = 0;
+    for (let i = start; i < end; i++) { const v = x[i]; s += v * v; const a = v < 0 ? -v : v; if (a > p) p = a; }
+    pow[b] = s / (end - start);
+    peak[b] = p;
+    const d = 10 * Math.log10(pow[b] + 1e-12);
+    if (d > maxDb) maxDb = d;
+  }
+  const gateDb = Math.max(-55, maxDb - 35);
+  const cp = new Float64Array(n + 1), cc = new Float64Array(n + 1);
+  for (let b = 0; b < n; b++) {
+    const speech = 10 * Math.log10(pow[b] + 1e-12) > gateDb;
+    cp[b + 1] = cp[b] + (speech ? pow[b] : 0);
+    cc[b + 1] = cc[b] + (speech ? 1 : 0);
+  }
+  const half = 30; // ±1.5 s of 50 ms blocks
+  const gDb = new Float64Array(n).fill(NaN);
+  let last = NaN;
+  for (let b = 0; b < n; b++) {
+    const lo = Math.max(0, b - half), hi = Math.min(n, b + half + 1);
+    const c = cc[hi] - cc[lo];
+    if (c >= 4) {
+      const lvl = 10 * Math.log10((cp[hi] - cp[lo]) / c);
+      last = Math.max(-SPEECH_MAX_GAIN_DB, Math.min(SPEECH_MAX_GAIN_DB, SPEECH_TARGET_DB - lvl));
+    }
+    gDb[b] = last;
+  }
+  const firstValid = gDb.findIndex(v => !Number.isNaN(v));
+  if (firstValid === -1) return x;
+  for (let b = 0; b < firstValid; b++) gDb[b] = gDb[firstValid];
+  // Smooth over ±0.5 s, then keep peaks below full scale
+  const sm = 10;
+  const pre = new Float64Array(n + 1);
+  for (let b = 0; b < n; b++) pre[b + 1] = pre[b] + gDb[b];
+  const g = new Float64Array(n);
+  for (let b = 0; b < n; b++) {
+    const lo = Math.max(0, b - sm), hi = Math.min(n, b + sm + 1);
+    let lin = Math.pow(10, ((pre[hi] - pre[lo]) / (hi - lo)) / 20);
+    if (peak[b] * lin > 0.95) lin = 0.95 / peak[b];
+    g[b] = lin;
+  }
+  for (let i = 0; i < x.length; i++) {
+    const pos = i / blk - 0.5;
+    const b0 = Math.max(0, Math.min(n - 1, Math.floor(pos)));
+    const b1 = Math.min(n - 1, b0 + 1);
+    const f = Math.max(0, Math.min(1, pos - b0));
+    const v = x[i] * (g[b0] * (1 - f) + g[b1] * f);
+    x[i] = v > 1 ? 1 : (v < -1 ? -1 : v);
+  }
+  return x;
+}
+// END levelSpeechSamples
+
+function concatFloat32(parts) {
+  const out = new Float32Array(parts.reduce((s, p) => s + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+
+function encodeWav16(samples, sampleRate) {
+  const buf = new ArrayBuffer(44 + samples.length * 2);
+  const dv = new DataView(buf);
+  const str = (o, s) => { for (let i = 0; i < s.length; i++) dv.setUint8(o + i, s.charCodeAt(i)); };
+  str(0, 'RIFF'); dv.setUint32(4, 36 + samples.length * 2, true); str(8, 'WAVE');
+  str(12, 'fmt '); dv.setUint32(16, 16, true); dv.setUint16(20, 1, true); dv.setUint16(22, 1, true);
+  dv.setUint32(24, sampleRate, true); dv.setUint32(28, sampleRate * 2, true); dv.setUint16(32, 2, true); dv.setUint16(34, 16, true);
+  str(36, 'data'); dv.setUint32(40, samples.length * 2, true);
+  for (let i = 0, o = 44; i < samples.length; i++, o += 2) {
+    const v = samples[i];
+    dv.setInt16(o, v < 0 ? Math.max(-32768, Math.round(v * 32768)) : Math.min(32767, Math.round(v * 32767)), true);
+  }
+  return new Blob([buf], { type: 'audio/wav' });
+}
+
+async function levelSpeechAudio(blob) {
+  try {
+    const Ctx = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+    if (!Ctx || !blob || blob.size === 0) return { blob, samples: null, rate: 0 };
+    const ctx = new Ctx(1, 1, SPEECH_LEVEL_RATE);
+    const encoded = await blob.arrayBuffer();
+    // Callback form for older Safari; the promise form where supported (both settle once)
+    const decoded = await new Promise((resolve, reject) => {
+      const p = ctx.decodeAudioData(encoded, resolve, reject);
+      if (p && typeof p.then === 'function') p.then(resolve, reject);
+    });
+    const samples = new Float32Array(decoded.length);
+    for (let c = 0; c < decoded.numberOfChannels; c++) {
+      const ch = decoded.getChannelData(c);
+      for (let i = 0; i < ch.length; i++) samples[i] += ch[i] / decoded.numberOfChannels;
+    }
+    levelSpeechSamples(samples, decoded.sampleRate);
+    return { blob: encodeWav16(samples, decoded.sampleRate), samples, rate: decoded.sampleRate };
+  } catch (e) {
+    console.warn('Speech leveling skipped:', e);
+    return { blob, samples: null, rate: 0 };
   }
 }
 
