@@ -1153,19 +1153,46 @@ function formatPriceNumber(amountMinor, lang) {
   }
 }
 
-/** Replace the first number run in a `.package-price` element, keeping the currency text. */
-function setPackagePriceText(el, formatted) {
-  if (!el) return;
-  // Match one number run (grouped digits), not the trailing currency word/space after it.
-  el.textContent = el.textContent.replace(/\d[\d\s.,  ]*\d|\d/, () => formatted);
+/** Format a plain integer count (credits, message counts) in the page language, Latin digits. */
+function formatCount(n, lang) {
+  try {
+    return new Intl.NumberFormat(lang || 'cs', { numberingSystem: 'latn', useGrouping: 'always' }).format(n);
+  } catch (e) {
+    return String(n);
+  }
 }
 
-/** Replace only the leading text node of a `.sub-price` (keeps the "Kč/měsíc" span). */
-function setSubPriceText(card, formatted) {
-  const el = card && card.querySelector('.sub-price');
+// Remember each element's original static text so a role that later disappears from the
+// catalog response restores its i18n text instead of keeping a stale rewritten value.
+const origStaticText = new WeakMap();
+function stashOriginal(el) { if (el && !origStaticText.has(el)) origStaticText.set(el, el.textContent); }
+function restoreOriginal(el) { if (el && origStaticText.has(el)) el.textContent = origStaticText.get(el); }
+
+/** Replace each number run in `el`'s text with the matching entry of `nums` (in order). */
+function setNumberRuns(el, nums) {
+  if (!el) return;
+  stashOriginal(el);
+  let i = 0;
+  el.textContent = el.textContent.replace(/\d[\d\s.,  ]*\d|\d/g, () => {
+    const r = i < nums.length ? nums[i] : '';
+    i += 1;
+    return r;
+  });
+}
+
+/** `.sub-price` holds "550 <span>Kc/mesic</span>"; rewrite only the leading text node. */
+function setSubPriceNumber(el, formatted) {
   if (!el) return;
   const tn = el.firstChild;
-  if (tn && tn.nodeType === 3) tn.nodeValue = formatted + ' ';
+  if (tn && tn.nodeType === 3) {
+    if (!('aizOrig' in el.dataset)) el.dataset.aizOrig = tn.nodeValue;
+    tn.nodeValue = formatted + ' ';
+  }
+}
+function restoreSubPriceNumber(el) {
+  if (!el) return;
+  const tn = el.firstChild;
+  if (tn && tn.nodeType === 3 && 'aizOrig' in el.dataset) tn.nodeValue = el.dataset.aizOrig;
 }
 
 function packageCardFor(role) {
@@ -1177,6 +1204,13 @@ function packageCardFor(role) {
   return null;
 }
 
+// Detail lines read "<credits> zprav . <credits/5> vykladu . <credits/5> audio" (footer:
+// 1 credit = message, 5 = reading, 5 = audio). Recompute the three numbers from credits.
+function detailNumbers(credits, lang) {
+  const per = Math.floor(credits / 5);
+  return [formatCount(credits, lang), formatCount(per, lang), formatCount(per, lang)];
+}
+
 async function loadStripePrices() {
   try {
     const res = await fetch(`${API_BASE}/api/purchase`);
@@ -1186,20 +1220,38 @@ async function loadStripePrices() {
     const lang = currentLang();
 
     for (const role of ['small', 'medium', 'large']) {
-      const it = data.items[role];
-      if (!it || it.currency !== 'czk') continue; // S1 renders CZK only
       const card = packageCardFor(role);
-      if (card) setPackagePriceText(card.querySelector('.package-price'), formatPriceNumber(it.amount, lang));
-      CHECKOUT_PRICES_CZK[role] = Math.round(it.amount / 100);
+      if (!card) continue;
+      const priceEl = card.querySelector('.package-price');
+      const amountEl = card.querySelector('.package-amount');
+      const detailEl = card.querySelector('.package-detail');
+      const it = data.items[role];
+      if (it && it.currency === 'czk') { // S1 renders CZK only
+        setNumberRuns(priceEl, [formatPriceNumber(it.amount, lang)]);
+        if (amountEl) setNumberRuns(amountEl, [formatCount(it.credits, lang)]);
+        if (detailEl) setNumberRuns(detailEl, detailNumbers(it.credits, lang));
+        CHECKOUT_PRICES_CZK[role] = Math.round(it.amount / 100);
+      } else {
+        restoreOriginal(priceEl); restoreOriginal(amountEl); restoreOriginal(detailEl);
+      }
     }
 
     const subCards = { svetlo: 'subCardSvetlo', cesta: 'subCardCesta', zmena: 'subCardZmena' };
     for (const role of ['svetlo', 'cesta', 'zmena']) {
-      const it = data.items[role];
-      if (!it || it.currency !== 'czk') continue;
       const card = document.getElementById(subCards[role]);
-      if (card) setSubPriceText(card, formatPriceNumber(it.amount, lang));
-      CHECKOUT_PRICES_CZK[role] = Math.round(it.amount / 100);
+      if (!card) continue;
+      const priceEl = card.querySelector('.sub-price');
+      const creditsEl = card.querySelector('.sub-credits');
+      const detailEl = card.querySelector('.sub-per-credit');
+      const it = data.items[role];
+      if (it && it.currency === 'czk') {
+        setSubPriceNumber(priceEl, formatPriceNumber(it.amount, lang));
+        if (creditsEl) setNumberRuns(creditsEl, [formatCount(it.credits, lang)]);
+        if (detailEl) setNumberRuns(detailEl, detailNumbers(it.credits, lang));
+        CHECKOUT_PRICES_CZK[role] = Math.round(it.amount / 100);
+      } else {
+        restoreSubPriceNumber(priceEl); restoreOriginal(creditsEl); restoreOriginal(detailEl);
+      }
     }
   } catch (e) {
     /* keep the static prices */
