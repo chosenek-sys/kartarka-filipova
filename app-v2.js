@@ -1132,6 +1132,80 @@ const CHECKOUT_PRICES_CZK = {
   test: 20, // admin-only verification purchase — kept here so begin_checkout fires for it too
 };
 
+// ====== Live prices from Zdenka's Stripe (GET /api/purchase) ======
+// The seller manages amounts/credits in her Stripe Dashboard. We fetch them (no auth, so the
+// response is CDN-cacheable) and overwrite only the number shown in each price element,
+// keeping the page's own currency text. On any error the static HTML prices stay as-is.
+
+/** Format a minor-unit amount into the page language's grouping, always Latin digits. */
+function formatPriceNumber(amountMinor, lang) {
+  const value = amountMinor / 100;
+  const hasDecimals = amountMinor % 100 !== 0;
+  try {
+    return new Intl.NumberFormat(lang || 'cs', {
+      numberingSystem: 'latn',
+      useGrouping: 'always',
+      minimumFractionDigits: hasDecimals ? 2 : 0,
+      maximumFractionDigits: hasDecimals ? 2 : 0,
+    }).format(value);
+  } catch (e) {
+    return String(value);
+  }
+}
+
+/** Replace the first number run in a `.package-price` element, keeping the currency text. */
+function setPackagePriceText(el, formatted) {
+  if (!el) return;
+  // Match one number run (grouped digits), not the trailing currency word/space after it.
+  el.textContent = el.textContent.replace(/\d[\d\s.,  ]*\d|\d/, () => formatted);
+}
+
+/** Replace only the leading text node of a `.sub-price` (keeps the "Kč/měsíc" span). */
+function setSubPriceText(card, formatted) {
+  const el = card && card.querySelector('.sub-price');
+  if (!el) return;
+  const tn = el.firstChild;
+  if (tn && tn.nodeType === 3) tn.nodeValue = formatted + ' ';
+}
+
+function packageCardFor(role) {
+  const cards = document.querySelectorAll('#tabContentOnetime .package-card');
+  for (const card of cards) {
+    const onclick = card.getAttribute('onclick') || '';
+    if (onclick.includes(`purchaseCredits('${role}')`)) return card;
+  }
+  return null;
+}
+
+async function loadStripePrices() {
+  try {
+    const res = await fetch(`${API_BASE}/api/purchase`);
+    if (!res.ok) return;
+    const data = await res.json();
+    if (!data || !data.items) return;
+    const lang = currentLang();
+
+    for (const role of ['small', 'medium', 'large']) {
+      const it = data.items[role];
+      if (!it || it.currency !== 'czk') continue; // S1 renders CZK only
+      const card = packageCardFor(role);
+      if (card) setPackagePriceText(card.querySelector('.package-price'), formatPriceNumber(it.amount, lang));
+      CHECKOUT_PRICES_CZK[role] = Math.round(it.amount / 100);
+    }
+
+    const subCards = { svetlo: 'subCardSvetlo', cesta: 'subCardCesta', zmena: 'subCardZmena' };
+    for (const role of ['svetlo', 'cesta', 'zmena']) {
+      const it = data.items[role];
+      if (!it || it.currency !== 'czk') continue;
+      const card = document.getElementById(subCards[role]);
+      if (card) setSubPriceText(card, formatPriceNumber(it.amount, lang));
+      CHECKOUT_PRICES_CZK[role] = Math.round(it.amount / 100);
+    }
+  } catch (e) {
+    /* keep the static prices */
+  }
+}
+
 /**
  * Opens the measurement-consent dialog from inside the app.
  *
@@ -1217,6 +1291,8 @@ function openPurchaseModal() {
     if (status) { status.classList.add('hidden'); status.textContent = ''; }
     // Refresh subscription status in modal
     updateSubscriptionUI();
+    // Refresh displayed prices from Stripe (runs after the i18n pass; keeps static on error)
+    loadStripePrices();
   }
 }
 
@@ -2908,6 +2984,9 @@ function startApp() {
 
   initLanguageSwitchers();
   initAuth();
+
+  // Load Stripe-managed prices once at startup (the purchase modal also refreshes them).
+  loadStripePrices();
 }
 
 if (window.AIZ_GEO_DECISION && typeof window.AIZ_GEO_DECISION.then === 'function') {
