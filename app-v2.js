@@ -760,12 +760,6 @@ function showChat(user) {
   if (adminLink) {
     adminLink.classList.toggle('hidden', !isAdmin);
   }
-  // 1 Kč test purchase — lets us exercise the live payment and conversion-tracking
-  // chain without a 390 Kč charge. The backend rejects it for non-admins regardless.
-  const testCard = document.getElementById('testPackageCard');
-  if (testCard) {
-    testCard.classList.toggle('hidden', !isAdmin);
-  }
 
   // A visitor usually decides on cookies before logging in, so the decision was made
   // while there was no account to attach it to. Push it now. Undecided is deliberately
@@ -1129,7 +1123,6 @@ function showCreditArrowHint() {
 const CHECKOUT_PRICES_CZK = {
   small: 390, medium: 890, large: 1990,
   svetlo: 550, cesta: 1490, zmena: 2800,
-  test: 20, // admin-only verification purchase — kept here so begin_checkout fires for it too
 };
 
 // ====== Live prices from Zdenka's Stripe (GET /api/purchase) ======

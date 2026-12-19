@@ -33,7 +33,6 @@
   "purchase.sub_change_confirm": "Browser confirm() prompt when switching subscription tier. {tier} is the localized tier name.",
   "purchase.added_credits": "{added} is the integer number of credits added after Stripe checkout.",
   "purchase.sub_activated_credits": "{added} is the integer number of credits added after Stripe subscription checkout.",
-  "purchase.pkg_test_detail": "Admin-only test credit pack description.",
   "consent.banner_html": "Contains an HTML <a> link to /soukromi.html. Keep href=\"/soukromi.html\" intact.",
   "consent.settings_lead": "Reassuring privacy copy in the settings modal. Deliberately avoids esoteric/restricted ad-policy terms.",
   "consent.settings_question": "{state} is replaced with consent.state_yes, consent.state_no, or consent.state_undecided inside a bold <span>.",
