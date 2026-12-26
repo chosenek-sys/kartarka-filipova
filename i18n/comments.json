@@ -5,7 +5,7 @@
   "label.sub_tier_svetlo": "Monthly subscription tier 1 name (50 credits). Warm spiritual naming.",
   "label.sub_tier_cesta": "Monthly subscription tier 2 name (150 credits). Warm spiritual naming.",
   "label.sub_tier_zmena": "Monthly subscription tier 3 name (300 credits). Warm spiritual naming.",
-  "label.sub_per_month": "Shown next to numeric CZK price (Stripe bills in CZK). Keep currency code CZK or local equivalent of Kč.",
+  "label.sub_per_month": "Shown after the CZK price. Must start with CZK (Kč in Czech): app-v3.js strips that part when the page shows another currency.",
   "label.deck_health": "Custom psychosomatic oracle deck ('Karty zdraví' = 'Health Cards').",
   "label.deck_magic": "Custom oracle deck ('Kouzelné mapy' = 'Magic Maps').",
   "label.deck_tarot": "Standard 78-card Tarot deck.",

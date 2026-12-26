@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ Zdenka ile bağlantı şu an biraz zayıf — enerji bağlantısı kurulamadı. Lütfen birazdan tekrar deneyin, kredinizden düşülmedi. 🙏",
   "errors.INTERNAL_ERROR": "Üzgünüm, bir sorun oluştu. Lütfen birazdan tekrar deneyin.",
   "errors.PACKAGE_UNAVAILABLE": "Bu paket şu anda kullanılamıyor.",
+  "errors.CURRENCY_UNAVAILABLE": "Bu para birimindeki fiyat şu anda kullanılamıyor. Lütfen sayfayı yenileyin.",
+  "errors.SUBSCRIPTION_CURRENCY": "Aboneliğiniz farklı bir para biriminde. Fiyatları güncelledik; lütfen kontrol edip planı yeniden seçin.",
   "errors.CHECKOUT_FAILED": "Ödeme hazırlanamadı. Lütfen tekrar deneyin.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "Abonelik bilgileri yüklenemedi.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "Bu abonelik şu anda başlatılamıyor.",

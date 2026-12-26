@@ -1,6 +1,6 @@
 /**
  * Runtime i18n helper for AI Zdenka.
- * Loaded after config.js and before consent-v2.js and app-v2.js.
+ * Loaded after config.js and before consent-v2.js and app-v3.js.
  *
  * Reads the inlined per-page dictionary (#i18n-dict) and catalog metadata (#i18n-meta),
  * exposes window.AIZ_I18N, and runs one applyI18n() pass on DOM ready.

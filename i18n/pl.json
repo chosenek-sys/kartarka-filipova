@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ Połączenie ze Zdenką jest teraz słabsze — energia nie przepłynęła. Proszę spróbować za chwilę, nic nie zostało pobrane. 🙏",
   "errors.INTERNAL_ERROR": "Przepraszam, coś poszło nie tak. Proszę spróbować za chwilę.",
   "errors.PACKAGE_UNAVAILABLE": "Ten pakiet nie jest dostępny.",
+  "errors.CURRENCY_UNAVAILABLE": "Cena w tej walucie jest teraz niedostępna. Proszę odświeżyć stronę.",
+  "errors.SUBSCRIPTION_CURRENCY": "Państwa subskrypcja jest rozliczana w innej walucie. Zmieniliśmy ceny, proszę je sprawdzić i ponownie wybrać plan.",
   "errors.CHECKOUT_FAILED": "Nie udało się przygotować płatności. Proszę spróbować ponownie.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "Nie udało się wczytać subskrypcji.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "Tej subskrypcji nie można obecnie uruchomić.",

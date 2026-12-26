@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ The connection to Zdenka is weak right now — the energy did not come through. Please try again in a moment; nothing was charged. 🙏",
   "errors.INTERNAL_ERROR": "I am sorry, something went wrong. Please try again in a moment.",
   "errors.PACKAGE_UNAVAILABLE": "This package is not available.",
+  "errors.CURRENCY_UNAVAILABLE": "The price in this currency is not available right now. Please refresh the page.",
+  "errors.SUBSCRIPTION_CURRENCY": "Your subscription runs in a different currency. We have switched the prices, so please check them and choose your plan again.",
   "errors.CHECKOUT_FAILED": "We could not prepare the payment. Please try again.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "We could not load your subscription.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "This subscription cannot be taken out right now.",

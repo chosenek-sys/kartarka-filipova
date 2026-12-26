@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ 目前与 Zdenka 的联结较弱——能量未能接通。请稍后再试，本次未扣除您的积分。🙏",
   "errors.INTERNAL_ERROR": "抱歉，出现了一些问题，请稍后再试。",
   "errors.PACKAGE_UNAVAILABLE": "此套餐目前不可用。",
+  "errors.CURRENCY_UNAVAILABLE": "目前无法以该货币显示价格。请刷新页面。",
+  "errors.SUBSCRIPTION_CURRENCY": "您的订阅使用另一种货币。我们已切换价格，请核对后重新选择方案。",
   "errors.CHECKOUT_FAILED": "未能准备支付页面，请重试。",
   "errors.SUBSCRIPTION_LOAD_FAILED": "未能加载您的订阅信息。",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "此订阅方案目前暂无法开通。",

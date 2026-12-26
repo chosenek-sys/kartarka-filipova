@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ الاتصال مع Zdenka ضعيف قليلاً الآن — لم تكتمل الصلة الطاقية. يرجى المحاولة بعد لحظة، ولم يُخصم منكم أي رصيد. 🙏",
   "errors.INTERNAL_ERROR": "عذراً، حدث خطأ ما. يرجى المحاولة بعد لحظة.",
   "errors.PACKAGE_UNAVAILABLE": "هذه الباقة غير متاحة.",
+  "errors.CURRENCY_UNAVAILABLE": "السعر بهذه العملة غير متاح حالياً. يرجى تحديث الصفحة.",
+  "errors.SUBSCRIPTION_CURRENCY": "اشتراككم بعملة أخرى. لقد غيّرنا عرض الأسعار، يرجى مراجعتها واختيار الباقة من جديد.",
   "errors.CHECKOUT_FAILED": "تعذّر تجهيز الدفع. يرجى المحاولة مجدداً.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "تعذّر تحميل بيانات الاشتراك.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "لا يمكن تفعيل هذا الاشتراك في الوقت الحالي.",

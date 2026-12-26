@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ ただいま Zdenka とのつながりが弱くなっています。エネルギーがうまく届きませんでした。少し時間をおいてもう一度お試しください。クレジットは消費されていません。🙏",
   "errors.INTERNAL_ERROR": "申し訳ありません、エラーが発生しました。少し時間をおいてお試しください。",
   "errors.PACKAGE_UNAVAILABLE": "このパックは現在ご利用いただけません。",
+  "errors.CURRENCY_UNAVAILABLE": "この通貨での価格は現在ご利用いただけません。ページを再読み込みしてください。",
+  "errors.SUBSCRIPTION_CURRENCY": "ご契約中のプランは別の通貨でのお支払いです。価格表示を切り替えましたので、ご確認のうえ、もう一度プランをお選びください。",
   "errors.CHECKOUT_FAILED": "お支払いの準備ができませんでした。もう一度お試しください。",
   "errors.SUBSCRIPTION_LOAD_FAILED": "月額プランを読み込めませんでした。",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "この月額プランは現在お申し込みいただけません。",

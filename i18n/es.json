@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ La conexión con Zdenka es débil en este momento — la energía no logró conectar. Por favor, inténtelo en un instante; no se le ha descontado nada. 🙏",
   "errors.INTERNAL_ERROR": "Lo siento, algo ha salido mal. Por favor, inténtelo en un momento.",
   "errors.PACKAGE_UNAVAILABLE": "Este paquete no está disponible.",
+  "errors.CURRENCY_UNAVAILABLE": "El precio en esta moneda no está disponible en este momento. Actualice la página, por favor.",
+  "errors.SUBSCRIPTION_CURRENCY": "Su suscripción está en otra moneda. Hemos cambiado los precios: compruébelos y elija de nuevo el nivel, por favor.",
   "errors.CHECKOUT_FAILED": "No se pudo preparar el pago. Por favor, inténtelo de nuevo.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "No se pudo cargar la suscripción.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "Esta suscripción no se puede contratar en este momento.",

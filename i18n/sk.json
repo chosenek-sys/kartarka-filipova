@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ Spojenie so Zdenkou je teraz slabšie — energia sa neprepojila. Skúste to prosím o chvíľu, nič vám nebolo strhnuté. 🙏",
   "errors.INTERNAL_ERROR": "Ospravedlňujem sa, niečo sa pokazilo. Skúste to prosím o chvíľu.",
   "errors.PACKAGE_UNAVAILABLE": "Tento balíček nie je dostupný.",
+  "errors.CURRENCY_UNAVAILABLE": "Cena v tejto mene teraz nie je dostupná. Obnovte prosím stránku.",
+  "errors.SUBSCRIPTION_CURRENCY": "Vaše predplatné beží v inej mene. Ceny sme prepli, skontrolujte ich prosím a zvoľte úroveň znova.",
   "errors.CHECKOUT_FAILED": "Platbu sa nepodarilo pripraviť. Skúste to prosím znova.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "Nepodarilo sa načítať predplatné.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "Toto predplatné teraz nie je možné objednať.",

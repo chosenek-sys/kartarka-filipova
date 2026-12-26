@@ -208,6 +208,8 @@
   "errors.UPSTREAM_ERROR": "✨ 지금 Zdenka와의 연결이 잠시 약해져 에너지가 이어지지 않았어요. 잠시 후 다시 시도해 주세요. 크레딧은 차감되지 않았어요. 🙏",
   "errors.INTERNAL_ERROR": "죄송합니다, 문제가 발생했습니다. 잠시 후 다시 시도해 주세요.",
   "errors.PACKAGE_UNAVAILABLE": "이 패키지는 현재 이용할 수 없습니다.",
+  "errors.CURRENCY_UNAVAILABLE": "이 통화의 가격은 현재 이용할 수 없습니다. 페이지를 새로고침해 주세요.",
+  "errors.SUBSCRIPTION_CURRENCY": "이용 중인 구독은 다른 통화로 결제됩니다. 가격 표시를 변경했으니 확인하신 후 플랜을 다시 선택해 주세요.",
   "errors.CHECKOUT_FAILED": "결제를 준비하지 못했습니다. 다시 시도해 주세요.",
   "errors.SUBSCRIPTION_LOAD_FAILED": "구독 정보를 불러오지 못했습니다.",
   "errors.SUBSCRIPTION_NOT_CONFIGURED": "이 구독은 현재 신청할 수 없습니다.",
