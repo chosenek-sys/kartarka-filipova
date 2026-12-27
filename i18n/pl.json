@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Kredyty w korzystniejszej cenie z subskrypcją miesięczną",
   "purchase.sub_subtitle_canceled": "Subskrypcja została anulowana. Proszę wybrać plan, aby ją wznowić.",
   "purchase.sub_subtitle_change": "Proszę wybrać inny plan, aby zmienić subskrypcję.",
-  "purchase.sub_footer": "Kredyty są dodawane co miesiąc · Niewykorzystane kredyty nie przechodzą na kolejny miesiąc",
+  "purchase.sub_footer": "Kredyty z subskrypcji są dodawane co miesiąc · Niewykorzystane przepadają przy odnowieniu · Kupione pakiety pozostają do Państwa dyspozycji",
   "purchase.sub_valid_until": "Ważne do {date}",
   "purchase.sub_next_renewal": "Kolejne odnowienie: {date}",
   "purchase.sub_svetlo_credits": "50 kredytów",

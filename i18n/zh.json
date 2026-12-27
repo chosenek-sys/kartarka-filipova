@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "选择包月订阅，以更优惠的价格获取积分",
   "purchase.sub_subtitle_canceled": "您的订阅已取消。点击任意方案即可重新开启。",
   "purchase.sub_subtitle_change": "点击其他方案以更改您的订阅。",
-  "purchase.sub_footer": "积分每月自动到账 · 当月未用完的积分不结转",
+  "purchase.sub_footer": "订阅积分每月自动到账 · 未用完的订阅积分在续订时失效 · 单次购买的积分会保留",
   "purchase.sub_valid_until": "有效期至 {date}",
   "purchase.sub_next_renewal": "下次续费：{date}",
   "purchase.sub_svetlo_credits": "50 积分",

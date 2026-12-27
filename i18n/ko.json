@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "월간 구독으로 크레딧을 더 알뜰하게 이용해 보세요",
   "purchase.sub_subtitle_canceled": "구독이 해지되었습니다. 다시 시작하려면 플랜을 선택해 주세요.",
   "purchase.sub_subtitle_change": "구독을 변경하려면 다른 플랜을 선택해 주세요.",
-  "purchase.sub_footer": "크레딧은 매월 충전됩니다 · 미사용 크레딧은 이월되지 않습니다",
+  "purchase.sub_footer": "구독 크레딧은 매월 충전됩니다 · 미사용분은 갱신 시 소멸됩니다 · 구매한 패키지는 그대로 유지됩니다",
   "purchase.sub_valid_until": "{date}까지 유효",
   "purchase.sub_next_renewal": "다음 갱신일: {date}",
   "purchase.sub_svetlo_credits": "50크레딧",

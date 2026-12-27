@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Получайте кредиты выгоднее с ежемесячной подпиской",
   "purchase.sub_subtitle_canceled": "Подписка отменена. Выберите тариф для возобновления.",
   "purchase.sub_subtitle_change": "Выберите другой тариф для смены подписки.",
-  "purchase.sub_footer": "Кредиты начисляются каждый месяц · Неиспользованные кредиты не переносятся",
+  "purchase.sub_footer": "Кредиты по подписке начисляются каждый месяц · Неиспользованные сгорают при продлении · Купленные пакеты остаются у вас",
   "purchase.sub_valid_until": "Действует до {date}",
   "purchase.sub_next_renewal": "Следующее продление: {date}",
   "purchase.sub_svetlo_credits": "50 кредитов",

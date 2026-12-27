@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "احصلوا على الرصيد بتكلفة أقل مع الاشتراك الشهري",
   "purchase.sub_subtitle_canceled": "تم إلغاء الاشتراك. اختاروا باقة لإعادة تفعيله.",
   "purchase.sub_subtitle_change": "اختاروا باقة أخرى لتغيير الاشتراك.",
-  "purchase.sub_footer": "يُضاف الرصيد كل شهر · الرصيد غير المستخدم لا يُرحّل",
+  "purchase.sub_footer": "يُضاف رصيد الاشتراك كل شهر · ينتهي غير المستخدم منه عند التجديد · يبقى لكم رصيد الباقات المشتراة بدفعة واحدة",
   "purchase.sub_valid_until": "سارٍ حتى {date}",
   "purchase.sub_next_renewal": "التجديد التالي: {date}",
   "purchase.sub_svetlo_credits": "50 رصيداً",

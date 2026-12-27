@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Sparen Sie bei Credits mit einem Monatsabonnement",
   "purchase.sub_subtitle_canceled": "Ihr Abonnement wurde gekündigt. Wählen Sie eine Stufe zur Reaktivierung.",
   "purchase.sub_subtitle_change": "Wählen Sie eine andere Stufe, um Ihr Abonnement zu ändern.",
-  "purchase.sub_footer": "Credits werden jeden Monat gutgeschrieben · Ungenutzte Credits werden nicht übertragen",
+  "purchase.sub_footer": "Abo-Credits werden jeden Monat gutgeschrieben · Ungenutzte verfallen bei der Verlängerung · Gekaufte Pakete bleiben Ihnen erhalten",
   "purchase.sub_valid_until": "Gültig bis {date}",
   "purchase.sub_next_renewal": "Nächste Verlängerung: {date}",
   "purchase.sub_svetlo_credits": "50 Credits",

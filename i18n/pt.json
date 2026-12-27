@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Economize nos créditos com uma assinatura mensal",
   "purchase.sub_subtitle_canceled": "Sua assinatura foi cancelada. Escolha um plano para renovar.",
   "purchase.sub_subtitle_change": "Escolha outro plano para alterar sua assinatura.",
-  "purchase.sub_footer": "Os créditos são adicionados todo mês · Créditos não utilizados não acumulam",
+  "purchase.sub_footer": "Os créditos da assinatura são adicionados todo mês · Os não utilizados expiram na renovação · Os pacotes comprados continuam disponíveis",
   "purchase.sub_valid_until": "Válida até {date}",
   "purchase.sub_next_renewal": "Próxima renovação: {date}",
   "purchase.sub_svetlo_credits": "50 créditos",

@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Získajte kredity výhodnejšie s mesačným predplatným",
   "purchase.sub_subtitle_canceled": "Predplatné bolo zrušené. Kliknutím na úroveň ho obnovíte.",
   "purchase.sub_subtitle_change": "Na zmenu predplatného kliknite na inú úroveň.",
-  "purchase.sub_footer": "Kredity sa pripočítajú každý mesiac · Nevyužité kredity sa neprenášajú",
+  "purchase.sub_footer": "Kredity z predplatného sa pripíšu každý mesiac · Nevyužité pri obnovení prepadnú · Kúpené balíčky vám zostanú",
   "purchase.sub_valid_until": "Platné do {date}",
   "purchase.sub_next_renewal": "Ďalšia obnova: {date}",
   "purchase.sub_svetlo_credits": "50 kreditov",

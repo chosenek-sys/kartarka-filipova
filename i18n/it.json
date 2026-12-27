@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Risparmi sui crediti con un abbonamento mensile",
   "purchase.sub_subtitle_canceled": "L'abbonamento è stato annullato. Selezioni un piano per riattivarlo.",
   "purchase.sub_subtitle_change": "Selezioni un altro piano per modificare l'abbonamento.",
-  "purchase.sub_footer": "I crediti vengono aggiunti ogni mese · I crediti non utilizzati non si accumulano",
+  "purchase.sub_footer": "I crediti dell’abbonamento vengono aggiunti ogni mese · Quelli non utilizzati scadono al rinnovo · I pacchetti acquistati restano a Sua disposizione",
   "purchase.sub_valid_until": "Valido fino al {date}",
   "purchase.sub_next_renewal": "Prossimo rinnovo: {date}",
   "purchase.sub_svetlo_credits": "50 crediti",

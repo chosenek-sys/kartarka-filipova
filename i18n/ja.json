@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "月額プランならクレジットをお得にご利用いただけます",
   "purchase.sub_subtitle_canceled": "月額プランは解約されています。再開するにはプランを選択してください。",
   "purchase.sub_subtitle_change": "プランを変更するには、別のプランを選択してください。",
-  "purchase.sub_footer": "クレジットは毎月付与されます · 未使用分の繰り越しはありません",
+  "purchase.sub_footer": "月額プランのクレジットは毎月付与されます · 未使用分は更新時に失効します · 購入したパックのクレジットは残ります",
   "purchase.sub_valid_until": "{date} まで有効",
   "purchase.sub_next_renewal": "次回更新日：{date}",
   "purchase.sub_svetlo_credits": "50クレジット",

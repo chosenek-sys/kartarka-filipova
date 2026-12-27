@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Save on credits with a monthly subscription",
   "purchase.sub_subtitle_canceled": "Your subscription was canceled. Choose a plan to renew.",
   "purchase.sub_subtitle_change": "Select another plan to change your subscription.",
-  "purchase.sub_footer": "Credits are added every month · Unused credits do not roll over",
+  "purchase.sub_footer": "Subscription credits are added every month · Unused ones expire at renewal · Credits from one-time packs stay yours",
   "purchase.sub_valid_until": "Active until {date}",
   "purchase.sub_next_renewal": "Next renewal: {date}",
   "purchase.sub_svetlo_credits": "50 credits",

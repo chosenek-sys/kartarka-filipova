@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Consiga créditos a mejor precio con una suscripción mensual",
   "purchase.sub_subtitle_canceled": "La suscripción fue cancelada. Elija un nivel para renovarla.",
   "purchase.sub_subtitle_change": "Elija otro nivel para cambiar su suscripción.",
-  "purchase.sub_footer": "Los créditos se añaden cada mes · Los créditos no usados no se acumulan",
+  "purchase.sub_footer": "Los créditos de la suscripción se añaden cada mes · Los no usados caducan con cada renovación · Los créditos de los paquetes comprados se conservan",
   "purchase.sub_valid_until": "Válida hasta el {date}",
   "purchase.sub_next_renewal": "Próxima renovación: {date}",
   "purchase.sub_svetlo_credits": "50 créditos",

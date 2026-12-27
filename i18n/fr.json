@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Économisez sur vos crédits grâce à un abonnement mensuel",
   "purchase.sub_subtitle_canceled": "Votre abonnement a été annulé. Choisissez une formule pour le reprendre.",
   "purchase.sub_subtitle_change": "Sélectionnez une autre formule pour modifier votre abonnement.",
-  "purchase.sub_footer": "Les crédits sont ajoutés chaque mois · Les crédits non utilisés ne sont pas reportés",
+  "purchase.sub_footer": "Les crédits de l’abonnement sont ajoutés chaque mois · Ceux qui ne sont pas utilisés expirent au renouvellement · Les crédits des packs achetés vous restent acquis",
   "purchase.sub_valid_until": "Valable jusqu'au {date}",
   "purchase.sub_next_renewal": "Prochain renouvellement : {date}",
   "purchase.sub_svetlo_credits": "50 crédits",

@@ -139,7 +139,7 @@
   "purchase.sub_subtitle_default": "Aylık abonelikle kredileri daha avantajlı alın",
   "purchase.sub_subtitle_canceled": "Aboneliğiniz iptal edildi. Yenilemek için bir plan seçin.",
   "purchase.sub_subtitle_change": "Aboneliğinizi değiştirmek için başka bir plan seçin.",
-  "purchase.sub_footer": "Krediler her ay eklenir · Kullanılmayan krediler bir sonraki aya devretmez",
+  "purchase.sub_footer": "Abonelik kredileri her ay eklenir · Kullanılmayanlar yenilemede geçersiz olur · Satın alınan paketler sizde kalır",
   "purchase.sub_valid_until": "{date} tarihine kadar geçerli",
   "purchase.sub_next_renewal": "Sonraki yenileme: {date}",
   "purchase.sub_svetlo_credits": "50 kredi",
